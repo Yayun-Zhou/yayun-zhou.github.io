@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于 Spark 的纽约市交通事故大数据处理与风险分析。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>纽约市交通事故大数据分析｜周雅芸</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/nyc-collisions/index.html">
+  <script src="../../../language-switch.js" defer></script>
+  <link rel="stylesheet" href="../../../projects/nyc-collisions/charts/charts.css">
+  <script src="../../../projects/nyc-collisions/charts/charts.js" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study nyc-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/nyc-collisions/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">返回项目目录</a>
+        <div class="case-intro">
+          <div class="nyc-intro-copy">
+            <p class="eyebrow">数据工程 · 大数据分析 · 独立课程项目 <span>· NYU | Spring 2026</span></p>
+            <h1 id="case-title">纽约市交通事故大数据分析</h1>
+            <p class="nyc-question">Beyond Crash Counts：事故数量下降，是否意味着道路更加安全？</p>
+            <p class="lede">2013–2025 年，纽约记录的交通事故减少约 <strong>58%</strong>，每千起事故的死亡人数却增加约 <strong>82%</strong>。</p>
+            <ul aria-label="技术栈" class="tags"><li>Scala</li><li>Apache Spark 3.5.3</li><li>Apache Hive</li><li>HDFS</li><li>Parquet</li><li>Dataproc</li><li>YARN</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/nyc-collision-taxi.webp" width="1200" height="675" alt="纽约出租车与交通碰撞地图的项目插画">
+            <figcaption>项目插画中的地图为概念示意。</figcaption>
+          </figure>
+        </div>
+        <div class="paper nyc-summary nyc-summary--seven">
+          <dl data-columns="7" class="case-metrics nyc-hero-stats" aria-label="项目规模">
+            <div class="nyc-stat"><dt>原始事故记录</dt><dd><strong>2,252,584</strong><span>条</span></dd></div>
+            <div class="nyc-stat"><dt>清洗后记录</dt><dd><strong>2,252,545</strong></dd></div>
+            <div class="nyc-stat"><dt>原始数据字段</dt><dd><strong>29</strong><span>个</span></dd></div>
+            <div class="nyc-stat"><dt>原始数据</dt><dd><strong>500+</strong><span>MB</span></dd></div>
+            <div class="nyc-stat"><dt>数据覆盖范围</dt><dd><strong>2012–2026</strong></dd></div>
+            <div class="nyc-stat"><dt>Parquet 数据分区</dt><dd><strong>7</strong><span>个</span></dd></div>
+            <div class="nyc-stat"><dt>交互式可视化</dt><dd><strong>3</strong><span>组</span></dd></div>
+          </dl>
+          <p class="nyc-metric-note">数据截至 2026 年初，年度对比采用完整年份。</p>
+        </div>
+      </div>
+    </section>
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>01 / 研究问题与评价指标</span></a>
+          <a href="#pipeline"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>02 / 分布式数据处理架构</span></a>
+          <a href="#decisions"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>03 / 数据处理中的关键技术问题</span></a>
+          <a href="#results"><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/><span>04 / 主要研究发现</span></a>
+          <a href="#validation"><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/><span>05 / 结果验证</span></a>
+          <a href="#visualizations"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>06 / 交互式数据可视化</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../../assets/case-nav/problem.webp" width="26"/><span>项目资源</span></a>
+          <img alt="" class="case-menu-art" height="388" src="../../../assets/illustrations/nyc-bridge-decoration.webp" width="400"/>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/>01 / 研究问题与评价指标</h2>
+            <div id="problem">
+            <p>事故频繁发生的地点、时段和促成因素，是否也是伤亡最严重的？我使用 NYC Open Data 的机动车交通事故数据，独立完成从原始数据摄入、分布式处理和特征工程，到统计分析及交互式可视化的流程。</p>
+            <p>一条繁忙的市中心道路可能频繁发生轻微碰撞，另一条事故较少的道路却可能有更严重的单次事故伤亡。项目从五个维度比较事故频率和伤亡结果。</p>
+            <ul>
+            <li><strong>年度趋势</strong> 事故数量下降是否伴随着伤亡程度的下降？</li>
+            <li><strong>地理分布</strong> 事故最多的行政区是否也具有最高的平均严重度？</li>
+            <li><strong>事故时段</strong> 事故高峰与伤亡高峰是否出现在同一时间？</li>
+            <li><strong>促成因素</strong> 最常见的事故促成因素是否关联最多的死亡人数？</li>
+            <li><strong>路口分析</strong> 高严重度事故是否集中在特定路口或道路？</li>
+            </ul>
+            <p><strong>每千起事故死亡人数 = 死亡人数 ÷ 事故数量 × 1,000</strong></p>
+            <p>这一指标用于比较不同年份及地理区域的事故死亡情况。</p>
+            <p><strong>事故严重度（Severity Score）= 3 × 死亡人数 + 受伤人数</strong></p>
+            <p>这是项目自定义指标，用于综合衡量单次事故的伤亡程度。</p>
+            </div>
+          </section>
+          <section id="pipeline">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/>02 / 分布式数据处理架构</h2>
+            <p id="contribution">项目运行于 NYU 的 Dataproc 集群，使用 Scala 和 Apache Spark 完成分布式数据处理，通过 HDFS 和 Parquet 存储清洗后的数据，并使用 Hive SQL 查询与核对结果。</p>
+            
+            <h3>数据处理流程</h3>
+            <ol aria-label="数据处理流程" class="process-steps nyc-pipeline" role="list"><li><strong>原始 CSV → HDFS</strong></li><li><strong>数据检查 → Spark ETL</strong></li><li><strong>特征工程 → Parquet 分区存储</strong></li><li><strong>Spark / Hive 分析 → 交互式可视化</strong></li></ol>
+            <h3>数据摄入</h3>
+            <p>原始 CSV 文件超过 500 MB，直接上传至 Dataproc 时多次发生连接超时。改用 gzip 在本地压缩文件，上传后在集群解压，再将数据导入 HDFS。</p>
+            <h3>数据质量分析</h3>
+            <p>清洗前检查全部 29 个原始字段的数据类型、缺失值和异常值。主要问题包括行政区缺失、日期与时间格式不一致、伤亡字段包含非数值内容，以及街道信息不完整。</p>
+            <h3>ETL 与特征工程</h3>
+            <p>使用 Scala 显式定义输入 Schema，并通过 Spark 解析日期与事故时段、转换及校验伤亡人数、按道路名称处理缺失行政区、转换促成因素结构、构建标准化路口标识并计算严重度。</p>
+            <p>清洗后保留 2,252,545 条事故记录。</p>
+            <h3>分区存储</h3>
+            <p>清洗后的数据以 Parquet 列式格式写入 HDFS。数据按行政区标签划分成七个分区，分别为 Bronx、Brooklyn、Manhattan、Queens、Staten Island、INTER-BOROUGH 和 UNKNOWN。</p>
+            <p>Hive External Table 直接引用同一份 Parquet 数据集，使 Spark 与 Hive SQL 共享清洗后的数据。</p>
+          </section>
+          <section id="decisions">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/>03 / 数据处理中的关键技术问题</h2>
+            <div class="nyc-block">
+            <h3>保留行政区缺失的事故记录</h3>
+            <p>原始数据有 687,323 条记录缺少行政区，占 30.51%。这些记录仍包含可用于分析的事故时间、伤亡人数和促成因素。</p>
+            <p>通过检查道路名称，使用 BRIDGE、EXPRESSWAY、TUNNEL、EXPWY、PKWY 等关键词，将清洗后行政区缺失的记录分到两个类别。</p>
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">类别</th>
+            <th scope="col">记录数量</th>
+            <th scope="col">分类依据</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>INTER-BOROUGH</td>
+            <td>208,800</td>
+            <td>符合道路名称匹配规则</td>
+            </tr>
+            <tr>
+            <td>UNKNOWN</td>
+            <td>478,511</td>
+            <td>无法通过现有规则进一步分类</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>INTER-BOROUGH 是基于道路名称的分析标签，地理归属未经坐标验证。这个类别的平均事故严重度高于纽约市五个正式行政区。</p>
+            </div>
+            <div class="nyc-block">
+            <h3>将五列事故促成因素转换为长表</h3>
+            <p>一条事故记录最多包含五项促成因素。用 Spark 将五列分别提取为具有统一 Schema 的 DataFrame，再用 <code>union</code> 合并，并保留事故伤亡信息。</p>
+            <p>过滤无效内容后得到 1,805,741 条有效促成因素记录。长表可以直接用于计算各因素的出现次数、平均事故严重度及关联死亡人数。</p>
+            
+            </div>
+            <div class="nyc-block">
+            <h3>构建顺序无关的路口标识</h3>
+            <p>Broadway &amp; W 42nd Street 和 W 42nd Street &amp; Broadway 表示同一路口。通过对两个有效街道名称排序再拼接，生成不受原始字段顺序影响的 Intersection Key。</p>
+            <p>街道信息不足的记录仍可用于其他维度的统计，路口分析使用能生成有效标识的记录。</p>
+            </div>
+            <div class="nyc-block">
+            <h3>减少重复扫描与计算</h3>
+            <p><strong>Partition Pruning</strong></p>
+            <p>对行政区标签分区的 Parquet 查询可以利用行政区过滤条件跳过无关分区，减少扫描的数据量。</p>
+            <p><strong>Selective Caching</strong></p>
+            <p>选择性缓存被多个统计任务复用的 DataFrame，例如促成因素长表。统计结束后释放缓存，减少重复计算并控制集群内存占用。</p>
+            </div>
+          </section>
+          <section id="results">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/>04 / 主要研究发现</h2>
+            <div class="nyc-block">
+            <h3>发现一 / 事故减少，每千起事故死亡人数上升</h3>
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">指标</th>
+            <th scope="col">2013 年</th>
+            <th scope="col">2025 年</th>
+            <th scope="col">变化</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>事故数量</td>
+            <td>203,742</td>
+            <td>85,536</td>
+            <td>−58%</td>
+            </tr>
+            <tr>
+            <td>每千起事故死亡人数</td>
+            <td>1.46</td>
+            <td>2.65</td>
+            <td>+82%</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>这一反差在 2020 年尤其明显，事故数量大幅下降，每千起事故死亡人数上升，并在之后几年保持较高水平。出行习惯、交通流量和车辆速度是值得进一步研究的变量。</p>
+            <figure class="nyc-trend-chart"><a href="../../../assets/illustrations/nyc-yearly-trends.webp"><img alt="年度事故数量与每千起事故死亡人数" decoding="async" height="1360" loading="lazy" src="../../../assets/illustrations/nyc-yearly-trends.webp" width="1835"/></a><figcaption>年度事故数量与每千起事故死亡人数</figcaption></figure>
+            </div>
+            <div class="nyc-block">
+            <h3>发现二 / 事故、严重度与死亡人数的峰值分属三个时段</h3>
+            <ul>
+            <li><strong>16:00 事故最多</strong>，共 160,298 起，平均严重度为 0.3124。</li>
+            <li><strong>23:00 平均严重度最高</strong>，共 63,076 起，平均严重度为 0.4350。</li>
+            <li><strong>04:00 累计死亡人数最多</strong>，共 31,004 起、死亡 199 人。</li>
+            </ul>
+            <p>凌晨四点的事故量不足下午四点的五分之一。仅按事故数量判断时段，容易低估深夜和凌晨的伤亡情况。</p>
+            <p><a href="#chart-hourly">查看事故时段交互图</a></p>
+            </div>
+            <div class="nyc-block">
+            <h3>发现三 / 曼哈顿按人口计的事故数量最高，平均严重度最低</h3>
+            <p>Brooklyn 的累计事故最多，共 502,555 起。按常住人口归一化后，Manhattan 在研究期间每十万名常住人口对应约 20,418 起事故，为五区最高，平均严重度 0.2345，为五区最低。这里的分母是常住人口，衡量实际交通暴露需要车流或出行距离等数据。</p>
+            <p>按道路名称识别的 INTER-BOROUGH 类别共有 208,800 起事故，平均严重度为 0.4693，每千起事故死亡 2.70 人，约 68% 的关联死亡发生于夜间时段。保留行政区缺失记录，让这部分伤亡特征得以纳入分析。</p>
+            <p><a href="#chart-borough">查看行政区交互图</a></p>
+            </div>
+            <div class="nyc-block">
+            <h3>发现四 / 不安全车速的出现次数远少于分心驾驶，关联死亡人数却接近</h3>
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">事故促成因素</th>
+            <th scope="col">出现次数</th>
+            <th scope="col">关联死亡人数</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>驾驶员分心或注意力不集中</td>
+            <td>562,916</td>
+            <td>497</td>
+            </tr>
+            <tr>
+            <td>超速</td>
+            <td>41,797</td>
+            <td>490</td>
+            </tr>
+            <tr>
+            <td>忽视交通信号或标志</td>
+            <td>49,882</td>
+            <td>331</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>不安全车速的出现频率排名第 13，出现次数约为分心驾驶的 7.4%，却关联了几乎相同的死亡人数。未遵守交通信号或标志也呈现较少的出现次数和较多的关联死亡。</p>
+            <p>同一起事故可能记录多个促成因素，各类别的关联伤亡可以重叠。这里统计的是关联事故中的伤亡。</p>
+            <p><a href="#chart-factors">查看促成因素交互图</a></p>
+            </div>
+            <div class="nyc-block">
+            <h3>发现五 / 高严重度路口集中在部分行政区和道路</h3>
+            <p>按累计事故严重度排序，符合分析条件的全市前 20 个路口主要位于 Brooklyn 和 Bronx。</p>
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">行政区</th>
+            <th scope="col">进入全市前 20 的路口数量</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Brooklyn</td>
+            <td>11</td>
+            </tr>
+            <tr>
+            <td>Bronx</td>
+            <td>6</td>
+            </tr>
+            <tr>
+            <td>Queens</td>
+            <td>3</td>
+            </tr>
+            <tr>
+            <td>Manhattan</td>
+            <td>0</td>
+            </tr>
+            <tr>
+            <td>Staten Island</td>
+            <td>0</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>排名最高的是 Bronx 的 Major Deegan Expressway 与 W Fordham Road 路口，共记录 945 起事故，累计严重度为 401。Staten Island 严重度排名前五的路口中，有四个位于 Hylan Boulevard。</p>
+            </div>
+          </section>
+          <section id="validation">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/>05 / 结果验证</h2>
+            <div class="nyc-block">
+            <h3>Spark 与 Hive SQL 交叉验证</h3>
+            <p>在同一份 Parquet 数据上分别用 Spark 和 Hive SQL 查询分区记录数量、年度趋势、部分小时统计及路口结果，比较相同统计口径下的计算结果。</p>
+            </div>
+            <div class="nyc-block">
+            <h3>跨时间段比较</h3>
+            <p>将 2021–2025 年与 2026 年初的五区平均事故严重度排名进行比较。Brooklyn 和 Bronx 在两个时间段都位列前两名，但顺序互换。2026 年初的记录只覆盖部分年度，这项比较提供了两个时段间的初步参照。</p>
+            </div>
+          </section>
+          <section id="visualizations">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/>06 / 交互式数据可视化</h2>
+            <p>三组交互图表分别展示行政区、事故时段及促成因素的差异。</p>
+            <div class="nyc-block" id="chart-borough">
+              <h3>行政区分析</h3>
+            <p>通过交互式折线图展示纽约市五个行政区在 2013–2025 年间每千起事故死亡人数的变化趋势，支持按行政区查看详细数据。</p>
+              <div class="nyc-live-chart">
+                <div class="nyc-chart-keys"><label><input class="nyc-series-all" type="radio" name="nyc-borough-series" checked>全部</label><label><input class="nyc-series-0" type="radio" name="nyc-borough-series"><i style="--key-color:#2166ac" aria-hidden="true"></i>布朗克斯</label><label><input class="nyc-series-1" type="radio" name="nyc-borough-series"><i style="--key-color:#a74334" aria-hidden="true"></i>布鲁克林</label><label><input class="nyc-series-2" type="radio" name="nyc-borough-series"><i style="--key-color:#307748" aria-hidden="true"></i>曼哈顿</label><label><input class="nyc-series-3" type="radio" name="nyc-borough-series"><i style="--key-color:#762a83" aria-hidden="true"></i>皇后区</label><label><input class="nyc-series-4" type="radio" name="nyc-borough-series"><i style="--key-color:#595959" aria-hidden="true"></i>史泰登岛</label></div>
+                <svg class="nyc-plot" viewBox="0 0 560 305" role="group" aria-label="查看图表数据">
+                  <line x1="42" y1="265.0" x2="535" y2="265.0" class="nyc-grid-line"></line><text x="36" y="269.0" text-anchor="end" class="nyc-axis">0</text><line x1="42" y1="210.11" x2="535" y2="210.11" class="nyc-grid-line"></line><text x="36" y="214.11" text-anchor="end" class="nyc-axis">1</text><line x1="42" y1="155.22" x2="535" y2="155.22" class="nyc-grid-line"></line><text x="36" y="159.22" text-anchor="end" class="nyc-axis">2</text><line x1="42" y1="100.33" x2="535" y2="100.33" class="nyc-grid-line"></line><text x="36" y="104.33" text-anchor="end" class="nyc-axis">3</text><line x1="42" y1="45.44" x2="535" y2="45.44" class="nyc-grid-line"></line><text x="36" y="49.44" text-anchor="end" class="nyc-axis">4</text><text x="42.0" y="289" text-anchor="middle" class="nyc-axis">2013</text><text x="124.17" y="289" text-anchor="middle" class="nyc-axis">2015</text><text x="206.33" y="289" text-anchor="middle" class="nyc-axis">2017</text><text x="288.5" y="289" text-anchor="middle" class="nyc-axis">2019</text><text x="370.67" y="289" text-anchor="middle" class="nyc-axis">2021</text><text x="452.83" y="289" text-anchor="middle" class="nyc-axis">2023</text><text x="535.0" y="289" text-anchor="middle" class="nyc-axis">2025</text><line x1="329.58" y1="18" x2="329.58" y2="265" stroke="#767676" stroke-dasharray="4 4"></line><text x="329.58" y="22" text-anchor="middle" class="nyc-axis">2020</text><g class="nyc-borough-series nyc-borough-0"><polyline points="42.0,176.08 83.08,211.76 124.17,198.04 165.25,216.7 206.33,221.64 247.42,215.05 288.5,238.1 329.58,176.63 370.67,170.59 411.75,112.96 452.83,134.36 493.92,84.42 535.0,157.97" fill="none" stroke="#2166ac" stroke-width="2.5"></polyline><circle cx="42.0" cy="176.08" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2013 年，每千起事故死亡 1.62 人。" role="button"><title>布朗克斯，2013 年，每千起事故死亡 1.62 人。</title></circle><circle cx="83.08" cy="211.76" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2014 年，每千起事故死亡 0.97 人。" role="button"><title>布朗克斯，2014 年，每千起事故死亡 0.97 人。</title></circle><circle cx="124.17" cy="198.04" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2015 年，每千起事故死亡 1.22 人。" role="button"><title>布朗克斯，2015 年，每千起事故死亡 1.22 人。</title></circle><circle cx="165.25" cy="216.7" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2016 年，每千起事故死亡 0.88 人。" role="button"><title>布朗克斯，2016 年，每千起事故死亡 0.88 人。</title></circle><circle cx="206.33" cy="221.64" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2017 年，每千起事故死亡 0.79 人。" role="button"><title>布朗克斯，2017 年，每千起事故死亡 0.79 人。</title></circle><circle cx="247.42" cy="215.05" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2018 年，每千起事故死亡 0.91 人。" role="button"><title>布朗克斯，2018 年，每千起事故死亡 0.91 人。</title></circle><circle cx="288.5" cy="238.1" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2019 年，每千起事故死亡 0.49 人。" role="button"><title>布朗克斯，2019 年，每千起事故死亡 0.49 人。</title></circle><circle cx="329.58" cy="176.63" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2020 年，每千起事故死亡 1.61 人。" role="button"><title>布朗克斯，2020 年，每千起事故死亡 1.61 人。</title></circle><circle cx="370.67" cy="170.59" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2021 年，每千起事故死亡 1.72 人。" role="button"><title>布朗克斯，2021 年，每千起事故死亡 1.72 人。</title></circle><circle cx="411.75" cy="112.96" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2022 年，每千起事故死亡 2.77 人。" role="button"><title>布朗克斯，2022 年，每千起事故死亡 2.77 人。</title></circle><circle cx="452.83" cy="134.36" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2023 年，每千起事故死亡 2.38 人。" role="button"><title>布朗克斯，2023 年，每千起事故死亡 2.38 人。</title></circle><circle cx="493.92" cy="84.42" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2024 年，每千起事故死亡 3.29 人。" role="button"><title>布朗克斯，2024 年，每千起事故死亡 3.29 人。</title></circle><circle cx="535.0" cy="157.97" r="5" fill="#2166ac" class="nyc-mark" tabindex="0" aria-label="布朗克斯，2025 年，每千起事故死亡 1.95 人。" role="button"><title>布朗克斯，2025 年，每千起事故死亡 1.95 人。</title></circle></g><g class="nyc-borough-series nyc-borough-1"><polyline points="42.0,187.06 83.08,188.16 124.17,192.55 165.25,222.19 206.33,216.15 247.42,219.99 288.5,192.0 329.58,155.22 370.67,146.99 411.75,152.48 452.83,147.54 493.92,137.11 535.0,127.23" fill="none" stroke="#a74334" stroke-width="2.5"></polyline><circle cx="42.0" cy="187.06" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2013 年，每千起事故死亡 1.42 人。" role="button"><title>布鲁克林，2013 年，每千起事故死亡 1.42 人。</title></circle><circle cx="83.08" cy="188.16" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2014 年，每千起事故死亡 1.40 人。" role="button"><title>布鲁克林，2014 年，每千起事故死亡 1.40 人。</title></circle><circle cx="124.17" cy="192.55" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2015 年，每千起事故死亡 1.32 人。" role="button"><title>布鲁克林，2015 年，每千起事故死亡 1.32 人。</title></circle><circle cx="165.25" cy="222.19" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2016 年，每千起事故死亡 0.78 人。" role="button"><title>布鲁克林，2016 年，每千起事故死亡 0.78 人。</title></circle><circle cx="206.33" cy="216.15" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2017 年，每千起事故死亡 0.89 人。" role="button"><title>布鲁克林，2017 年，每千起事故死亡 0.89 人。</title></circle><circle cx="247.42" cy="219.99" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2018 年，每千起事故死亡 0.82 人。" role="button"><title>布鲁克林，2018 年，每千起事故死亡 0.82 人。</title></circle><circle cx="288.5" cy="192.0" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2019 年，每千起事故死亡 1.33 人。" role="button"><title>布鲁克林，2019 年，每千起事故死亡 1.33 人。</title></circle><circle cx="329.58" cy="155.22" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2020 年，每千起事故死亡 2.00 人。" role="button"><title>布鲁克林，2020 年，每千起事故死亡 2.00 人。</title></circle><circle cx="370.67" cy="146.99" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2021 年，每千起事故死亡 2.15 人。" role="button"><title>布鲁克林，2021 年，每千起事故死亡 2.15 人。</title></circle><circle cx="411.75" cy="152.48" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2022 年，每千起事故死亡 2.05 人。" role="button"><title>布鲁克林，2022 年，每千起事故死亡 2.05 人。</title></circle><circle cx="452.83" cy="147.54" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2023 年，每千起事故死亡 2.14 人。" role="button"><title>布鲁克林，2023 年，每千起事故死亡 2.14 人。</title></circle><circle cx="493.92" cy="137.11" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2024 年，每千起事故死亡 2.33 人。" role="button"><title>布鲁克林，2024 年，每千起事故死亡 2.33 人。</title></circle><circle cx="535.0" cy="127.23" r="5" fill="#a74334" class="nyc-mark" tabindex="0" aria-label="布鲁克林，2025 年，每千起事故死亡 2.51 人。" role="button"><title>布鲁克林，2025 年，每千起事故死亡 2.51 人。</title></circle></g><g class="nyc-borough-series nyc-borough-2"><polyline points="42.0,213.4 83.08,218.34 124.17,236.46 165.25,213.4 206.33,207.92 247.42,229.87 288.5,215.6 329.58,159.06 370.67,140.4 411.75,155.22 452.83,134.91 493.92,117.35 535.0,136.56" fill="none" stroke="#307748" stroke-width="2.5"></polyline><circle cx="42.0" cy="213.4" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2013 年，每千起事故死亡 0.94 人。" role="button"><title>曼哈顿，2013 年，每千起事故死亡 0.94 人。</title></circle><circle cx="83.08" cy="218.34" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2014 年，每千起事故死亡 0.85 人。" role="button"><title>曼哈顿，2014 年，每千起事故死亡 0.85 人。</title></circle><circle cx="124.17" cy="236.46" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2015 年，每千起事故死亡 0.52 人。" role="button"><title>曼哈顿，2015 年，每千起事故死亡 0.52 人。</title></circle><circle cx="165.25" cy="213.4" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2016 年，每千起事故死亡 0.94 人。" role="button"><title>曼哈顿，2016 年，每千起事故死亡 0.94 人。</title></circle><circle cx="206.33" cy="207.92" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2017 年，每千起事故死亡 1.04 人。" role="button"><title>曼哈顿，2017 年，每千起事故死亡 1.04 人。</title></circle><circle cx="247.42" cy="229.87" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2018 年，每千起事故死亡 0.64 人。" role="button"><title>曼哈顿，2018 年，每千起事故死亡 0.64 人。</title></circle><circle cx="288.5" cy="215.6" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2019 年，每千起事故死亡 0.90 人。" role="button"><title>曼哈顿，2019 年，每千起事故死亡 0.90 人。</title></circle><circle cx="329.58" cy="159.06" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2020 年，每千起事故死亡 1.93 人。" role="button"><title>曼哈顿，2020 年，每千起事故死亡 1.93 人。</title></circle><circle cx="370.67" cy="140.4" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2021 年，每千起事故死亡 2.27 人。" role="button"><title>曼哈顿，2021 年，每千起事故死亡 2.27 人。</title></circle><circle cx="411.75" cy="155.22" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2022 年，每千起事故死亡 2.00 人。" role="button"><title>曼哈顿，2022 年，每千起事故死亡 2.00 人。</title></circle><circle cx="452.83" cy="134.91" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2023 年，每千起事故死亡 2.37 人。" role="button"><title>曼哈顿，2023 年，每千起事故死亡 2.37 人。</title></circle><circle cx="493.92" cy="117.35" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2024 年，每千起事故死亡 2.69 人。" role="button"><title>曼哈顿，2024 年，每千起事故死亡 2.69 人。</title></circle><circle cx="535.0" cy="136.56" r="5" fill="#307748" class="nyc-mark" tabindex="0" aria-label="曼哈顿，2025 年，每千起事故死亡 2.34 人。" role="button"><title>曼哈顿，2025 年，每千起事故死亡 2.34 人。</title></circle></g><g class="nyc-borough-series nyc-borough-3"><polyline points="42.0,165.65 83.08,195.29 124.17,199.13 165.25,223.83 206.33,207.92 247.42,194.74 288.5,208.46 329.58,142.6 370.67,169.49 411.75,172.79 452.83,122.84 493.92,169.49 535.0,145.89" fill="none" stroke="#762a83" stroke-width="2.5"></polyline><circle cx="42.0" cy="165.65" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2013 年，每千起事故死亡 1.81 人。" role="button"><title>皇后区，2013 年，每千起事故死亡 1.81 人。</title></circle><circle cx="83.08" cy="195.29" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2014 年，每千起事故死亡 1.27 人。" role="button"><title>皇后区，2014 年，每千起事故死亡 1.27 人。</title></circle><circle cx="124.17" cy="199.13" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2015 年，每千起事故死亡 1.20 人。" role="button"><title>皇后区，2015 年，每千起事故死亡 1.20 人。</title></circle><circle cx="165.25" cy="223.83" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2016 年，每千起事故死亡 0.75 人。" role="button"><title>皇后区，2016 年，每千起事故死亡 0.75 人。</title></circle><circle cx="206.33" cy="207.92" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2017 年，每千起事故死亡 1.04 人。" role="button"><title>皇后区，2017 年，每千起事故死亡 1.04 人。</title></circle><circle cx="247.42" cy="194.74" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2018 年，每千起事故死亡 1.28 人。" role="button"><title>皇后区，2018 年，每千起事故死亡 1.28 人。</title></circle><circle cx="288.5" cy="208.46" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2019 年，每千起事故死亡 1.03 人。" role="button"><title>皇后区，2019 年，每千起事故死亡 1.03 人。</title></circle><circle cx="329.58" cy="142.6" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2020 年，每千起事故死亡 2.23 人。" role="button"><title>皇后区，2020 年，每千起事故死亡 2.23 人。</title></circle><circle cx="370.67" cy="169.49" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2021 年，每千起事故死亡 1.74 人。" role="button"><title>皇后区，2021 年，每千起事故死亡 1.74 人。</title></circle><circle cx="411.75" cy="172.79" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2022 年，每千起事故死亡 1.68 人。" role="button"><title>皇后区，2022 年，每千起事故死亡 1.68 人。</title></circle><circle cx="452.83" cy="122.84" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2023 年，每千起事故死亡 2.59 人。" role="button"><title>皇后区，2023 年，每千起事故死亡 2.59 人。</title></circle><circle cx="493.92" cy="169.49" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2024 年，每千起事故死亡 1.74 人。" role="button"><title>皇后区，2024 年，每千起事故死亡 1.74 人。</title></circle><circle cx="535.0" cy="145.89" r="5" fill="#762a83" class="nyc-mark" tabindex="0" aria-label="皇后区，2025 年，每千起事故死亡 2.17 人。" role="button"><title>皇后区，2025 年，每千起事故死亡 2.17 人。</title></circle></g><g class="nyc-borough-series nyc-borough-4"><polyline points="42.0,238.65 83.08,182.12 124.17,161.26 165.25,191.45 206.33,194.74 247.42,202.98 288.5,204.62 329.58,81.12 370.67,141.5 411.75,103.63 452.83,164.0 493.92,41.05 535.0,166.2" fill="none" stroke="#595959" stroke-width="2.5"></polyline><circle cx="42.0" cy="238.65" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2013 年，每千起事故死亡 0.48 人。" role="button"><title>史泰登岛，2013 年，每千起事故死亡 0.48 人。</title></circle><circle cx="83.08" cy="182.12" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2014 年，每千起事故死亡 1.51 人。" role="button"><title>史泰登岛，2014 年，每千起事故死亡 1.51 人。</title></circle><circle cx="124.17" cy="161.26" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2015 年，每千起事故死亡 1.89 人。" role="button"><title>史泰登岛，2015 年，每千起事故死亡 1.89 人。</title></circle><circle cx="165.25" cy="191.45" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2016 年，每千起事故死亡 1.34 人。" role="button"><title>史泰登岛，2016 年，每千起事故死亡 1.34 人。</title></circle><circle cx="206.33" cy="194.74" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2017 年，每千起事故死亡 1.28 人。" role="button"><title>史泰登岛，2017 年，每千起事故死亡 1.28 人。</title></circle><circle cx="247.42" cy="202.98" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2018 年，每千起事故死亡 1.13 人。" role="button"><title>史泰登岛，2018 年，每千起事故死亡 1.13 人。</title></circle><circle cx="288.5" cy="204.62" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2019 年，每千起事故死亡 1.10 人。" role="button"><title>史泰登岛，2019 年，每千起事故死亡 1.10 人。</title></circle><circle cx="329.58" cy="81.12" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2020 年，每千起事故死亡 3.35 人。" role="button"><title>史泰登岛，2020 年，每千起事故死亡 3.35 人。</title></circle><circle cx="370.67" cy="141.5" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2021 年，每千起事故死亡 2.25 人。" role="button"><title>史泰登岛，2021 年，每千起事故死亡 2.25 人。</title></circle><circle cx="411.75" cy="103.63" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2022 年，每千起事故死亡 2.94 人。" role="button"><title>史泰登岛，2022 年，每千起事故死亡 2.94 人。</title></circle><circle cx="452.83" cy="164.0" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2023 年，每千起事故死亡 1.84 人。" role="button"><title>史泰登岛，2023 年，每千起事故死亡 1.84 人。</title></circle><circle cx="493.92" cy="41.05" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2024 年，每千起事故死亡 4.08 人。" role="button"><title>史泰登岛，2024 年，每千起事故死亡 4.08 人。</title></circle><circle cx="535.0" cy="166.2" r="5" fill="#595959" class="nyc-mark" tabindex="0" aria-label="史泰登岛，2025 年，每千起事故死亡 1.80 人。" role="button"><title>史泰登岛，2025 年，每千起事故死亡 1.80 人。</title></circle></g>
+                </svg>
+                <p class="nyc-chart-details" role="status">可选择图中的数据点，或展开下方数据表。</p>
+                <details class="nyc-chart-data">
+                  <summary>查看图表数据</summary>
+                  <div class="nyc-table-scroll">
+                    <table><thead><tr><th scope="col">年份</th><th scope="col">布朗克斯</th><th scope="col">布鲁克林</th><th scope="col">曼哈顿</th><th scope="col">皇后区</th><th scope="col">史泰登岛</th></tr></thead><tbody>
+              <tr><td>2013</td><td>1.62</td><td>1.42</td><td>0.94</td><td>1.81</td><td>0.48</td></tr>
+              <tr><td>2014</td><td>0.97</td><td>1.40</td><td>0.85</td><td>1.27</td><td>1.51</td></tr>
+              <tr><td>2015</td><td>1.22</td><td>1.32</td><td>0.52</td><td>1.20</td><td>1.89</td></tr>
+              <tr><td>2016</td><td>0.88</td><td>0.78</td><td>0.94</td><td>0.75</td><td>1.34</td></tr>
+              <tr><td>2017</td><td>0.79</td><td>0.89</td><td>1.04</td><td>1.04</td><td>1.28</td></tr>
+              <tr><td>2018</td><td>0.91</td><td>0.82</td><td>0.64</td><td>1.28</td><td>1.13</td></tr>
+              <tr><td>2019</td><td>0.49</td><td>1.33</td><td>0.90</td><td>1.03</td><td>1.10</td></tr>
+              <tr><td>2020</td><td>1.61</td><td>2.00</td><td>1.93</td><td>2.23</td><td>3.35</td></tr>
+              <tr><td>2021</td><td>1.72</td><td>2.15</td><td>2.27</td><td>1.74</td><td>2.25</td></tr>
+              <tr><td>2022</td><td>2.77</td><td>2.05</td><td>2.00</td><td>1.68</td><td>2.94</td></tr>
+              <tr><td>2023</td><td>2.38</td><td>2.14</td><td>2.37</td><td>2.59</td><td>1.84</td></tr>
+              <tr><td>2024</td><td>3.29</td><td>2.33</td><td>2.69</td><td>1.74</td><td>4.08</td></tr>
+              <tr><td>2025</td><td>1.95</td><td>2.51</td><td>2.34</td><td>2.17</td><td>1.80</td></tr>
+                    </tbody></table>
+                  </div>
+                </details>
+              </div>
+              <p class="nyc-chart-links"><a href="../../../projects/nyc-collisions/charts/viz_borough.html" target="_blank" rel="noopener">单独打开交互图</a> <a href="https://youtu.be/Da6dvZ8C3A0">查看录屏</a></p>
+              <details class="nyc-chart-static">
+                <summary>查看静态图</summary>
+                <figure class="nyc-trend-chart"><a href="../../../assets/illustrations/nyc-borough-visual.webp"><img src="../../../assets/illustrations/nyc-borough-visual.webp" alt="行政区分析" loading="lazy" decoding="async"></a></figure>
+              </details>
+            </div>
+            <div class="nyc-block" id="chart-hourly">
+              <h3>事故时段分析</h3>
+            <p>以柱状图展示全天 24 小时的事故数量，通过颜色编码表示平均事故严重度，在同一张图中呈现事故频率与伤亡程度的差异。</p>
+              <div class="nyc-live-chart">
+                <div class="nyc-chart-keys"><span><i style="--key-color:#4575b4" aria-hidden="true"></i>低于 0.32</span><span><i style="--key-color:#74add1" aria-hidden="true"></i>0.32–0.37</span><span><i style="--key-color:#d6683f" aria-hidden="true"></i>0.37–0.42</span><span><i style="--key-color:#b82f2c" aria-hidden="true"></i>高于 0.42</span></div>
+                <svg class="nyc-plot" viewBox="0 0 560 305" role="group" aria-label="查看图表数据">
+                  <line x1="42" y1="265.0" x2="535" y2="265.0" class="nyc-grid-line"></line><text x="36" y="269.0" text-anchor="end" class="nyc-axis">0</text><line x1="42" y1="205.12" x2="535" y2="205.12" class="nyc-grid-line"></line><text x="36" y="209.12" text-anchor="end" class="nyc-axis">40k</text><line x1="42" y1="145.24" x2="535" y2="145.24" class="nyc-grid-line"></line><text x="36" y="149.24" text-anchor="end" class="nyc-axis">80k</text><line x1="42" y1="85.36" x2="535" y2="85.36" class="nyc-grid-line"></line><text x="36" y="89.36" text-anchor="end" class="nyc-axis">120k</text><line x1="42" y1="25.48" x2="535" y2="25.48" class="nyc-grid-line"></line><text x="36" y="29.48" text-anchor="end" class="nyc-axis">160k</text><rect x="42.0" y="152.64" width="18.54" height="112.36" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="00:00，75,059 起事故，平均严重度 0.3929，187 人死亡。" role="button"><title>00:00，75,059 起事故，平均严重度 0.3929，187 人死亡。</title></rect><text x="52.27" y="289" text-anchor="middle" class="nyc-axis">00:00</text><rect x="62.54" y="204.98" width="18.54" height="60.02" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="01:00，40,094 起事故，平均严重度 0.4004，144 人死亡。" role="button"><title>01:00，40,094 起事故，平均严重度 0.4004，144 人死亡。</title></rect><rect x="83.08" y="218.64" width="18.54" height="46.36" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="02:00，30,971 起事故，平均严重度 0.4119，136 人死亡。" role="button"><title>02:00，30,971 起事故，平均严重度 0.4119，136 人死亡。</title></rect><rect x="103.62" y="224.12" width="18.54" height="40.88" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="03:00，27,308 起事故，平均严重度 0.4195，158 人死亡。" role="button"><title>03:00，27,308 起事故，平均严重度 0.4195，158 人死亡。</title></rect><rect x="124.17" y="218.59" width="18.54" height="46.41" fill="#b82f2c" class="nyc-mark" tabindex="0" aria-label="04:00，31,004 起事故，平均严重度 0.4327，199 人死亡。" role="button"><title>04:00，31,004 起事故，平均严重度 0.4327，199 人死亡。</title></rect><text x="134.44" y="289" text-anchor="middle" class="nyc-axis">04:00</text><rect x="144.71" y="214.8" width="18.54" height="50.2" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="05:00，33,537 起事故，平均严重度 0.3833，147 人死亡。" role="button"><title>05:00，33,537 起事故，平均严重度 0.3833，147 人死亡。</title></rect><rect x="165.25" y="188.44" width="18.54" height="76.56" fill="#74add1" class="nyc-mark" tabindex="0" aria-label="06:00，51,146 起事故，平均严重度 0.3498，152 人死亡。" role="button"><title>06:00，51,146 起事故，平均严重度 0.3498，152 人死亡。</title></rect><rect x="185.79" y="160.29" width="18.54" height="104.71" fill="#74add1" class="nyc-mark" tabindex="0" aria-label="07:00，69,948 起事故，平均严重度 0.3468，92 人死亡。" role="button"><title>07:00，69,948 起事故，平均严重度 0.3468，92 人死亡。</title></rect><rect x="206.33" y="80.24" width="18.54" height="184.76" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="08:00，123,425 起事故，平均严重度 0.2932，108 人死亡。" role="button"><title>08:00，123,425 起事故，平均严重度 0.2932，108 人死亡。</title></rect><text x="216.6" y="289" text-anchor="middle" class="nyc-axis">08:00</text><rect x="226.88" y="88.08" width="18.54" height="176.92" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="09:00，118,187 起事故，平均严重度 0.2644，105 人死亡。" role="button"><title>09:00，118,187 起事故，平均严重度 0.2644，105 人死亡。</title></rect><rect x="247.42" y="99.69" width="18.54" height="165.31" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="10:00，110,429 起事故，平均严重度 0.2594，125 人死亡。" role="button"><title>10:00，110,429 起事故，平均严重度 0.2594，125 人死亡。</title></rect><rect x="267.96" y="92.52" width="18.54" height="172.48" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="11:00，115,217 起事故，平均严重度 0.2750，109 人死亡。" role="button"><title>11:00，115,217 起事故，平均严重度 0.2750，109 人死亡。</title></rect><rect x="288.5" y="81.43" width="18.54" height="183.57" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="12:00，122,625 起事故，平均严重度 0.2844，120 人死亡。" role="button"><title>12:00，122,625 起事故，平均严重度 0.2844，120 人死亡。</title></rect><text x="298.77" y="289" text-anchor="middle" class="nyc-axis">12:00</text><rect x="309.04" y="72.67" width="18.54" height="192.33" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="13:00，128,478 起事故，平均严重度 0.2955，129 人死亡。" role="button"><title>13:00，128,478 起事故，平均严重度 0.2955，129 人死亡。</title></rect><rect x="329.58" y="42.86" width="18.54" height="222.14" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="14:00，148,391 起事故，平均严重度 0.3042，129 人死亡。" role="button"><title>14:00，148,391 起事故，平均严重度 0.3042，129 人死亡。</title></rect><rect x="350.12" y="55.21" width="18.54" height="209.79" fill="#74add1" class="nyc-mark" tabindex="0" aria-label="15:00，140,145 起事故，平均严重度 0.3369，129 人死亡。" role="button"><title>15:00，140,145 起事故，平均严重度 0.3369，129 人死亡。</title></rect><rect x="370.67" y="25.04" width="18.54" height="239.96" fill="#4575b4" class="nyc-mark" tabindex="0" aria-label="16:00，160,298 起事故，平均严重度 0.3124，132 人死亡。" role="button"><title>16:00，160,298 起事故，平均严重度 0.3124，132 人死亡。</title></rect><text x="380.94" y="289" text-anchor="middle" class="nyc-axis">16:00</text><rect x="391.21" y="29.67" width="18.54" height="235.33" fill="#74add1" class="nyc-mark" tabindex="0" aria-label="17:00，157,207 起事故，平均严重度 0.3304，181 人死亡。" role="button"><title>17:00，157,207 起事故，平均严重度 0.3304，181 人死亡。</title></rect><rect x="411.75" y="57.59" width="18.54" height="207.41" fill="#74add1" class="nyc-mark" tabindex="0" aria-label="18:00，138,553 起事故，平均严重度 0.3519，198 人死亡。" role="button"><title>18:00，138,553 起事故，平均严重度 0.3519，198 人死亡。</title></rect><rect x="432.29" y="93.57" width="18.54" height="171.43" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="19:00，114,516 起事故，平均严重度 0.3736，176 人死亡。" role="button"><title>19:00，114,516 起事故，平均严重度 0.3736，176 人死亡。</title></rect><rect x="452.83" y="121.26" width="18.54" height="143.74" fill="#d6683f" class="nyc-mark" tabindex="0" aria-label="20:00，96,019 起事故，平均严重度 0.3989，176 人死亡。" role="button"><title>20:00，96,019 起事故，平均严重度 0.3989，176 人死亡。</title></rect><text x="463.1" y="289" text-anchor="middle" class="nyc-axis">20:00</text><rect x="473.38" y="142.04" width="18.54" height="122.96" fill="#b82f2c" class="nyc-mark" tabindex="0" aria-label="21:00，82,142 起事故，平均严重度 0.4224，191 人死亡。" role="button"><title>21:00，82,142 起事故，平均严重度 0.4224，191 人死亡。</title></rect><rect x="493.92" y="153.07" width="18.54" height="111.93" fill="#b82f2c" class="nyc-mark" tabindex="0" aria-label="22:00，74,770 起事故，平均严重度 0.4238，180 人死亡。" role="button"><title>22:00，74,770 起事故，平均严重度 0.4238，180 人死亡。</title></rect><rect x="514.46" y="170.58" width="18.54" height="94.42" fill="#b82f2c" class="nyc-mark" tabindex="0" aria-label="23:00，63,076 起事故，平均严重度 0.4350，189 人死亡。" role="button"><title>23:00，63,076 起事故，平均严重度 0.4350，189 人死亡。</title></rect>
+                </svg>
+                <p class="nyc-chart-details" role="status">可选择图中的数据点，或展开下方数据表。</p>
+                <details class="nyc-chart-data">
+                  <summary>查看图表数据</summary>
+                  <div class="nyc-table-scroll">
+                    <table><thead><tr><th scope="col">时段</th><th scope="col">事故数</th><th scope="col">平均严重度</th><th scope="col">死亡人数</th></tr></thead><tbody>
+              <tr><td>00:00</td><td>75,059</td><td>0.3929</td><td>187</td></tr>
+              <tr><td>01:00</td><td>40,094</td><td>0.4004</td><td>144</td></tr>
+              <tr><td>02:00</td><td>30,971</td><td>0.4119</td><td>136</td></tr>
+              <tr><td>03:00</td><td>27,308</td><td>0.4195</td><td>158</td></tr>
+              <tr><td>04:00</td><td>31,004</td><td>0.4327</td><td>199</td></tr>
+              <tr><td>05:00</td><td>33,537</td><td>0.3833</td><td>147</td></tr>
+              <tr><td>06:00</td><td>51,146</td><td>0.3498</td><td>152</td></tr>
+              <tr><td>07:00</td><td>69,948</td><td>0.3468</td><td>92</td></tr>
+              <tr><td>08:00</td><td>123,425</td><td>0.2932</td><td>108</td></tr>
+              <tr><td>09:00</td><td>118,187</td><td>0.2644</td><td>105</td></tr>
+              <tr><td>10:00</td><td>110,429</td><td>0.2594</td><td>125</td></tr>
+              <tr><td>11:00</td><td>115,217</td><td>0.2750</td><td>109</td></tr>
+              <tr><td>12:00</td><td>122,625</td><td>0.2844</td><td>120</td></tr>
+              <tr><td>13:00</td><td>128,478</td><td>0.2955</td><td>129</td></tr>
+              <tr><td>14:00</td><td>148,391</td><td>0.3042</td><td>129</td></tr>
+              <tr><td>15:00</td><td>140,145</td><td>0.3369</td><td>129</td></tr>
+              <tr><td>16:00</td><td>160,298</td><td>0.3124</td><td>132</td></tr>
+              <tr><td>17:00</td><td>157,207</td><td>0.3304</td><td>181</td></tr>
+              <tr><td>18:00</td><td>138,553</td><td>0.3519</td><td>198</td></tr>
+              <tr><td>19:00</td><td>114,516</td><td>0.3736</td><td>176</td></tr>
+              <tr><td>20:00</td><td>96,019</td><td>0.3989</td><td>176</td></tr>
+              <tr><td>21:00</td><td>82,142</td><td>0.4224</td><td>191</td></tr>
+              <tr><td>22:00</td><td>74,770</td><td>0.4238</td><td>180</td></tr>
+              <tr><td>23:00</td><td>63,076</td><td>0.4350</td><td>189</td></tr>
+                    </tbody></table>
+                  </div>
+                </details>
+              </div>
+              <p class="nyc-chart-links"><a href="../../../projects/nyc-collisions/charts/viz_hourly.html" target="_blank" rel="noopener">单独打开交互图</a> <a href="https://youtu.be/wWwX9CBbwkE">查看录屏</a></p>
+              <details class="nyc-chart-static">
+                <summary>查看静态图</summary>
+                <figure class="nyc-trend-chart"><a href="../../../assets/illustrations/nyc-hour-visual.webp"><img src="../../../assets/illustrations/nyc-hour-visual.webp" alt="事故时段分析" loading="lazy" decoding="async"></a></figure>
+              </details>
+            </div>
+            <div class="nyc-block" id="chart-factors">
+              <h3>促成因素分析</h3>
+            <p>采用气泡图同时呈现三个统计维度：</p>
+            <ul>
+            <li>横轴：促成因素出现频率（点选气泡可查看排名）</li>
+            <li>纵轴：平均事故严重度</li>
+            <li>气泡大小：关联死亡人数</li>
+            </ul>
+            <p>这一设计便于识别出现频率较低、但相关伤亡程度较高的促成因素。</p>
+                          <div class="nyc-live-chart">
+                <div class="nyc-chart-keys"><span><i style="--key-color:#777777" aria-hidden="true"></i>低于 0.40</span><span><i style="--key-color:#307748" aria-hidden="true"></i>0.40–0.69</span><span><i style="--key-color:#2166ac" aria-hidden="true"></i>0.70 及以上</span></div>
+                <svg class="nyc-plot" viewBox="0 0 560 305" role="group" aria-label="查看图表数据">
+                  <line x1="42" y1="265.0" x2="535" y2="265.0" class="nyc-grid-line"></line><text x="36" y="269.0" text-anchor="end" class="nyc-axis">0.00</text><line x1="42" y1="211.3" x2="535" y2="211.3" class="nyc-grid-line"></line><text x="36" y="215.3" text-anchor="end" class="nyc-axis">0.25</text><line x1="42" y1="157.61" x2="535" y2="157.61" class="nyc-grid-line"></line><text x="36" y="161.61" text-anchor="end" class="nyc-axis">0.50</text><line x1="42" y1="103.91" x2="535" y2="103.91" class="nyc-grid-line"></line><text x="36" y="107.91" text-anchor="end" class="nyc-axis">0.75</text><line x1="42" y1="50.22" x2="535" y2="50.22" class="nyc-grid-line"></line><text x="36" y="54.22" text-anchor="end" class="nyc-axis">1.00</text><text x="42" y="291" text-anchor="start" class="nyc-axis">出现次数较多</text><text x="535" y="291" text-anchor="end" class="nyc-axis">出现次数较少</text><circle cx="66.0" cy="186.39" r="22.0" fill="#777777" fill-opacity="0.65" stroke="#777777" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="驾驶员分心或注意力不集中，出现 562,916 次（第 1 位），平均严重度 0.366，相关死亡 497 人。" role="button"><title>驾驶员分心或注意力不集中，出现 562,916 次（第 1 位），平均严重度 0.366，相关死亡 497 人。</title></circle><circle cx="479.45" cy="100.69" r="21.84" fill="#2166ac" fill-opacity="0.65" stroke="#2166ac" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="超速，出现 41,797 次（第 13 位），平均严重度 0.765，相关死亡 490 人。" role="button"><title>超速，出现 41,797 次（第 13 位），平均严重度 0.765，相关死亡 490 人。</title></circle><circle cx="473.04" cy="103.05" r="17.95" fill="#2166ac" fill-opacity="0.65" stroke="#2166ac" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="忽视交通信号或标志，出现 49,882 次（第 11 位），平均严重度 0.754，相关死亡 331 人。" role="button"><title>忽视交通信号或标志，出现 49,882 次（第 11 位），平均严重度 0.754，相关死亡 331 人。</title></circle><circle cx="390.92" cy="149.88" r="17.76" fill="#307748" fill-opacity="0.65" stroke="#307748" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="未按规定让行，出现 153,388 次（第 2 位），平均严重度 0.536，相关死亡 324 人。" role="button"><title>未按规定让行，出现 153,388 次（第 2 位），平均严重度 0.536，相关死亡 324 人。</title></circle><circle cx="490.34" cy="153.74" r="11.12" fill="#307748" fill-opacity="0.65" stroke="#307748" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="涉及酒精，出现 28,074 次（第 15 位），平均严重度 0.518，相关死亡 127 人。" role="button"><title>涉及酒精，出现 28,074 次（第 15 位），平均严重度 0.518，相关死亡 127 人。</title></circle><circle cx="500.81" cy="85.66" r="10.86" fill="#2166ac" fill-opacity="0.65" stroke="#2166ac" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="行人失误，出现 14,877 次（第 20 位），平均严重度 0.835，相关死亡 121 人。" role="button"><title>行人失误，出现 14,877 次（第 20 位），平均严重度 0.835，相关死亡 121 人。</title></circle><circle cx="511.0" cy="50.0" r="7.64" fill="#2166ac" fill-opacity="0.65" stroke="#2166ac" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="身体不适，出现 2,034 次（第 35 位），平均严重度 1.001，相关死亡 60 人。" role="button"><title>身体不适，出现 2,034 次（第 35 位），平均严重度 1.001，相关死亡 60 人。</title></circle><circle cx="449.84" cy="212.38" r="7.38" fill="#777777" fill-opacity="0.65" stroke="#777777" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="超车不当，出现 79,119 次（第 6 位），平均严重度 0.245，相关死亡 56 人。" role="button"><title>超车不当，出现 79,119 次（第 6 位），平均严重度 0.245，相关死亡 56 人。</title></circle><circle cx="425.72" cy="195.84" r="7.18" fill="#777777" fill-opacity="0.65" stroke="#777777" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="其他车辆因素，出现 109,525 次（第 4 位），平均严重度 0.322，相关死亡 53 人。" role="button"><title>其他车辆因素，出现 109,525 次（第 4 位），平均严重度 0.322，相关死亡 53 人。</title></circle><circle cx="440.85" cy="236.65" r="6.84" fill="#777777" fill-opacity="0.65" stroke="#777777" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="倒车不当，出现 90,455 次（第 5 位），平均严重度 0.132，相关死亡 48 人。" role="button"><title>倒车不当，出现 90,455 次（第 5 位），平均严重度 0.132，相关死亡 48 人。</title></circle><circle cx="503.36" cy="129.9" r="6.0" fill="#307748" fill-opacity="0.65" stroke="#307748" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="身体障碍，出现 11,661 次（第 22 位），平均严重度 0.629，相关死亡 37 人。" role="button"><title>身体障碍，出现 11,661 次（第 22 位），平均严重度 0.629，相关死亡 37 人。</title></circle><circle cx="397.79" cy="169.64" r="5.13" fill="#307748" fill-opacity="0.65" stroke="#307748" stroke-width="1.4" class="nyc-mark" tabindex="0" aria-label="跟车过近，出现 144,722 次（第 3 位），平均严重度 0.444，相关死亡 27 人。" role="button"><title>跟车过近，出现 144,722 次（第 3 位），平均严重度 0.444，相关死亡 27 人。</title></circle>
+                </svg>
+                <p class="nyc-chart-details" role="status">可选择图中的数据点，或展开下方数据表。</p>
+                <details class="nyc-chart-data">
+                  <summary>查看图表数据</summary>
+                  <div class="nyc-table-scroll">
+                    <table><thead><tr><th scope="col">促成因素</th><th scope="col">出现次数</th><th scope="col">频率名次</th><th scope="col">平均严重度</th><th scope="col">相关死亡人数</th></tr></thead><tbody>
+              <tr><td>驾驶员分心或注意力不集中</td><td>562,916</td><td>1</td><td>0.366</td><td>497</td></tr>
+              <tr><td>未按规定让行</td><td>153,388</td><td>2</td><td>0.536</td><td>324</td></tr>
+              <tr><td>跟车过近</td><td>144,722</td><td>3</td><td>0.444</td><td>27</td></tr>
+              <tr><td>其他车辆因素</td><td>109,525</td><td>4</td><td>0.322</td><td>53</td></tr>
+              <tr><td>倒车不当</td><td>90,455</td><td>5</td><td>0.132</td><td>48</td></tr>
+              <tr><td>超车不当</td><td>79,119</td><td>6</td><td>0.245</td><td>56</td></tr>
+              <tr><td>忽视交通信号或标志</td><td>49,882</td><td>11</td><td>0.754</td><td>331</td></tr>
+              <tr><td>超速</td><td>41,797</td><td>13</td><td>0.765</td><td>490</td></tr>
+              <tr><td>涉及酒精</td><td>28,074</td><td>15</td><td>0.518</td><td>127</td></tr>
+              <tr><td>行人失误</td><td>14,877</td><td>20</td><td>0.835</td><td>121</td></tr>
+              <tr><td>身体障碍</td><td>11,661</td><td>22</td><td>0.629</td><td>37</td></tr>
+              <tr><td>身体不适</td><td>2,034</td><td>35</td><td>1.001</td><td>60</td></tr>
+                    </tbody></table>
+                  </div>
+                </details>
+              </div>
+              <p class="nyc-chart-links"><a href="../../../projects/nyc-collisions/charts/viz_factors.html" target="_blank" rel="noopener">单独打开交互图</a> <a href="https://youtu.be/SzaiQNpgj8Y">查看录屏</a></p>
+              <details class="nyc-chart-static">
+                <summary>查看静态图</summary>
+                <figure class="nyc-trend-chart"><a href="../../../assets/illustrations/nyc-factor-visual.webp"><img src="../../../assets/illustrations/nyc-factor-visual.webp" alt="促成因素分析" loading="lazy" decoding="async"></a></figure>
+              </details>
+            </div>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/problem.webp" width="26"/>项目资源</h2>
+            <ul class="nyc-resources" role="list">
+            <li><a href="https://github.com/Yayun-Zhou/nyc-collision-analysis">GitHub — 项目源码</a><p>查看 Scala 清洗、Spark 统计和 Hive SQL 查询的实现。</p></li>
+            <li><a href="https://medium.com/@yz10488/beyond-crash-counts-unexpected-patterns-in-14-years-of-nyc-collision-data-097a28beb082">Medium — Beyond Crash Counts</a><p>英文项目文章，串起事故数量下降和伤亡后果变化的主要发现。</p></li>
+            <li><a href="#chart-borough">行政区交互式可视化</a><p>比较五个行政区的每千起事故死亡人数。</p></li>
+            <li><a href="#chart-hourly">事故时段交互式可视化</a><p>查看各小时的事故数量、平均严重度和死亡人数。</p></li>
+            <li><a href="#chart-factors">促成因素交互式可视化</a><p>比较不同促成因素的出现频率、严重度和关联死亡人数。</p></li>
+            <li><a href="https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95">NYC Open Data — 原始数据集</a><p>查看公开碰撞记录和字段说明。</p></li>
+            </ul>
+          </section>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

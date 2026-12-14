@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1498px" preserveAspectRatio="none" style="width:1294px;height:1498px;" version="1.1" viewBox="0 0 1294 1498" width="1294px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="94" x="596.5" y="23.2559">SD2: Vehicle Exit</text><rect fill="#EEEEEE" height="475.4302" style="stroke:#000000;stroke-width:1.0;" width="10" x="178.5" y="180.0454"/><rect fill="#EEEEEE" height="765.7202" style="stroke:#000000;stroke-width:1.0;" width="10" x="178.5" y="715.9233"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="271.9409"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="348.0376"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="473.582"/><rect fill="#EEEEEE" height="41.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="754.5723"/><rect fill="#EEEEEE" height="41.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="830.6689"/><rect fill="#EEEEEE" height="276.7891" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="982.8623"/><rect fill="#EEEEEE" height="65.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="466.5" y="526.8799"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="466.5" y="1071.7578"/><rect fill="#EEEEEE" height="65.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="466.5" y="1112.4067"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="616.5" y="553.5288"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="616.5" y="1139.0557"/><rect fill="#EEEEEE" height="171.1934" style="stroke:#000000;stroke-width:1.0;" width="10" x="764.5" y="742.5723"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="891.5" y="1219.0024"/><rect fill="#EEEEEE" height="59.5977" style="stroke:#000000;stroke-width:1.0;" width="10" x="1019" y="1286.3003"/><rect fill="#EEEEEE" height="14.1499" style="stroke:#000000;stroke-width:1.0;" width="10" x="1171" y="1384.5469"/><rect fill="#FFFFFF" height="453.4302" style="stroke:#000000;stroke-width:2.0;" width="719" x="10" y="195.0454"/><rect fill="#FFFFFF" height="410.9824" style="stroke:none;stroke-width:1.0;" width="719" x="10" y="237.4932"/><rect fill="#FFFFFF" height="69.0967" style="stroke:#000000;stroke-width:2.0;" width="294" x="103.5" y="313.5898"/><rect fill="#FFFFFF" height="244.7891" style="stroke:#000000;stroke-width:2.0;" width="699" x="20" y="396.6865"/><rect fill="#FFFFFF" height="202.3413" style="stroke:none;stroke-width:1.0;" width="699" x="20" y="439.1343"/><rect fill="#FFFFFF" height="69.0967" style="stroke:#000000;stroke-width:2.0;" width="562.5" x="267.5" y="810.8701"/><rect fill="#FFFFFF" height="580.6768" style="stroke:#000000;stroke-width:2.0;" width="1257" x="20" y="893.9668"/><rect fill="#FFFFFF" height="511.5801" style="stroke:none;stroke-width:1.0;" width="1257" x="20" y="963.0635"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="58" x2="58" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="183.5" x2="183.5" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="332.5" x2="332.5" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="471" x2="471" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="621" x2="621" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="769" x2="769" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="896" x2="896" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="1024" x2="1024" y1="109.5977" y2="1491.6436"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="1176" x2="1176" y1="1385.2974" y2="1491.6436"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="51" x="30" y="107.0547">Operator</text><ellipse cx="58.5" cy="42.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#000000;stroke-width:2.0;"/><path d="M58.5,50.7988 L58.5,77.7988 M45.5,58.7988 L71.5,58.7988 M58.5,77.7988 L45.5,92.7988 M58.5,77.7988 L71.5,92.7988 " fill="none" style="stroke:#000000;stroke-width:2.0;"/><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="120" x="123.5" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="106" x="130.5" y="99.0547">xgp:ExitGatePanel</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="90" x="287.5" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="76" x="294.5" y="99.0547">pl:ParkingLot</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="85" x="429" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="71" x="436" y="99.0547">ticket:Ticket</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="155" x="544" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="141" x="551" y="99.0547">strategy:PricingStrategy</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="81" x="729" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="67" x="736" y="99.0547">xg:ExitGate</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="113" x="840" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="99" x="847" y="99.0547">spot:ParkingSpot</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="82" x="983" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="68" x="990" y="99.0547">el:EventLog</text><rect fill="#EEEEEE" height="475.4302" style="stroke:#000000;stroke-width:1.0;" width="10" x="178.5" y="180.0454"/><rect fill="#EEEEEE" height="765.7202" style="stroke:#000000;stroke-width:1.0;" width="10" x="178.5" y="715.9233"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="271.9409"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="348.0376"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="473.582"/><rect fill="#EEEEEE" height="41.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="754.5723"/><rect fill="#EEEEEE" height="41.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="830.6689"/><rect fill="#EEEEEE" height="276.7891" style="stroke:#000000;stroke-width:1.0;" width="10" x="327.5" y="982.8623"/><rect fill="#EEEEEE" height="65.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="466.5" y="526.8799"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="466.5" y="1071.7578"/><rect fill="#EEEEEE" height="65.2979" style="stroke:#000000;stroke-width:1.0;" width="10" x="466.5" y="1112.4067"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="616.5" y="553.5288"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="616.5" y="1139.0557"/><rect fill="#EEEEEE" height="171.1934" style="stroke:#000000;stroke-width:1.0;" width="10" x="764.5" y="742.5723"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="891.5" y="1219.0024"/><rect fill="#EEEEEE" height="59.5977" style="stroke:#000000;stroke-width:1.0;" width="10" x="1019" y="1286.3003"/><rect fill="#EEEEEE" height="14.1499" style="stroke:#000000;stroke-width:1.0;" width="10" x="1171" y="1384.5469"/><rect fill="#DDDDDD" height="3" style="stroke:#DDDDDD;stroke-width:1.0;" width="1287" x="0" y="139.4971"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="1287" y1="139.4971" y2="139.4971"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="1287" y1="142.4971" y2="142.4971"/><rect fill="#DDDDDD" height="21.7988" style="stroke:#000000;stroke-width:2.0;" width="98" x="594.5" y="129.5977"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="81" x="600.5" y="144.8535">Lookup Phase</text><polygon fill="#000000" points="166.5,176.0454,176.5,180.0454,166.5,184.0454,170.5,180.0454" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="58.5" x2="172.5" y1="180.0454" y2="180.0454"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="93" x="72" y="175.7144">click Look up ticket</text><path d="M10,195.0454 L69,195.0454 L69,200.0454 L59,210.0454 L10,210.0454 L10,195.0454 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="453.4302" style="stroke:#000000;stroke-width:2.0;" width="719" x="10" y="195.0454"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="25" y="207.3013">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="93" x="84" y="208.3013">[query is empty]</text><polygon fill="#000000" points="69.5,210.8442,59.5,214.8442,69.5,218.8442,65.5,214.8442" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="63.5" x2="177.5" y1="214.8442" y2="214.8442"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="61" x="88" y="226.1621">display error</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="729" y1="238.4932" y2="238.4932"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="107" x="15" y="249.749">[query is provided]</text><polygon fill="#000000" points="315.5,267.9409,325.5,271.9409,315.5,275.9409,319.5,271.9409" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="188.5" x2="321.5" y1="271.9409" y2="271.9409"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="81" x="217.5" y="267.6099">getTicket(query)</text><polygon fill="#000000" points="199.5,279.9409,189.5,283.9409,199.5,287.9409,195.5,283.9409" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="193.5" x2="331.5" y1="283.9409" y2="283.9409"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="82" x="219.5" y="295.2588">Optional&lt;Ticket&gt;</text><path d="M103.5,313.5898 L162.5,313.5898 L162.5,318.5898 L152.5,328.5898 L103.5,328.5898 L103.5,313.5898 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="69.0967" style="stroke:#000000;stroke-width:2.0;" width="294" x="103.5" y="313.5898"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="118.5" y="325.8457">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="111" x="177.5" y="326.8457">[ticket ID not found]</text><polygon fill="#000000" points="315.5,344.0376,325.5,348.0376,315.5,352.0376,319.5,348.0376" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="188.5" x2="321.5" y1="348.0376" y2="348.0376"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="120" x="198" y="343.7065">findTicketByPlate(query)</text><polygon fill="#000000" points="199.5,356.0376,189.5,360.0376,199.5,364.0376,195.5,360.0376" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="193.5" x2="331.5" y1="360.0376" y2="360.0376"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="82" x="219.5" y="371.3555">Optional&lt;Ticket&gt;</text><path d="M20,396.6865 L79,396.6865 L79,401.6865 L69,411.6865 L20,411.6865 L20,396.6865 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="244.7891" style="stroke:#000000;stroke-width:2.0;" width="699" x="20" y="396.6865"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="35" y="408.9424">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="96" x="94" y="409.9424">[ticket not found]</text><polygon fill="#000000" points="69.5,412.4854,59.5,416.4854,69.5,420.4854,65.5,416.4854" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="63.5" x2="177.5" y1="416.4854" y2="416.4854"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="61" x="88" y="427.8032">display error</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="20" x2="719" y1="440.1343" y2="440.1343"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="75" x="25" y="451.3901">[ticket found]</text><polygon fill="#000000" points="315.5,469.582,325.5,473.582,315.5,477.582,319.5,473.582" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="188.5" x2="321.5" y1="473.582" y2="473.582"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="64" x="226" y="469.251">getStrategy()</text><polygon fill="#000000" points="199.5,481.582,189.5,485.582,199.5,489.582,195.5,485.582" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="193.5" x2="331.5" y1="485.582" y2="485.582"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="40" x="240.5" y="496.8999">strategy</text><polygon fill="#000000" points="454.5,522.8799,464.5,526.8799,454.5,530.8799,458.5,526.8799" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="188.5" x2="460.5" y1="526.8799" y2="526.8799"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="110" x="272.5" y="522.5488">calculateFee(strategy)</text><polygon fill="#000000" points="604.5,549.5288,614.5,553.5288,604.5,557.5288,608.5,553.5288" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="476.5" x2="610.5" y1="553.5288" y2="553.5288"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="105" x="494" y="549.1978">calculate(durationMs)</text><polygon fill="#000000" points="487.5,561.5288,477.5,565.5288,487.5,569.5288,483.5,565.5288" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="481.5" x2="620.5" y1="565.5288" y2="565.5288"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="66" x="516" y="576.8467">estimatedFee</text><polygon fill="#000000" points="199.5,588.1777,189.5,592.1777,199.5,596.1777,195.5,592.1777" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="193.5" x2="470.5" y1="592.1777" y2="592.1777"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="66" x="297" y="603.4956">estimatedFee</text><polygon fill="#000000" points="69.5,614.8267,59.5,618.8267,69.5,622.8267,65.5,618.8267" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="63.5" x2="177.5" y1="618.8267" y2="618.8267"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="96" x="70.5" y="630.1445">display fee estimate</text><rect fill="#DDDDDD" height="3" style="stroke:#DDDDDD;stroke-width:1.0;" width="1287" x="0" y="675.375"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="1287" y1="675.375" y2="675.375"/><line style="stroke:#000000;stroke-width:1.0;" x1="0" x2="1287" y1="678.375" y2="678.375"/><rect fill="#DDDDDD" height="21.7988" style="stroke:#000000;stroke-width:2.0;" width="102" x="592.5" y="665.4756"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="85" x="598.5" y="680.7314">Confirm Phase</text><polygon fill="#000000" points="166.5,711.9233,176.5,715.9233,166.5,719.9233,170.5,715.9233" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="58.5" x2="172.5" y1="715.9233" y2="715.9233"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="83" x="77" y="711.5923">click Confirm exit</text><polygon fill="#000000" points="752.5,738.5723,762.5,742.5723,752.5,746.5723,756.5,742.5723" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="188.5" x2="758.5" y1="742.5723" y2="742.5723"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="94" x="429.5" y="738.2412">processExit(query)</text><polygon fill="#000000" points="348.5,750.5723,338.5,754.5723,348.5,758.5723,344.5,754.5723" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="342.5" x2="763.5" y1="754.5723" y2="754.5723"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="125" x="488.5" y="765.8901">getTicket(ticketIdOrPlate)</text><polygon fill="#000000" points="752.5,791.8701,762.5,795.8701,752.5,799.8701,756.5,795.8701" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="332.5" x2="758.5" y1="795.8701" y2="795.8701"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="82" x="507.5" y="791.5391">Optional&lt;Ticket&gt;</text><path d="M267.5,810.8701 L326.5,810.8701 L326.5,815.8701 L316.5,825.8701 L267.5,825.8701 L267.5,810.8701 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="69.0967" style="stroke:#000000;stroke-width:2.0;" width="562.5" x="267.5" y="810.8701"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="282.5" y="823.126">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="111" x="341.5" y="824.126">[ticket ID not found]</text><polygon fill="#000000" points="348.5,826.6689,338.5,830.6689,348.5,834.6689,344.5,830.6689" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="342.5" x2="763.5" y1="830.6689" y2="830.6689"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="164" x="469" y="841.9868">findTicketByPlate(ticketIdOrPlate)</text><polygon fill="#000000" points="752.5,867.9668,762.5,871.9668,752.5,875.9668,756.5,871.9668" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="332.5" x2="758.5" y1="871.9668" y2="871.9668"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="82" x="507.5" y="867.6357">Optional&lt;Ticket&gt;</text><path d="M20,893.9668 L79,893.9668 L79,898.9668 L69,908.9668 L20,908.9668 L20,893.9668 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="580.6768" style="stroke:#000000;stroke-width:2.0;" width="1257" x="20" y="893.9668"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="35" y="906.2227">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="96" x="94" y="907.2227">[ticket not found]</text><polygon fill="#000000" points="199.5,909.7656,189.5,913.7656,199.5,917.7656,195.5,913.7656" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="193.5" x2="768.5" y1="913.7656" y2="913.7656"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="122" x="418" y="925.0835">IllegalArgumentException</text><polygon fill="#000000" points="69.5,936.4146,59.5,940.4146,69.5,944.4146,65.5,940.4146" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="63.5" x2="177.5" y1="940.4146" y2="940.4146"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="61" x="88" y="951.7324">display error</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="20" x2="1277" y1="964.0635" y2="964.0635"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="75" x="25" y="975.3193">[ticket found]</text><polygon fill="#000000" points="348.5,978.8623,338.5,982.8623,348.5,986.8623,344.5,982.8623" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="342.5" x2="768.5" y1="982.8623" y2="982.8623"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="60" x="523.5" y="994.1802">exit(ticketId)</text><path d="M342,1010.5112 L342,1047.5112 L546,1047.5112 L546,1020.5112 L536,1010.5112 L342,1010.5112 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M536,1010.5112 L536,1020.5112 L546,1020.5112 L536,1010.5112 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="183" x="348" y="1026.7671">Removes ticket from activeTickets</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="116" x="348" y="1040.5659">using the ticketId key.</text><polygon fill="#000000" points="454.5,1067.7578,464.5,1071.7578,454.5,1075.7578,458.5,1071.7578" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="337.5" x2="460.5" y1="1071.7578" y2="1071.7578"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="34" x="385" y="1067.4268">close()</text><polygon fill="#000000" points="348.5,1079.7578,338.5,1083.7578,348.5,1087.7578,344.5,1083.7578" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="342.5" x2="470.5" y1="1083.7578" y2="1083.7578"/><polygon fill="#000000" points="454.5,1108.4067,464.5,1112.4067,454.5,1116.4067,458.5,1112.4067" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="337.5" x2="460.5" y1="1112.4067" y2="1112.4067"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="110" x="347" y="1108.0757">calculateFee(strategy)</text><polygon fill="#000000" points="604.5,1135.0557,614.5,1139.0557,604.5,1143.0557,608.5,1139.0557" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="476.5" x2="610.5" y1="1139.0557" y2="1139.0557"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="105" x="494" y="1134.7246">calculate(durationMs)</text><polygon fill="#000000" points="487.5,1147.0557,477.5,1151.0557,487.5,1155.0557,483.5,1151.0557" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="481.5" x2="620.5" y1="1151.0557" y2="1151.0557"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="15" x="541.5" y="1162.3735">fee</text><polygon fill="#000000" points="348.5,1173.7046,338.5,1177.7046,348.5,1181.7046,344.5,1177.7046" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="342.5" x2="470.5" y1="1177.7046" y2="1177.7046"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="15" x="397" y="1189.0225">fee</text><polygon fill="#000000" points="879.5,1215.0024,889.5,1219.0024,879.5,1223.0024,883.5,1219.0024" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="337.5" x2="885.5" y1="1219.0024" y2="1219.0024"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="41" x="594" y="1214.6714">vacate()</text><polygon fill="#000000" points="348.5,1227.0024,338.5,1231.0024,348.5,1235.0024,344.5,1231.0024" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="342.5" x2="895.5" y1="1231.0024" y2="1231.0024"/><polygon fill="#000000" points="757.5,1255.6514,767.5,1259.6514,757.5,1263.6514,761.5,1259.6514" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="332.5" x2="763.5" y1="1259.6514" y2="1259.6514"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="15" x="543.5" y="1255.3203">fee</text><polygon fill="#000000" points="1007,1282.3003,1017,1286.3003,1007,1290.3003,1011,1286.3003" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="769.5" x2="1013" y1="1286.3003" y2="1286.3003"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="161" x="813.75" y="1281.9692">logExit(ticketId, plate, spotId, fee)</text><path d="M1034,1299.3003 L1034,1336.3003 L1258,1336.3003 L1258,1309.3003 L1248,1299.3003 L1034,1299.3003 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M1248,1299.3003 L1248,1309.3003 L1258,1309.3003 L1248,1299.3003 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="203" x="1040" y="1315.5562">Appends EXIT row to parking_log.csv</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="188" x="1040" y="1329.355">and updates the in-memory cache.</text><polygon fill="#000000" points="780.5,1341.8979,770.5,1345.8979,780.5,1349.8979,776.5,1345.8979" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="774.5" x2="1023" y1="1345.8979" y2="1345.8979"/><polygon fill="#000000" points="1083,1370.5469,1093,1374.5469,1083,1378.5469,1087,1374.5469" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="769.5" x2="1089" y1="1374.5469" y2="1374.5469"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="127" x="868.75" y="1370.2158">new ExitResult(ticket, fee)</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="162" x="1095" y="1355.8979"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="148" x="1102" y="1374.1538">result:ExitGate.ExitResult</text><polygon fill="#000000" points="780.5,1394.6968,770.5,1398.6968,780.5,1402.6968,776.5,1398.6968" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="774.5" x2="1175" y1="1398.6968" y2="1398.6968"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="27" x="959.25" y="1410.0146">result</text><polygon fill="#000000" points="199.5,1421.3457,189.5,1425.3457,199.5,1429.3457,195.5,1425.3457" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="193.5" x2="768.5" y1="1425.3457" y2="1425.3457"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="27" x="465.5" y="1436.6636">result</text><polygon fill="#000000" points="69.5,1447.9946,59.5,1451.9946,69.5,1455.9946,65.5,1451.9946" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="63.5" x2="177.5" y1="1451.9946" y2="1451.9946"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="70" x="83.5" y="1463.3125">display receipt</text><!--MD5=[b430182764ec1bc6a8e7428d8901fd3e]
+@startuml
+hide footbox
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 260
+
+skinparam participant {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+    FontSize 12
+    Padding 10
+}
+
+skinparam actor {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+}
+
+skinparam sequence {
+    ArrowColor              Black
+    ArrowFontSize           11
+    ArrowFontColor          Black
+    LifeLineBorderColor     Black
+    LifeLineBackgroundColor #EEEEEE
+    GroupBorderColor        Black
+    GroupFontColor          Black
+    GroupBodyBackgroundColor White
+    DividerBackgroundColor  #DDDDDD
+    DividerBorderColor      Black
+    DividerFontColor        Black
+    DividerFontSize         12
+    NoteBackgroundColor     #F5F5F5
+    NoteBorderColor         Black
+    NoteFontColor           Black
+    NoteFontSize            11
+}
+
+title SD2: Vehicle Exit
+
+actor Operator as operator
+
+participant "xgp:ExitGatePanel"      as xgp
+participant "pl:ParkingLot"          as pl
+participant "ticket:Ticket"          as ticket
+participant "strategy:PricingStrategy" as strategy
+participant "xg:ExitGate"            as xg
+participant "spot:ParkingSpot"       as spot
+participant "el:EventLog"            as el
+
+== Lookup Phase ==
+
+operator -> xgp : click Look up ticket
+activate xgp
+
+alt query is empty
+    xgp - -> operator : display error
+else query is provided
+    xgp -> pl : getTicket(query)
+    activate pl
+    pl - -> xgp : Optional<Ticket>
+    deactivate pl
+
+    alt ticket ID not found
+        xgp -> pl : findTicketByPlate(query)
+        activate pl
+        pl - -> xgp : Optional<Ticket>
+        deactivate pl
+    end
+
+    alt ticket not found
+        xgp - -> operator : display error
+    else ticket found
+        xgp -> pl : getStrategy()
+        activate pl
+        pl - -> xgp : strategy
+        deactivate pl
+
+        xgp -> ticket : calculateFee(strategy)
+        activate ticket
+        ticket -> strategy : calculate(durationMs)
+        activate strategy
+        strategy - -> ticket : estimatedFee
+        deactivate strategy
+        ticket - -> xgp : estimatedFee
+        deactivate ticket
+
+        xgp - -> operator : display fee estimate
+    end
+end
+
+deactivate xgp
+
+== Confirm Phase ==
+
+operator -> xgp : click Confirm exit
+activate xgp
+
+xgp -> xg : processExit(query)
+activate xg
+
+xg -> pl : getTicket(ticketIdOrPlate)
+activate pl
+pl - -> xg : Optional<Ticket>
+deactivate pl
+
+alt ticket ID not found
+    xg -> pl : findTicketByPlate(ticketIdOrPlate)
+    activate pl
+    pl - -> xg : Optional<Ticket>
+    deactivate pl
+end
+
+alt ticket not found
+    xg - -> xgp : IllegalArgumentException
+    deactivate xg
+    xgp - -> operator : display error
+else ticket found
+    xg -> pl : exit(ticketId)
+    activate pl
+
+    note right of pl
+      Removes ticket from activeTickets
+      using the ticketId key.
+    end note
+
+    pl -> ticket : close()
+    activate ticket
+    ticket - -> pl
+    deactivate ticket
+
+    pl -> ticket : calculateFee(strategy)
+    activate ticket
+    ticket -> strategy : calculate(durationMs)
+    activate strategy
+    strategy - -> ticket : fee
+    deactivate strategy
+    ticket - -> pl : fee
+    deactivate ticket
+
+    pl -> spot : vacate()
+    activate spot
+    spot - -> pl
+    deactivate spot
+
+    pl - -> xg : fee
+    deactivate pl
+
+    xg -> el : logExit(ticketId, plate, spotId, fee)
+    activate el
+    note right of el
+      Appends EXIT row to parking_log.csv
+      and updates the in-memory cache.
+    end note
+    el - -> xg
+    deactivate el
+
+    create participant "result:ExitGate.ExitResult" as result
+    xg -> result : new ExitResult(ticket, fee)
+    activate result
+    result - -> xg : result
+    deactivate result
+
+    xg - -> xgp : result
+    deactivate xg
+
+    xgp - -> operator : display receipt
+end
+
+deactivate xgp
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 05:25:05 EST 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: zh
+Country: CN
+--></g></svg>

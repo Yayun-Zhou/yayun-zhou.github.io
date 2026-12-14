@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img">
+<rect width="1100" height="650" rx="24" fill="#f7f9fc"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8296aa"/></marker></defs>
+<text x="48" y="56" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start" fill="#20364b">基于事件日志的重启恢复</text>
+<text x="48" y="90" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#62758a">先恢复维护标记，再根据 ENTRY / EXIT 重建活动票据</text>
+<path d="M48 110 L1052 110" stroke="#8296aa" stroke-width="2" fill="none"/>
+<rect x="48" y="142" width="415" height="350" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="68" y="180" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#20364b">parking_log.csv</text>
+<text x="68" y="213" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#62758a">示例事件</text>
+<rect x="64" y="239" width="383" height="40" rx="4" fill="#e7edf5" stroke="none" stroke-width="1"/>
+<text x="80" y="264" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#20364b">EVENT</text>
+<text x="206" y="264" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#20364b">TICKET</text>
+<text x="332" y="264" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#20364b">SPOT</text>
+<rect x="64" y="284" width="383" height="40" rx="4" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<text x="80" y="309" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">ENTRY</text>
+<text x="206" y="309" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T001</text>
+<text x="332" y="309" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">F1-08</text>
+<rect x="64" y="329" width="383" height="40" rx="4" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<text x="80" y="354" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">ENTRY</text>
+<text x="206" y="354" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T002</text>
+<text x="332" y="354" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">F1-06</text>
+<rect x="64" y="374" width="383" height="40" rx="4" fill="#f1f5f9" stroke="none" stroke-width="1"/>
+<text x="80" y="399" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">ENTRY</text>
+<text x="206" y="399" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T003</text>
+<text x="332" y="399" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">F1-01</text>
+<rect x="64" y="419" width="383" height="40" rx="4" fill="#f3d7d7" stroke="none" stroke-width="1"/>
+<text x="80" y="444" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">EXIT</text>
+<text x="206" y="444" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T002</text>
+<text x="332" y="444" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">F1-06</text>
+<rect x="48" y="508" width="415" height="72" rx="9" fill="#f9e5b9" stroke="#a8b9c9" stroke-width="1"/>
+<text x="68" y="536" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#20364b">maintenance.txt</text>
+<text x="68" y="562" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">F1-07</text>
+<path d="M473 320 L520 320" stroke="#8296aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="142" width="527" height="105" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="545" y="178" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#20364b">01 恢复维护状态</text>
+<text x="545" y="215" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#20364b">F1-07</text>
+<path d="M788 247 L788 266" stroke="#8296aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="267" width="527" height="92" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="545" y="300" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#20364b">02 收集已离场票号</text>
+<text x="545" y="332" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#20364b">EXIT → T002</text>
+<path d="M788 359 L788 378" stroke="#8296aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="379" width="527" height="201" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="545" y="414" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#20364b">03 重建活动票据</text>
+<rect x="542" y="431" width="493" height="36" rx="5" fill="#d7eadc" stroke="none" stroke-width="1"/>
+<text x="556" y="455" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T001 · F1-08  恢复占用</text>
+<rect x="542" y="474" width="493" height="36" rx="5" fill="#f3d7d7" stroke="none" stroke-width="1"/>
+<text x="556" y="498" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T002 · F1-06  已离场，不恢复</text>
+<rect x="542" y="517" width="493" height="36" rx="5" fill="#d7eadc" stroke="none" stroke-width="1"/>
+<text x="556" y="541" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">T003 · F1-01  恢复占用</text>
+<text x="48" y="617" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#62758a">示例票号仅用于说明；不代表完整车辆属性或计价状态恢复。</text>
+</svg>

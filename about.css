@@ -1,0 +1,395 @@
+.about-page {
+  --leaf: #345a2b;
+  --ink-brown: #3c2b1b;
+  --walnut: #785027;
+  --rule: #9d6d2f70;
+  --book: min(97vw, 1370px);
+  --page-type: clamp(1.04rem, 1.30vw, 1.13rem);
+  background: #24462d url('assets/illustrations/about-backyard.webp') center top / cover no-repeat;
+}
+.about-page .site-header {background: none}
+.about-garden {
+  display: grid;
+  place-items: start center;
+  flex: 1;
+  padding: clamp(.25rem, 1.1vw, 1rem) 0 clamp(2rem, 3vw, 3.5rem);
+}
+.about-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(1500px, 100%);
+  min-width: 0;
+}
+.about-book {
+  --cap: calc(var(--book) * .117);
+  --foot: calc(var(--book) * .155);
+  position: relative;
+  width: var(--book);
+  color: var(--ink-brown);
+  filter: drop-shadow(0 10px 7px #21341666);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8.6%;
+  padding: calc(var(--cap)*.88) calc(var(--book)*.137) calc(var(--foot)*1.13) calc(var(--book)*.144);
+  font-size: var(--page-type);
+}
+.about-book::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,transparent 13%,#f7dea7 14%,#ffecbf 47%,#c98b47 50%,#ffeac0 54%,#f7dea7 86%,transparent 87%) center 35% / 100% 60% no-repeat,
+    linear-gradient(90deg,transparent 8%,#f6d9a7 9%,#ffecbf 47%,#c98b47 50%,#ffeac0 54%,#f6d9a7 91%,transparent 92%) center 84% / 100% 10% no-repeat;
+  border-image: url('assets/illustrations/about-book-spread-light.webp') 19% 0 25% fill / var(--cap) 0 var(--foot) stretch;
+}
+.about-garden :is(h1,h2,h3,p,dd,dt,dl) {
+  margin: 0;
+  max-width: none;
+  line-height: 1.25;
+  color: inherit;
+}
+.about-garden :is(h1,h2,h3) {color: var(--leaf)}
+.about-garden p {font-size: inherit; line-height: 1.6}
+.about-garden p + p {margin-top:.34em}
+.about-garden button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.about-garden svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+.about-garden [hidden] {display:none}
+.about-garden :is(h1,h2,h3,.folio) {scroll-margin-top: 5rem}
+.about-garden .folio {scroll-margin-top: 9rem}
+.profile-sheet,.achievement-sheet {min-width: 0; display:flex; flex-direction:column}
+.profile-sheet {gap: .6em; justify-content: space-between}
+.portrait-line {display: flex; align-items:center; gap:1em; padding-left: 9%}
+.portrait-line h1 {font-size: 2.05em; margin:0 0 .06em}
+.portrait-line p {font-size: 1.17em; font-weight: 750}
+.portrait-line .book-photo {
+  position: relative;
+  width: min(24%, 5.75em);
+  flex: none;
+  aspect-ratio: 1.04;
+  transform: rotate(-4deg);
+  transition: transform .18s ease;
+  border-radius: .45em;
+}
+.book-photo-frame {position:absolute;inset:0;width:100%;height:100%}
+.book-photo-print {
+  position: absolute;
+  inset: 17% 14% 19% 13%;
+  display: grid;
+  place-items: center;
+  transform: rotate(-7deg);
+  background: #b1c484;
+}
+.book-photo-print img {display:block; width:65%; height:auto}
+.book-photo .mystery {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  border: 2px solid #6a3916;
+  border-radius:50%;
+  background: linear-gradient(#fff899,#ffb82c);
+  box-shadow: inset 0 0 0 2px #ffe68a,0 2px 0 #763a18;
+  font: 700 1.08em/1 Fredoka,sans-serif;
+  color:#593508;
+}
+.book-photo:disabled .mystery {display:none}
+.book-photo:is(:focus-visible,:hover) {transform:rotate(3deg) scale(1.05)}
+.attributes {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  padding: .42em 0;
+  gap: .4em 0;
+  border-block: 1.5px solid var(--rule);
+}
+.attributes div {display:flex; align-items:baseline; gap:.55em; padding:0 1.12em}
+.attributes div:first-child {padding-left:0; border-right:1.5px solid var(--rule)}
+.attributes div:last-child {padding-right:0}
+.attributes dt,.folio-count,.serial,.index-heading span {font:600 1em/1.2 Fredoka,var(--body); color:var(--walnut)}
+.attributes dd {font-weight:700; color:var(--leaf); white-space:nowrap}
+.attributes strong {font:650 1.78em/1.12 Fredoka,var(--body);color:#77470c}
+.attributes div:last-child dd {font:600 1.24em/1.15 Fredoka,var(--body)}
+.profile-sheet h2 {
+  font-size: 1.43em;
+  display:flex;
+  align-items:center;
+  gap: .48em;
+  margin-bottom:.18em;
+}
+.profile-sheet h2::after {content:'';flex:1; height:1px; background:linear-gradient(to right,var(--rule),transparent)}
+.profile-sheet .time-limit {display:flex;align-items:center;gap:.34em;color:#754517;font-weight:750}
+.index-heading {
+  display:flex;
+  align-items:center;
+  gap:.64em;
+  flex-wrap:wrap;
+  padding:.7em 0 .56em;
+  border-bottom:2px solid var(--rule);
+}
+.index-heading h2 {font-size:1.9em}
+.index-heading span {display:flex;gap:.34em;align-items:center;white-space:nowrap;font-size:1.08em}
+.index-heading img {width:1.55em;height:1.55em;object-fit:contain}
+.folio-pages {flex:1;display:grid}
+.folio {min-width:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.folio:nth-child(1) {--y:0%}
+.folio:nth-child(2) {--y:50%}
+.folio:nth-child(3) {--y:100%}
+.award {
+  display:grid;
+  grid-template-columns: 21% minmax(0,1fr);
+  column-gap: .68em;
+  align-content:center;
+  padding: .73em 0;
+}
+.award + .award {border-top:1.5px dashed var(--rule)}
+.insignia {
+  grid-column:1;
+  grid-row:1 / 3;
+  width:100%;
+  aspect-ratio:1;
+  align-self:start;
+  background:url('assets/illustrations/about-achievements.png') var(--x,0%) var(--y) / 300% 300% no-repeat;
+}
+.award:nth-child(2) .insignia {--x:50%}
+.award:nth-child(3) .insignia {--x:100%}
+.award h3 {font:800 1.2em/1.32 var(--body);margin-bottom:.3em;text-wrap:balance}
+.award :is(h3,p) {grid-column:2}
+.award p + p {grid-column:1 / -1}
+.award p {line-height:1.55}
+.serial {font-size:.82em;margin-right:.1em;vertical-align:.045em}
+.award strong {color:#6f4309; white-space:nowrap}
+.together {display:inline-block}
+.about-book .records {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns: .94fr 1.05fr 1.01fr;
+  margin-block:.52em;
+}
+.records div {
+  display:flex;
+  flex-direction:column-reverse;
+  gap:.15em;
+  align-items:center;
+  justify-content:flex-end;
+  text-align:center;
+}
+.records div + div {border-left:1px solid var(--rule)}
+.records dt {font-size:.91em; color:var(--walnut);text-wrap:balance}
+.records dd {font-weight:700; color:var(--leaf);white-space:nowrap}
+.records dd b {font:600 1.38em/1.08 Fredoka,var(--body)}
+#album-2 .award:first-child .insignia {width:91%;align-self:center}
+#album-2 .award:first-child h3 {align-self:end}
+.award .game-title {color:var(--walnut);font-weight:700}
+:lang(zh) .game-title {margin-left:-.48em}
+#album-2 .records + p {grid-column:1 / -1}
+#album-3 .award:last-child p + p {text-align:center;margin-top:.8em}
+:lang(en) .award h3 {line-height:1.2}
+:lang(en) .award p {line-height:1.48}
+:lang(en) #album-2 .award:nth-child(2) p {line-height:1.5}
+.about-book:lang(zh) p {text-wrap:wrap}
+@media (min-width:961px) and (max-width:1140px) {
+  .about-garden .award h3 {font-size:1.1em}
+  .award {column-gap:.5em;grid-template-columns:20% minmax(0,1fr)}
+  .index-heading h2 {font-size:1.65em}
+  .records dt {font-size:.85em}
+  .attributes div {padding-inline:.78em}
+}
+#album-1 .award:first-child {
+  background:linear-gradient(95deg,#f1ba393d, #f4bc3630 62%,transparent);
+  border-radius:70% 5% 45% 10% / 9% 10% 10% 9%;
+  padding:.95em 0;
+}
+#album-1 .award:first-child .insignia {width:117%; margin:-.38em 0 -.25em -8%;align-self:center}
+#album-1 .award:first-child h3 {font-size:1.32em;color:#77460b}
+#album-1 .award:nth-child(2) {border-top:0}
+.turns {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: .8em;
+  padding:.18em 0;
+  color:var(--leaf);
+}
+.turns button,.secret-close {
+  display:grid;
+  place-items:center;
+  min-width:46px;
+  min-height:44px;
+  border-radius:50%;
+  transition: background-color .2s, transform .18s;
+}
+.turns button {background:radial-gradient(circle,#fff0be 0 46%,#946633 48% 52%,transparent 54%);filter:drop-shadow(0 2px #81501760)}
+.turns button:is(:focus-visible,:hover), .secret-close:hover {background-color:#efc9607a; transform:scale(1.06)}
+.folio-count {font-size:1.05em; word-spacing:.1em}
+.folio-count b {color:var(--leaf);font-weight:650}
+.quick-links {display:none}
+.folio-tabs,.quick-links {
+  --body-h: calc(100% - var(--cap) - var(--foot));
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.folio-tabs button, .quick-links a {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  pointer-events:auto;
+  left:93.1%;
+  top:calc(var(--cap) + .104 * var(--body-h));
+  transform:translate(-50%,-50%);
+  width:5.3%;
+  min-width:40px;
+  height:9%;
+  min-height:44px;
+  border-radius:12%;
+  color:#482f18;
+  font:600 1.35em/1 Fredoka,var(--body);
+  text-decoration:none;
+}
+.folio-tabs button:nth-child(2) {left:94.4%;top:calc(var(--cap) + .388 * var(--body-h))}
+.folio-tabs button:nth-child(3) {left:95%;top:calc(var(--cap) + .645 * var(--body-h))}
+.folio-tabs span {transition:transform .15s}
+.folio-tabs button[aria-pressed="true"] span {border-bottom:3px solid currentColor}
+.folio-tabs button:is(:hover,:focus-visible) span {transform:scale(1.15)}
+.about-prop {position:absolute;z-index:1;pointer-events:none; filter:drop-shadow(0 6px 4px #1f31164f)}
+.about-pot {width:min(12vw,175px);left:1%;bottom:1%}
+.about-books {width:min(10vw,145px);right:7%;bottom:3%}
+.about-can {width:min(11vw,154px);right:.8%;bottom:0}
+.secret-book {
+  width:min(90vw,25rem);
+  padding:1.6rem 1.4rem .65rem;
+  text-align:center;
+  background:radial-gradient(ellipse at 45% 42%,#fff4d6,#ffedc0 70%,#efd295);
+  color:var(--ink-brown);
+  border:3px solid #70451c;
+  box-shadow:0 0 0 4px #e3a64d,0 0 0 7px #643916,0 12px 24px #1e251c66;
+  border-radius:1.1rem;
+  font-size:1.08rem;
+}
+.secret-book::backdrop {background:#122618a6}
+.secret-book .secret-close {position:absolute; top:.25rem; right:.25rem; color:var(--walnut)}
+.secret-book img {width:4.2em; height:3.7em;object-fit:contain;display:block;margin:0 auto .25em}
+.secret-book h2 {font-size:1.25em; color:var(--walnut)}
+.secret-book h3 {font-size:1.4em; margin:.72em 0 .45em;line-height:1.22}
+.secret-book .turns {margin-top:.65em}
+html:has(.secret-book[open]) {overflow:hidden}
+@media (min-width: 961px) {
+  .folio-pages:has(.folio[hidden]) .folio {grid-area:1 / 1}
+  .folio[hidden] {display:flex; visibility:hidden; pointer-events:none}
+}
+@media (max-width:960px) {
+  .about-page {--book:min(99vw,670px);--page-type:clamp(1.04rem,2.6vw,1.14rem)}
+  .about-book {display:block;padding:0;--cap:calc(var(--book)*.21);--foot:calc(var(--book)*.25)}
+  .about-book::before {display:none}
+  .profile-sheet,.achievement-sheet {
+    position:relative;
+    padding:calc(var(--cap)*1.05) 14% calc(var(--foot)*1.08) 14.2%;
+    background:linear-gradient(90deg,#ebbd72,#ffecc5 14% 86%,#e8ad54) center / 80% 84% no-repeat;
+    border-image: url('assets/illustrations/about-book-single-light.webp') 18% 20% 23% 19% fill / var(--cap) 15% var(--foot) 13% stretch;
+  }
+  .achievement-sheet {margin-top:.5em}
+  .quick-links {display:block}
+  .about-book :is(.quick-links,.folio-tabs) > :nth-child(n) {
+    left:94%;
+    top:calc(var(--cap) + .114 * var(--body-h));
+    width:8%;min-width:36px;
+    font-size:1.1em;
+  }
+  .about-book :is(.quick-links,.folio-tabs) > :nth-child(2) {left:94.4%;top:calc(var(--cap) + .39 * var(--body-h))}
+  .about-book :is(.quick-links,.folio-tabs) > :nth-child(3) {left:94.9%;top:calc(var(--cap) + .656 * var(--body-h))}
+  .quick-links svg {width:1em;height:1em}
+  .portrait-line {padding-left:6.5%; gap:.8em}
+  .index-heading {padding:.1em 0 .65em;justify-content:center}
+  .folio[hidden] {display:none}
+  .about-prop {bottom:-2rem}
+  .about-pot, .about-can {width:clamp(56px,12vw,105px)}
+  .about-books {width:clamp(50px,12vw,100px);right:12%}
+  .about-garden {padding-bottom:3rem}
+}
+@media (max-width:510px) {
+  .about-book {--page-type:1.03rem}
+  .portrait-line h1, .index-heading h2 {font-size:1.6em}
+  .portrait-line .book-photo {width:29%}
+  .portrait-line p {font-size:1.08em}
+  .attributes {justify-content:space-between}
+  .attributes div {padding:0 .48em;gap:.34em}
+  .attributes div:first-child {border:0}
+  .attributes strong {font-size:1.54em}
+  .index-heading {gap:.45em}
+  .index-heading span {font-size:.96em;gap:.16em}
+  .award h3 {font-size:1.14em}
+  .award,#album-1 .award:first-child {
+    grid-template-columns: 20% minmax(0,1fr);
+    align-items:center;
+    gap: .27em .48em;
+  }
+  .award .insignia {grid-row:1}
+  .award h3 {margin:0}
+  .award p {grid-column:1 / -1}
+  .award p + p {margin:0}
+  .award .serial {font-size:.8em}
+  .about-book .index-heading {padding-left:5%}
+  .profile-sheet .time-limit {font-size:.96em;gap:.2em;text-wrap:balance}
+  .award strong {white-space:normal}
+  #album-2 .award:first-child .insignia {grid-row:1 / 3}
+  .award p.game-title {grid-column:2}
+  .records {font-size:.93em}
+  .records dd b {font-size:1.25em}
+  .about-book .records {grid-template-columns: 1fr 1.12fr 1fr}
+  .records dt {font-size:.9em}
+  .folio-tabs button {min-width: 40px}
+  .about-garden .records {margin-block:.42em}
+  .about-garden .records dd {font-size:.92em}
+  .index-heading h2 {text-wrap:nowrap}
+  .time-limit svg {max-width:1.14em}
+}
+@media (max-width:370px) {
+  .attributes dt {font-size:.87em}
+  .attributes div {gap:.26em;padding:0}
+  .attributes div:last-child dd {font-size:1.1em}
+  .index-heading span {font-size:.9em}
+  .index-heading h2 {font-size:1.38em}
+  .about-book .index-heading {padding-left:7%}
+  .index-heading span {font-size:.84em}
+  .index-heading {gap:.35em}
+  .about-garden .award h3 {font-size:1.08em}
+}
+@supports (width:round(1px,1px)) {
+  .about-book {--cap:round(calc(var(--book)*.117),1px); --foot:round(calc(var(--book)*.155),1px)}
+  @media (max-width:960px) {
+    .about-book {--cap:round(calc(var(--book)*.21),1px);--foot:round(calc(var(--book)*.25),1px)}
+  }
+}
+@media print {
+  .about-page {background:none}
+  .about-book {display:block; width:100%; padding:0;filter:none}
+  .about-book::before,.about-prop,.turns,.quick-links,.folio-tabs,.mystery {display:none}
+  .about-book :is(.profile-sheet,.achievement-sheet) {border:none; padding:0}
+  .folio-pages {display:block}
+  .about-book .folio[hidden] {display:block;visibility:visible}
+  .about-book .profile-sheet,.about-book .achievement-sheet {background:none}
+  .award {break-inside:avoid}
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Technical skills, tools, and selected projects across six areas.">
+  <link rel="icon" href="assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Technical Skills | Yayun Zhou</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home-art-kit.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="alternate" hreflang="zh-CN" href="zh/skills.html">
+  <script src="language-switch.js" defer></script>
+  <link rel="stylesheet" href="portfolio-palette.css">
+  <link rel="stylesheet" href="garden-design.css">
+  <link rel="stylesheet" href="nursery.css?v=2">
+</head>
+<body class="home inner-page project-page skills-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects/index.html">Projects</a>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="skills.html" aria-current="page">Skills</a>
+        <a href="contact.html">Contact</a>
+        <a class="language-switch" href="zh/skills.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="nursery wrap">
+        <section class="greenhouse" aria-labelledby="skills-heading">
+          <div class="nursery-title"><h1 id="skills-heading">Technical Skills</h1><span>Pick a plant to see projects</span></div>
+          <section class="nursery-languages" aria-labelledby="programming-languages-heading">
+            <h2 id="programming-languages-heading">Programming Languages</h2>
+            <ul>
+              <li><img alt="" src="assets/language-icons/python.svg" width="25" height="25"><span>Python</span></li>
+              <li><img alt="" src="assets/language-icons/scala.svg" width="25" height="25"><span>Scala</span></li>
+              <li><img alt="" src="assets/language-icons/java.svg" width="25" height="25"><span>Java</span></li>
+              <li><img alt="" src="assets/language-icons/php.svg" width="25" height="25"><span>PHP</span></li>
+              <li><img alt="" src="assets/language-icons/c.svg" width="25" height="25"><span>C</span></li>
+            </ul>
+          </section>
+          <nav class="plant-shelf" aria-label="Skill categories">
+            <a class="specimen" href="#agents" id="pick-agents"><i class="plant-art" aria-hidden="true"></i><span>AI Agents</span></a>
+            <a class="specimen" href="#data" id="pick-data"><i class="plant-art" aria-hidden="true"></i><span>Data Engineering</span></a>
+            <a class="specimen" href="#backend" id="pick-backend"><i class="plant-art" aria-hidden="true"></i><span>Databases &amp; Backend</span></a>
+            <a class="specimen" href="#software" id="pick-software"><i class="plant-art" aria-hidden="true"></i><span>Software Engineering</span></a>
+            <a class="specimen" href="#ml" id="pick-ml"><i class="plant-art" aria-hidden="true"></i><span>Machine Learning</span></a>
+            <a class="specimen" href="#automation" id="pick-automation"><i class="plant-art" aria-hidden="true"></i><span>Workflow Automation</span></a>
+          </nav>
+        </section>
+        <div class="plant-journal">
+            <div class="journal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <article class="specimen-page" id="agents">
+              <div class="specimen-heading"><h2>AI Agents</h2><span aria-hidden="true">01 / 06</span></div>
+              <p>LLM tool calling, agent workflow design, execution trace analysis, controlled experiments, and inference efficiency optimization.</p>
+              <ul class="tool-list" aria-label="Tools and methods"><li>Python</li><li>Tool Calling</li><li>A/B Testing</li><li>LLM APIs</li><li>Agent Evaluation</li></ul>
+              <div class="related-heading"><h3>Selected projects</h3><a class="all-works" href="projects/index.html">Browse all projects</a></div>
+              <ul class="skill-project-links" role="list" aria-label="Selected Projects">
+              <li><a href="projects/gemma-developer-agent/index.html"><img alt="" width="74" height="46" src="assets/illustrations/gemma-agent-lab.webp"><div><span>Gemma Developer Agent</span><p>Built a coding agent and ran 100+ experiments and diagnostics.</p></div></a></li>
+            </ul>
+            </article>
+            <article class="specimen-page" id="data">
+              <div class="specimen-heading"><h2>Data Engineering</h2><span aria-hidden="true">02 / 06</span></div>
+              <p>Distributed data processing, ETL, data quality validation, feature engineering, partitioned columnar storage, and multidimensional analytics.</p>
+              <ul class="tool-list" aria-label="Tools and methods"><li>Scala</li><li>Spark</li><li>Hive</li><li>Parquet</li><li>pandas</li><li>HDFS</li><li>Dataproc</li></ul>
+              <div class="related-heading"><h3>Selected projects</h3><a class="all-works" href="projects/index.html">Browse all projects</a></div>
+              <ul class="skill-project-links" role="list" aria-label="Selected Projects">
+              <li><a href="projects/nyc-collisions/index.html"><img alt="" width="74" height="46" src="assets/illustrations/nyc-collision-taxi.webp"><span>NYC Traffic Collision Analysis</span></a></li>
+              <li><a href="projects/futures-weekly-report-automation/index.html"><img alt="" width="74" height="46" src="assets/illustrations/futures-weekly-report.webp"><span>Futures Weekly Report Automation</span></a></li>
+            </ul>
+            </article>
+            <article class="specimen-page" id="backend">
+              <div class="specimen-heading"><h2>Databases &amp; Backend</h2><span aria-hidden="true">03 / 06</span></div>
+              <p>Relational database design, multi-table SQL queries, transaction management, stored procedures, data integrity, and role-based access control.</p>
+              <ul class="tool-list" aria-label="Tools and methods"><li>PHP</li><li>MariaDB</li><li>PDO</li><li>SQL</li></ul>
+              <div class="related-heading"><h3>Selected projects</h3><a class="all-works" href="projects/index.html">Browse all projects</a></div>
+              <ul class="skill-project-links" role="list" aria-label="Selected Projects">
+              <li><a href="projects/researchhub/index.html"><img alt="" width="74" height="46" src="assets/illustrations/researchhub-library.webp"><span>ResearchHub</span></a></li>
+              <li><a href="projects/nyc-collisions/index.html"><img alt="" width="74" height="46" src="assets/illustrations/nyc-collision-taxi.webp"><span>NYC Traffic Collision Analysis</span></a></li>
+            </ul>
+            </article>
+            <article class="specimen-page" id="software">
+              <div class="specimen-heading"><h2>Software Engineering</h2><span aria-hidden="true">04 / 06</span></div>
+              <p>Object-oriented design, design patterns, desktop application development, TCP networking, state management, file-based persistence, and unit testing.</p>
+              <ul class="tool-list" aria-label="Tools and methods"><li>Java</li><li>JavaFX</li><li>Maven</li><li>JUnit</li><li>TCP Sockets</li><li>Python</li><li>C</li><li>Tkinter</li></ul>
+              <div class="related-heading"><h3>Selected projects</h3><a class="all-works" href="projects/index.html">Browse all projects</a></div>
+              <ul class="skill-project-links" role="list" aria-label="Selected Projects">
+              <li><a href="projects/multilevel-parking-system/index.html"><img alt="" width="74" height="46" src="assets/illustrations/parking-system.webp"><span>Parking Lot Management System</span></a></li>
+              <li><a href="projects/multiplayer-chat-and-games/index.html"><img alt="" width="74" height="46" src="assets/illustrations/multiplayer-chat-arcade.webp"><span>Multiplayer Chat and Games</span></a></li>
+            </ul>
+            </article>
+            <article class="specimen-page" id="ml">
+              <div class="specimen-heading"><h2>Machine Learning</h2><span aria-hidden="true">05 / 06</span></div>
+              <p>Deep learning, image representation learning, knowledge distillation, classification and ranking models, time-series feature engineering, and model evaluation.</p>
+              <ul class="tool-list" aria-label="Tools and methods"><li>PyTorch</li><li>LightGBM</li><li>Autoencoders</li><li>Time-based Validation</li><li>scikit-learn</li><li>NumPy</li><li>Knowledge Distillation</li></ul>
+              <div class="related-heading"><h3>Selected projects</h3><a class="all-works" href="projects/index.html">Browse all projects</a></div>
+              <ul class="skill-project-links" role="list" aria-label="Selected Projects">
+              <li><a href="projects/pokemon-image-autoencoder/index.html"><img alt="" width="74" height="46" src="assets/illustrations/image-autoencoder.webp"><span>Pokémon Image Autoencoder</span></a></li>
+              <li><a href="projects/commodity-volatility-alerts/index.html"><img alt="" width="74" height="46" src="assets/illustrations/futures-volatility-alerts.webp"><span>Commodity Futures Volatility Alerts</span></a></li>
+              <li><a href="projects/tennis-momentum-modeling/index.html"><img alt="" width="74" height="46" src="assets/illustrations/tennis-momentum.webp"><span>Tennis Momentum Modeling</span></a></li>
+            </ul>
+            </article>
+            <article class="specimen-page" id="automation">
+              <div class="specimen-heading"><h2>Workflow Automation</h2><span aria-hidden="true">06 / 06</span></div>
+              <p>Multi-format document parsing, financial data extraction and calculations, LLM-assisted content generation, editable data structures, dynamic layouts, and batch document production.</p>
+              <ul class="tool-list" aria-label="Tools and methods"><li>Python</li><li>pandas</li><li>JSON</li><li>SVG</li><li>openpyxl</li><li>DeepSeek API</li><li>python-docx</li><li>Matplotlib</li><li>xlwings</li></ul>
+              <div class="related-heading"><h3>Selected projects</h3><a class="all-works" href="projects/index.html">Browse all projects</a></div>
+              <ul class="skill-project-links" role="list" aria-label="Selected Projects">
+              <li><a href="projects/futures-research-automation/index.html"><img alt="" width="74" height="46" src="assets/illustrations/futures-print-workshop.webp"><span>Futures Research Poster Automation</span></a></li>
+              <li><a href="projects/futures-weekly-report-automation/index.html"><img alt="" width="74" height="46" src="assets/illustrations/futures-weekly-report.webp"><span>Futures Weekly Report Automation</span></a></li>
+            </ul>
+            </article>
+        </div>
+    </div>
+    <script src="nursery.js?v=2" defer></script>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

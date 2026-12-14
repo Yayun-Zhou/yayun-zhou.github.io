@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="540px" preserveAspectRatio="none" style="width:520px;height:540px;" version="1.1" viewBox="0 0 520 540" width="520px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="137" x="190.5" y="23.2559">SD3: Set Pricing Strategy</text><rect fill="#EEEEEE" height="73.3965" style="stroke:#000000;stroke-width:1.0;" width="10" x="171.5" y="138.2466"/><rect fill="#EEEEEE" height="159.2446" style="stroke:#000000;stroke-width:1.0;" width="10" x="171.5" y="252.9409"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="312.5" y="320.2388"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="312.5" y="373.5366"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="448" y="279.5898"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="26" x2="26" y1="109.5977" y2="533.8286"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="176" x2="176" y1="109.5977" y2="533.8286"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="317" x2="317" y1="109.5977" y2="533.8286"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="453" x2="453" y1="109.5977" y2="533.8286"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="37" x="5" y="107.0547">Admin</text><ellipse cx="26.5" cy="42.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#000000;stroke-width:2.0;"/><path d="M26.5,50.7988 L26.5,77.7988 M13.5,58.7988 L39.5,58.7988 M26.5,77.7988 L13.5,92.7988 M26.5,77.7988 L39.5,92.7988 " fill="none" style="stroke:#000000;stroke-width:2.0;"/><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="101" x="126" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="87" x="133" y="99.0547">ap:AdminPanel</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="121" x="257" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="107" x="264" y="99.0547">ps:PricingStrategy</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="90" x="408" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="76" x="415" y="99.0547">pl:ParkingLot</text><rect fill="#EEEEEE" height="73.3965" style="stroke:#000000;stroke-width:1.0;" width="10" x="171.5" y="138.2466"/><rect fill="#EEEEEE" height="159.2446" style="stroke:#000000;stroke-width:1.0;" width="10" x="171.5" y="252.9409"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="312.5" y="320.2388"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="312.5" y="373.5366"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="448" y="279.5898"/><polygon fill="#000000" points="159.5,134.2466,169.5,138.2466,159.5,142.2466,163.5,138.2466" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="26.5" x2="165.5" y1="138.2466" y2="138.2466"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="107" x="45.5" y="133.9155">select pricing strategy</text><path d="M322,151.2466 L322,202.2466 L511,202.2466 L511,161.2466 L501,151.2466 L322,151.2466 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M501,151.2466 L501,161.2466 L511,161.2466 L501,151.2466 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="168" x="328" y="167.5024">Selected strategy is an existing</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="167" x="328" y="181.3013">HourlyPricing, FlatRatePricing,</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="159" x="328" y="195.1001">or PeakHourPricing instance.</text><polygon fill="#000000" points="37.5,207.6431,27.5,211.6431,37.5,215.6431,33.5,211.6431" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="31.5" x2="175.5" y1="211.6431" y2="211.6431"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="121" x="41" y="222.9609">display selected strategy</text><polygon fill="#000000" points="159.5,248.9409,169.5,252.9409,159.5,256.9409,163.5,252.9409" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="26.5" x2="165.5" y1="252.9409" y2="252.9409"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="96" x="51" y="248.6099">click Apply Strategy</text><polygon fill="#000000" points="436,275.5898,446,279.5898,436,283.5898,440,279.5898" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="181.5" x2="442" y1="279.5898" y2="279.5898"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="76" x="276.75" y="275.2588">setStrategy(ps)</text><polygon fill="#000000" points="192.5,287.5898,182.5,291.5898,192.5,295.5898,188.5,291.5898" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="186.5" x2="452" y1="291.5898" y2="291.5898"/><polygon fill="#000000" points="300.5,316.2388,310.5,320.2388,300.5,324.2388,304.5,320.2388" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="181.5" x2="306.5" y1="320.2388" y2="320.2388"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="52" x="221" y="315.9077">getName()</text><polygon fill="#000000" points="192.5,328.2388,182.5,332.2388,192.5,336.2388,188.5,332.2388" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="186.5" x2="316.5" y1="332.2388" y2="332.2388"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="27" x="236" y="343.5566">name</text><polygon fill="#000000" points="300.5,369.5366,310.5,373.5366,300.5,377.5366,304.5,373.5366" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="181.5" x2="306.5" y1="373.5366" y2="373.5366"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="78" x="208" y="369.2056">getDescription()</text><polygon fill="#000000" points="192.5,381.5366,182.5,385.5366,192.5,389.5366,188.5,385.5366" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="186.5" x2="316.5" y1="385.5366" y2="385.5366"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="53" x="223" y="396.8545">description</text><polygon fill="#000000" points="37.5,408.1855,27.5,412.1855,37.5,416.1855,33.5,412.1855" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="31.5" x2="175.5" y1="412.1855" y2="412.1855"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="109" x="47" y="423.5034">display active strategy</text><path d="M257,439.8345 L257,517.8345 L513,517.8345 L513,449.8345 L503,439.8345 L257,439.8345 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M503,439.8345 L503,449.8345 L513,449.8345 L503,439.8345 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="90" x="281" y="456.0903">Strategy Pattern:</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="194" x="281" y="469.8892">ParkingLot stores a PricingStrategy.</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="199" x="281" y="483.688">The selected implementation is used</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="172" x="281" y="497.4868">by Ticket.calculateFee(strategy)</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="102" x="281" y="511.2856">during vehicle exit.</text><!--MD5=[54d3eedb7ca2572d0eed27fcaff2cfce]
+@startuml
+hide footbox
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 260
+
+skinparam participant {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+    FontSize 12
+    Padding 10
+}
+
+skinparam actor {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+}
+
+skinparam sequence {
+    ArrowColor              Black
+    ArrowFontSize           11
+    ArrowFontColor          Black
+    LifeLineBorderColor     Black
+    LifeLineBackgroundColor #EEEEEE
+    GroupBorderColor        Black
+    GroupFontColor          Black
+    GroupBodyBackgroundColor White
+    DividerBackgroundColor  #DDDDDD
+    DividerBorderColor      Black
+    DividerFontColor        Black
+    DividerFontSize         12
+    NoteBackgroundColor     #F5F5F5
+    NoteBorderColor         Black
+    NoteFontColor           Black
+    NoteFontSize            11
+}
+
+title SD3: Set Pricing Strategy
+
+actor Admin as admin
+
+participant "ap:AdminPanel"          as ap
+participant "ps:PricingStrategy"     as ps
+participant "pl:ParkingLot"          as pl
+
+admin -> ap : select pricing strategy
+activate ap
+
+note right of ps
+  Selected strategy is an existing
+  HourlyPricing, FlatRatePricing,
+  or PeakHourPricing instance.
+end note
+
+ap - -> admin : display selected strategy
+deactivate ap
+
+admin -> ap : click Apply Strategy
+activate ap
+
+ap -> pl : setStrategy(ps)
+activate pl
+pl - -> ap
+deactivate pl
+
+ap -> ps : getName()
+activate ps
+ps - -> ap : name
+deactivate ps
+
+ap -> ps : getDescription()
+activate ps
+ps - -> ap : description
+deactivate ps
+
+ap - -> admin : display active strategy
+deactivate ap
+
+note over ps, pl
+  Strategy Pattern:
+  ParkingLot stores a PricingStrategy.
+  The selected implementation is used
+  by Ticket.calculateFee(strategy)
+  during vehicle exit.
+end note
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 05:25:05 EST 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: zh
+Country: CN
+--></g></svg>

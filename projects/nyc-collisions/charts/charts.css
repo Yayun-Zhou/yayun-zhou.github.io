@@ -1,0 +1,55 @@
+body[data-chart] {
+  margin: 0;
+  color: #223320;
+  background: #fffdf6;
+  font-family: system-ui, sans-serif;
+}
+
+body[data-chart] main {
+  max-width: 47rem;
+  margin: auto;
+  padding: 1rem;
+}
+
+body[data-chart] h1 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); line-height: 1.26; overflow-wrap: anywhere; }
+body[data-chart] p { font-size: 1.0625rem; line-height: 1.6; }
+
+.nyc-live-chart {
+  margin-block: .8rem 1rem;
+  padding: clamp(.6rem, 1.5vw, 1rem);
+  color: #223320;
+  background: #fffdf6;
+  border: 1px solid #b1b79b;
+  border-radius: .55rem;
+}
+
+.nyc-live-chart .nyc-plot { display: block; width: 100%; height: auto; }
+.nyc-live-chart .nyc-axis { fill: #334232; font: 12px system-ui, sans-serif; }
+.nyc-live-chart .nyc-grid-line { stroke: #dedfce; }
+.nyc-live-chart .nyc-chart-keys { display: flex; flex-wrap: wrap; gap: .35rem .7rem; }
+.nyc-live-chart .nyc-chart-keys :is(label, span) { display: inline-flex; align-items: center; gap: .3rem; font-size: .9375rem; }
+.nyc-live-chart .nyc-chart-keys label { cursor: pointer; }
+.nyc-live-chart i { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; background: var(--key-color); }
+.nyc-live-chart .nyc-mark { cursor: pointer; }
+.nyc-live-chart .nyc-mark:is(:hover, :focus) { stroke: #141811; stroke-width: 2.5; outline: none; }
+.nyc-live-chart .nyc-chart-details { min-height: 2.8em; background: #f3f1e3; border-radius: .4rem; padding: .5rem .65rem; }
+.nyc-live-chart .nyc-chart-data { margin-block: .55rem .15rem; }
+.nyc-live-chart .nyc-chart-data summary { cursor: pointer; }
+.nyc-live-chart .nyc-table-scroll { overflow-x: auto; }
+.nyc-live-chart table { border-collapse: collapse; width: 100%; font-size: .9375rem; line-height: 1.45; }
+.nyc-live-chart :is(td, th) { padding: .35rem .45rem; border: 1px solid #bcc0a9; text-align: start; }
+.nyc-live-chart:has(.nyc-series-0:checked) .nyc-borough-series:not(.nyc-borough-0),
+.nyc-live-chart:has(.nyc-series-1:checked) .nyc-borough-series:not(.nyc-borough-1),
+.nyc-live-chart:has(.nyc-series-2:checked) .nyc-borough-series:not(.nyc-borough-2),
+.nyc-live-chart:has(.nyc-series-3:checked) .nyc-borough-series:not(.nyc-borough-3),
+.nyc-live-chart:has(.nyc-series-4:checked) .nyc-borough-series:not(.nyc-borough-4) { opacity: .18; }
+
+.nyc-live-chart :is(.nyc-chart-details, summary) {line-height: 1.52;}
+.nyc-live-chart .nyc-chart-keys :is(label, span) {min-width: 0; overflow-wrap: anywhere;}
+
+/* Touch spacing */
+.nyc-live-chart {min-width:0;}
+.nyc-live-chart .plot-scroll {width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain;}
+.nyc-live-chart .plot-scroll .nyc-plot {min-width:35rem;}
+.nyc-live-chart .plot-guide:not([hidden]) {display:block; color:#455f33; margin:.4rem 0; font:600 .875rem/1.45 system-ui,sans-serif;}
+.nyc-live-chart .nyc-chart-data summary {padding:.6rem 0;}

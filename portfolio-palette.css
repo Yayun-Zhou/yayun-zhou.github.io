@@ -1,0 +1,408 @@
+/* Palette B: forest headings and muted lawn-green reading surfaces. */
+:root {
+  --portfolio-ground: #d9e5c8;
+  --portfolio-surface: #e8efdb;
+  --portfolio-tint: #dce8c9;
+  --portfolio-ink: #253722;
+  --portfolio-muted: #4e6043;
+  --portfolio-accent: #345a2b;
+  --portfolio-forest: #233f28;
+  --portfolio-light: #f2f6dd;
+  --portfolio-highlight: #d1e590;
+  --portfolio-divider: #becdac;
+  --portfolio-outline: #84996e;
+  --portfolio-chart: #f0f5e5;
+  --paper-shade: var(--portfolio-ground);
+  --paper-surface: var(--portfolio-surface);
+  --paper-highlight: var(--portfolio-chart);
+}
+
+.home.project-page {
+  background: var(--portfolio-ground);
+  color: var(--portfolio-ink);
+}
+
+.home :is(.site-footer, .garden-notes) {
+  background-color: var(--portfolio-forest);
+  color: var(--portfolio-light);
+}
+
+.home .site-footer a {
+  color: inherit;
+}
+
+.home .garden-plaza {
+  background: linear-gradient(transparent var(--parchment-join), var(--portfolio-ground) var(--parchment-join));
+}
+
+/* Tint the existing illustrated transitions to meet the green surface. */
+.home .garden-plaza::before,
+.experience-page .experience-body::before {
+  filter: sepia(.15) hue-rotate(26deg) saturate(.65);
+}
+
+.home .hero .eyebrow {
+  color: var(--portfolio-ink);
+  text-shadow: none;
+}
+
+.home .project-grid .project-card,
+.home.project-page :is(.catalog-heading .paper, .catalog-card, .case-cover.paper, .case-metrics.paper, .nyc-summary.paper, .case-sections.paper),
+.home.experience-page .experience-paper {
+  background: var(--portfolio-surface);
+  border: 2px solid var(--portfolio-outline);
+  border-image: none;
+  border-radius: .75rem;
+  color: var(--portfolio-ink);
+  filter: none;
+}
+
+.home .project-grid .card-art {
+  border-color: var(--portfolio-divider);
+  box-shadow: none;
+}
+
+.home .project-grid .case-entry,
+.home .section-heading .all-projects,
+.home.project-page :is(.catalog-filters button, .catalog-pagination button, .project-action),
+.home.experience-page :is(.experience-project, .experience-project-links a, .experience-section-link) {
+  background: var(--portfolio-tint);
+  border: 1px solid var(--portfolio-outline);
+  border-radius: .45rem;
+  color: var(--portfolio-accent);
+}
+
+.home.project-page .catalog-card .project-action {
+  background: transparent;
+  border-color: transparent;
+  color: var(--portfolio-accent);
+}
+
+.home.project-page .catalog-filters button[aria-pressed="true"],
+.home.case-study .case-menu a[aria-current="location"] {
+  background: var(--portfolio-accent);
+  border-color: var(--portfolio-accent);
+  color: var(--portfolio-light);
+  box-shadow: none;
+}
+
+.home :is(.project-card .tags li, .catalog-card .tags li, .nyc-case .tags li) {
+  background: var(--portfolio-tint);
+  border: 1px solid var(--portfolio-divider);
+  color: var(--portfolio-ink);
+  box-shadow: none;
+}
+
+.home.case-study .case-hero .tags li {
+  background: var(--portfolio-tint);
+  border-color: var(--portfolio-divider);
+  color: var(--portfolio-ink);
+}
+
+.home.project-page :is(.garden-catalog, .case-content) {
+  background: var(--portfolio-ground);
+  color: var(--portfolio-ink);
+}
+
+.home.project-page .catalog-hero {
+  background:
+    linear-gradient(100deg, #233f2890, #233f2850),
+    var(--portfolio-forest) url('assets/art-kit/daytime-backyard.webp') center 48% / cover no-repeat;
+}
+
+.home.case-study .case-hero {
+  background:
+    linear-gradient(100deg, #233f28fa, #233f28e8 65%, #233f28db),
+    var(--portfolio-forest) url('assets/art-kit/daytime-backyard.webp') center 42% / cover no-repeat;
+  color: var(--portfolio-light);
+}
+
+.home.case-study .case-hero :is(h1, .lede, .case-back) {
+  color: var(--portfolio-light);
+}
+
+.home.case-study .case-hero :is(.eyebrow, .nyc-question) {
+  color: var(--portfolio-highlight);
+}
+
+.home.project-page :is(.catalog-filters input, .case-sections section + section, .nyc-block + .nyc-block, .nyc-metric-note, .case-metric + .case-metric) {
+  border-color: var(--portfolio-divider);
+}
+
+.home.project-page .catalog-filters input {
+  background: var(--portfolio-surface);
+  color: var(--portfolio-ink);
+}
+
+.home.case-study :is(.case-menu a:hover, .case-evidence, .case-exhibit, .case-sections .choices > div, .process-steps li, .nyc-stat, .nyc-decision) {
+  background-color: var(--portfolio-tint);
+  border-color: var(--portfolio-divider);
+  color: var(--portfolio-ink);
+  box-shadow: none;
+}
+
+.home.case-study .process-steps li {
+  background-image: none;
+}
+
+.home.case-study .nyc-summary .nyc-stat { background: transparent; }
+
+.home.case-study :is(.case-cover figcaption, .nyc-metric-note) {
+  color: var(--portfolio-muted);
+}
+
+.home.case-study .nyc-live-chart,
+body[data-chart] .nyc-live-chart {
+  background: var(--portfolio-chart);
+  border-color: var(--portfolio-outline);
+}
+
+.home.case-study :is(.nyc-chart-details, th),
+body[data-chart] .nyc-chart-details {
+  background: var(--portfolio-tint);
+}
+
+.home.case-study :is(th, td) {
+  border-color: var(--portfolio-divider);
+}
+
+body[data-chart] {
+  background: var(--portfolio-ground);
+  color: var(--portfolio-ink);
+}
+
+.home.experience-page {
+  background-color: var(--portfolio-ground);
+}
+
+.home.experience-page :is(.experience-academic-gpa, .experience-academic-stats, .experience-semester, .experience-term-gpa, .experience-campus) {
+  background: var(--portfolio-surface);
+  border-color: var(--portfolio-divider);
+  color: var(--portfolio-ink);
+}
+
+.home.experience-page :is(.experience-semester summary, .experience-semester[open] > summary) {
+  background: var(--portfolio-tint);
+  color: var(--portfolio-ink);
+}
+
+.home.about-page {
+  background-color: var(--portfolio-forest);
+}
+
+.home.about-page .about-book :is(h2, h3),
+.home.contact-page .letter-copy :is(h1, h2, a) {
+  color: var(--portfolio-accent);
+}
+
+.home.contact-page .garden-notes {
+  background:
+    linear-gradient(180deg, var(--portfolio-forest), #233f28cc 45%, var(--portfolio-forest)),
+    url('assets/art-kit/daytime-backyard.webp') center 65% / cover no-repeat;
+}
+
+.home.contact-page .contact-icon {
+  background: var(--portfolio-tint);
+  border-color: var(--portfolio-outline);
+}
+
+@media (max-width: 960px) {
+  .home.contact-page .contact-letter {
+    background: var(--portfolio-surface);
+    border-color: var(--portfolio-outline);
+  }
+}
+
+/* Move the artwork and label together behind the fixed foreground grass. */
+.home .stones > a {
+  --stone-rest: clamp(.56rem, 1vw, .78rem);
+  --stone-lift: clamp(.29rem, .52vw, .46rem);
+}
+
+.home .stones > a:hover {
+  transform: none;
+}
+
+.home .stones > a > .tombstone-motion {
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--stone-rest));
+  transition: transform 180ms ease-out;
+}
+
+.home .stones > a:is(:focus-visible, :active) > .tombstone-motion {
+  transform: translateY(calc(var(--stone-rest) - var(--stone-lift)));
+}
+
+@media (hover: hover) {
+  .home .stones > a:hover > .tombstone-motion {
+    transform: translateY(calc(var(--stone-rest) - var(--stone-lift)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .stones > a > .tombstone-motion {
+    transition: none;
+  }
+}
+
+.home.nyc-case .case-sections {
+  padding: clamp(.95rem, 3.6vw, 3rem);
+}
+
+.home.nyc-case .case-sections section {
+  padding-block-end: clamp(1.25rem, 3vw, 2.2rem);
+}
+
+.home.nyc-case .case-sections section + section {
+  padding-block-start: clamp(1.3rem, 3.2vw, 2.35rem);
+}
+
+.home.nyc-case .case-sections section > h2 {
+  margin-bottom: .85em;
+}
+
+.home.nyc-case .case-sections :is(section > p, #problem p, .nyc-block > p, .nyc-decision > p) {
+  line-height: var(--reading-leading);
+  margin-block: 0 .72em;
+}
+
+html[lang="zh-CN"] .home.nyc-case .case-sections :is(section > p, #problem p, .nyc-block > p, .nyc-decision > p) {
+  line-height: var(--reading-leading);
+}
+
+.home.nyc-case .case-sections .nyc-block h3 {
+  line-height: 1.45;
+  margin-bottom: .55em;
+}
+
+.home.nyc-case .nyc-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-block: 1.25rem .35rem;
+  counter-reset: nyc-step;
+}
+
+.home.nyc-case .nyc-pipeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.3rem minmax(0, 1fr);
+  column-gap: .8rem;
+  row-gap: .25rem;
+  place-items: start;
+  padding: .3rem 0 1rem;
+  border: 0;
+  text-align: start;
+  background: transparent;
+  counter-increment: nyc-step;
+}
+
+.home.nyc-case .nyc-pipeline li::before {
+  content: counter(nyc-step, decimal-leading-zero);
+  display: grid;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 2.1rem;
+  aspect-ratio: 1;
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--portfolio-outline);
+  border-radius: 50%;
+  background: var(--portfolio-tint);
+  color: var(--portfolio-accent);
+  font-size: .85rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.home.nyc-case .nyc-pipeline li:not(:last-child)::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: auto;
+  /* Each segment joins the centers of two consecutive step badges. */
+  inset-block: 1.35rem -1.35rem;
+  inset-inline-start: calc(1.05rem - .5px);
+  width: 1px;
+  height: auto;
+  z-index: 1;
+  transform: none;
+  background: var(--portfolio-outline);
+}
+
+.home.nyc-case .nyc-pipeline li > :is(strong, span) {
+  grid-column: 2;
+  margin: 0;
+}
+
+.home.nyc-case .nyc-pipeline li > span {
+  line-height: 1.68;
+}
+
+.home.nyc-case .nyc-resources {
+  display: grid;
+  gap: .95rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home.nyc-case .nyc-resources li + li {
+  border-top: 1px solid var(--portfolio-divider);
+  padding-top: .85rem;
+}
+
+.home.nyc-case .nyc-resources a {
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.home.nyc-case .nyc-resources p {
+  margin: .25rem 0 0;
+  color: var(--portfolio-muted);
+  line-height: 1.65;
+}
+
+/* Use the same reading rhythm in both languages. Keep title lettering and navigation independent. */
+.home :is(.experience-paper, .catalog-card, .case-sections, .featured-folio) {
+  font-size: var(--reading-size);
+}
+.home :is(.experience-paper, .case-sections) :where(p, ul, ol, dl) {
+  line-height: var(--reading-leading);
+}
+.home .experience-course > p {line-height: var(--reading-leading);}
+.home .contact-letter .letter-copy > p {font-size: var(--reading-size); line-height: 1.56;}
+
+/* Lighter paper softens the edge of white figures against the green page. */
+.home.project-page.case-study .case-sections.paper {
+  background-color: #f3f7ec;
+}
+.home.nyc-case .case-sections .nyc-block > p:last-child {margin-bottom: 0;}
+
+.cover-active :is(.catalog-art,h2,h3), .featured-folio.cover-active > img {cursor:pointer;}
+@media (hover:hover) {
+  .cover-active:has(:is(h2,h3,img,a):hover) :is(h2,h3) {
+    text-decoration:underline; text-decoration-color:#93a462; text-underline-offset:.21em;
+  }
+}
+.shelf-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+.shelf-cue {display:none;}
+.featured-choices button, .featured-folio a,
+.project-catalog-page :is(.catalog-filters button,.catalog-pagination button,.project-action) {
+  min-height:44px;
+}
+.home .featured-folio a {display:inline-flex;align-items:center;}
+@media (pointer:coarse) and (max-width:62.5rem) {
+  .featured-shelf .shelf-cue { display:block; font-size:.88rem; color:#45572e; text-align:center; margin-block:-.25rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .is-interactive .featured-folio:not([hidden]), .project-catalog-page .catalog-card:not([hidden]) {
+    animation:garden-lift .23s ease-out;
+  }
+  .featured-choices button[aria-pressed=true] img {animation:leaf-nod .36s ease-out;}
+  @keyframes garden-lift {from {opacity:.68;transform:translateY(5px);}to {opacity:1;transform:none;}}
+  @keyframes leaf-nod {0%,100% {transform:none;}40% {transform:rotate(-8deg);}75% {transform:rotate(4deg);}}
+}
+

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="我维护国内期货和 CFTC 的周报流程，更新每周输入数据，并核对 Excel 和 Word 输出。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>期货资金流周报｜周雅芸</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/futures-fund-flow-reports/index.html">
+  <script src="../../../language-switch.js" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study futures-fund-flow-reports-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/futures-fund-flow-reports/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">金融数据 · 研究实习</p>
+            <h1 id="case-title">期货资金流周报</h1>
+            <p class="lede">我维护国内期货和 CFTC 的周报流程，更新每周输入数据，并核对 Excel 和 Word 输出。</p>
+            <ul class="tags" aria-label="技术与方法"><li>Excel</li><li>Word</li><li>批处理</li><li>数据校验</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/futures-fund-flows-v2.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="3" class="case-metrics paper case-facts">
+          <div class="case-metric"><dt>数据来源</dt><dd>国内期货与 CFTC</dd></div>
+          <div class="case-metric"><dt>更新频率</dt><dd>每周</dd></div>
+          <div class="case-metric"><dt>输出</dt><dd>Excel 与 Word</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>项目概览</span></a>
+          <a href="#workflow"><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>工作流程</span></a>
+          <a href="#problem"><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span>问题背景</span></a>
+          <a href="#contribution"><img src="../../../assets/case-nav/contribution.webp" alt="" width="26" height="26"><span>我的贡献</span></a>
+          <a href="#decisions"><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>技术选择</span></a>
+          <a href="#results"><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>结果与验证</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26">项目概览</h2>
+            <p>我维护国内期货和 CFTC 的周报流程，更新每周输入数据，并核对 Excel 和 Word 输出。</p>
+          </section>
+          <section id="workflow">
+            <h2><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26">工作流程</h2>
+            <ol class="process-steps case-workflow-text" role="list" aria-label="工作流程步骤">
+              <li><img class="process-icon" src="../../../assets/illustrations/futures-fund-flow-reports/refresh.webp" alt="" width="120" height="120" loading="lazy"><strong>刷新数据</strong><span>分别更新两套数据源的输入。</span></li>
+              <li><img class="process-icon" src="../../../assets/illustrations/futures-fund-flow-reports/align.webp" alt="" width="120" height="120" loading="lazy"><strong>对齐数据</strong><span>检查日期并拼接历史数据。</span></li>
+              <li><img class="process-icon" src="../../../assets/illustrations/futures-fund-flow-reports/run.webp" alt="" width="120" height="120" loading="lazy"><strong>运行批处理</strong><span>执行两套现有批处理流程。</span></li>
+              <li><img class="process-icon" src="../../../assets/illustrations/futures-fund-flow-reports/review.webp" alt="" width="120" height="120" loading="lazy"><strong>审核</strong><span>交叉核对数字与生成的报告。</span></li>
+            </ol>
+          </section>
+          <section id="problem">
+            <h2><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26">问题背景</h2>
+            <p>两套周度数据可能覆盖不同日期，报告口径也可能不同。资金流量与持仓存量需要分别核对。</p>
+          </section>
+          <section id="contribution">
+            <h2><img src="../../../assets/case-nav/contribution.webp" alt="" width="26" height="26">我的贡献</h2>
+            <p>我负责更新输入、运行与维护两个批处理流程、核对资金流和持仓存量，并参与历史数据拼接。我也检查了 Excel 和 Word 的输出。</p>
+          </section>
+          <section id="decisions">
+            <h2><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26">技术选择</h2>
+            <dl class="choices">
+              <div><dt>按数据源分别校验</dt><dd>汇总审阅前，分别按各自来源核对数据和日期。</dd></div>
+              <div><dt>分别核对流量与存量</dt><dd>流量体现期间的变化，存量是某个时点的未平仓规模。分别与来源表中的对应列核对。</dd></div>
+            </dl>
+          </section>
+          <section id="results">
+            <h2><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26">结果与验证</h2>
+            <p>每周从两套流程生成 Excel 和 Word 输出。我的工作重点是让运行和对账过程可以重复执行。</p>
+            <div class="case-exhibit" id="project-evidence">
+              <h3>一次对账如何进行</h3>
+              <p>选择同一个报告日，从源数据追到 Excel，再核对 Word 报告，确认日期、资金流和持仓列都与来源一致。</p>
+              <span class="case-art-slot" data-artwork="decorations/futures-fund-flow-reports-evidence.png" aria-hidden="true"></span>
+            </div>
+          </section>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

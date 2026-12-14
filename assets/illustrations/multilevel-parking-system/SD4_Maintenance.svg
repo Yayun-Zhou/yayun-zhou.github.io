@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="839px" preserveAspectRatio="none" style="width:720px;height:839px;" version="1.1" viewBox="0 0 720 839" width="720px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="170" x="276.5" y="23.2559">SD4: Toggle Spot Maintenance</text><rect fill="#EEEEEE" height="609.4756" style="stroke:#000000;stroke-width:1.0;" width="10" x="207.5" y="138.2466"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="164.8955"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="283.4399"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="336.7378"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="377.3867"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="541" y="430.6846"/><rect fill="#EEEEEE" height="59.5977" style="stroke:#000000;stroke-width:1.0;" width="10" x="541" y="506.7813"/><rect fill="#EEEEEE" height="59.5977" style="stroke:#000000;stroke-width:1.0;" width="10" x="541" y="637.4756"/><rect fill="#FFFFFF" height="534.1777" style="stroke:#000000;stroke-width:2.0;" width="703" x="10" y="206.5444"/><rect fill="#FFFFFF" height="491.73" style="stroke:none;stroke-width:1.0;" width="703" x="10" y="248.9922"/><rect fill="#FFFFFF" height="261.3887" style="stroke:#000000;stroke-width:2.0;" width="683" x="20" y="472.3335"/><rect fill="#FFFFFF" height="130.6943" style="stroke:none;stroke-width:1.0;" width="683" x="20" y="603.0278"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="51" x2="51" y1="109.5977" y2="832.9175"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="212" x2="212" y1="109.5977" y2="832.9175"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="389" x2="389" y1="109.5977" y2="832.9175"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="546" x2="546" y1="109.5977" y2="832.9175"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="37" x="30" y="107.0547">Admin</text><ellipse cx="51.5" cy="42.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#000000;stroke-width:2.0;"/><path d="M51.5,50.7988 L51.5,77.7988 M38.5,58.7988 L64.5,58.7988 M51.5,77.7988 L38.5,92.7988 M51.5,77.7988 L64.5,92.7988 " fill="none" style="stroke:#000000;stroke-width:2.0;"/><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="101" x="162" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="87" x="169" y="99.0547">ap:AdminPanel</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="113" x="333" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="99" x="340" y="99.0547">spot:ParkingSpot</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="140" x="476" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="126" x="483" y="99.0547">ms:MaintenanceStore</text><rect fill="#EEEEEE" height="609.4756" style="stroke:#000000;stroke-width:1.0;" width="10" x="207.5" y="138.2466"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="164.8955"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="283.4399"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="336.7378"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="384.5" y="377.3867"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="541" y="430.6846"/><rect fill="#EEEEEE" height="59.5977" style="stroke:#000000;stroke-width:1.0;" width="10" x="541" y="506.7813"/><rect fill="#EEEEEE" height="59.5977" style="stroke:#000000;stroke-width:1.0;" width="10" x="541" y="637.4756"/><polygon fill="#000000" points="195.5,134.2466,205.5,138.2466,195.5,142.2466,199.5,138.2466" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="51.5" x2="201.5" y1="138.2466" y2="138.2466"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="92" x="83.5" y="133.9155">select parking spot</text><polygon fill="#000000" points="372.5,160.8955,382.5,164.8955,372.5,168.8955,376.5,164.8955" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="378.5" y1="164.8955" y2="164.8955"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="63" x="269.5" y="160.5645">isOccupied()</text><polygon fill="#000000" points="228.5,172.8955,218.5,176.8955,228.5,180.8955,224.5,176.8955" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="388.5" y1="176.8955" y2="176.8955"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="44" x="281.5" y="188.2134">occupied</text><path d="M10,206.5444 L69,206.5444 L69,211.5444 L59,221.5444 L10,221.5444 L10,206.5444 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="534.1777" style="stroke:#000000;stroke-width:2.0;" width="703" x="10" y="206.5444"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="25" y="218.8003">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="101" x="84" y="219.8003">[spot is occupied]</text><polygon fill="#000000" points="62.5,222.3433,52.5,226.3433,62.5,230.3433,58.5,226.3433" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="56.5" x2="206.5" y1="226.3433" y2="226.3433"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="93" x="83" y="237.6611">display locked spot</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="713" y1="249.9922" y2="249.9922"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="122" x="15" y="261.248">[spot is not occupied]</text><polygon fill="#000000" points="372.5,279.4399,382.5,283.4399,372.5,287.4399,376.5,283.4399" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="378.5" y1="283.4399" y2="283.4399"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="108" x="247" y="279.1089">isUnderMaintenance()</text><polygon fill="#000000" points="228.5,291.4399,218.5,295.4399,228.5,299.4399,224.5,295.4399" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="388.5" y1="295.4399" y2="295.4399"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="60" x="273.5" y="306.7578">currentState</text><polygon fill="#000000" points="372.5,332.7378,382.5,336.7378,372.5,340.7378,376.5,336.7378" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="378.5" y1="336.7378" y2="336.7378"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="148" x="227" y="332.4067">setMaintenance(!currentState)</text><polygon fill="#000000" points="228.5,344.7378,218.5,348.7378,228.5,352.7378,224.5,348.7378" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="388.5" y1="348.7378" y2="348.7378"/><polygon fill="#000000" points="372.5,373.3867,382.5,377.3867,372.5,381.3867,376.5,377.3867" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="378.5" y1="377.3867" y2="377.3867"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="54" x="274" y="373.0557">getSpotId()</text><polygon fill="#000000" points="228.5,385.3867,218.5,389.3867,228.5,393.3867,224.5,389.3867" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="388.5" y1="389.3867" y2="389.3867"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="30" x="288.5" y="400.7046">spotId</text><polygon fill="#000000" points="529,426.6846,539,430.6846,529,434.6846,533,430.6846" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="535" y1="430.6846" y2="430.6846"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="65" x="346.75" y="426.3535">getInstance()</text><polygon fill="#000000" points="228.5,438.6846,218.5,442.6846,228.5,446.6846,224.5,442.6846" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="545" y1="442.6846" y2="442.6846"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="25" x="369.25" y="454.0024">store</text><path d="M20,472.3335 L79,472.3335 L79,477.3335 L69,487.3335 L20,487.3335 L20,472.3335 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="261.3887" style="stroke:#000000;stroke-width:2.0;" width="683" x="20" y="472.3335"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="35" y="484.5894">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="97" x="94" y="485.5894">[newState = true]</text><polygon fill="#000000" points="529,502.7813,539,506.7813,529,510.7813,533,506.7813" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="535" y1="506.7813" y2="506.7813"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="56" x="351.25" y="502.4502">add(spotId)</text><path d="M556,519.7813 L556,556.7813 L679,556.7813 L679,529.7813 L669,519.7813 L556,519.7813 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M669,519.7813 L669,529.7813 L679,529.7813 L669,519.7813 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="79" x="562" y="536.0371">Persists spotId</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="102" x="562" y="549.8359">to maintenance.txt.</text><polygon fill="#000000" points="228.5,562.3789,218.5,566.3789,228.5,570.3789,224.5,566.3789" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="545" y1="566.3789" y2="566.3789"/><polygon fill="#000000" points="62.5,576.3789,52.5,580.3789,62.5,584.3789,58.5,580.3789" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="56.5" x2="206.5" y1="580.3789" y2="580.3789"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="132" x="63.5" y="591.6968">display maintenance status</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="20" x2="703" y1="604.0278" y2="604.0278"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="102" x="25" y="615.2837">[newState = false]</text><polygon fill="#000000" points="529,633.4756,539,637.4756,529,641.4756,533,637.4756" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="217.5" x2="535" y1="637.4756" y2="637.4756"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="75" x="341.75" y="633.1445">remove(spotId)</text><path d="M556,650.4756 L556,687.4756 L693,687.4756 L693,660.4756 L683,650.4756 L556,650.4756 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M683,650.4756 L683,660.4756 L693,660.4756 L683,650.4756 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="88" x="562" y="666.7314">Removes spotId</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="116" x="562" y="680.5303">from maintenance.txt.</text><polygon fill="#000000" points="228.5,693.0732,218.5,697.0732,228.5,701.0732,224.5,697.0732" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="222.5" x2="545" y1="697.0732" y2="697.0732"/><polygon fill="#000000" points="62.5,707.0732,52.5,711.0732,62.5,715.0732,58.5,711.0732" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="56.5" x2="206.5" y1="711.0732" y2="711.0732"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="99" x="80" y="722.3911">display active status</text><path d="M318,752.7222 L318,817.7222 L616,817.7222 L616,762.7222 L606,752.7222 L318,752.7222 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M606,752.7222 L606,762.7222 L616,762.7222 L606,752.7222 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="236" x="344.5" y="768.978">Maintenance state is stored on ParkingSpot</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="196" x="344.5" y="782.7769">and persisted by MaintenanceStore.</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="189" x="344.5" y="796.5757">On app restart, ParkingLot restores</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="226" x="344.5" y="810.3745">maintenance state before occupied spots.</text><!--MD5=[e102937981dc485fb5fb50ca6fa0cf6c]
+@startuml
+hide footbox
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 260
+
+skinparam participant {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+    FontSize 12
+    Padding 10
+}
+
+skinparam actor {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+}
+
+skinparam sequence {
+    ArrowColor              Black
+    ArrowFontSize           11
+    ArrowFontColor          Black
+    LifeLineBorderColor     Black
+    LifeLineBackgroundColor #EEEEEE
+    GroupBorderColor        Black
+    GroupFontColor          Black
+    GroupBodyBackgroundColor White
+    DividerBackgroundColor  #DDDDDD
+    DividerBorderColor      Black
+    DividerFontColor        Black
+    DividerFontSize         12
+    NoteBackgroundColor     #F5F5F5
+    NoteBorderColor         Black
+    NoteFontColor           Black
+    NoteFontSize            11
+}
+
+title SD4: Toggle Spot Maintenance
+
+actor Admin as admin
+
+participant "ap:AdminPanel"       as ap
+participant "spot:ParkingSpot"    as spot
+participant "ms:MaintenanceStore" as ms
+
+admin -> ap : select parking spot
+activate ap
+
+ap -> spot : isOccupied()
+activate spot
+spot - -> ap : occupied
+deactivate spot
+
+alt spot is occupied
+    ap - -> admin : display locked spot
+else spot is not occupied
+    ap -> spot : isUnderMaintenance()
+    activate spot
+    spot - -> ap : currentState
+    deactivate spot
+
+    ap -> spot : setMaintenance(!currentState)
+    activate spot
+    spot - -> ap
+    deactivate spot
+
+    ap -> spot : getSpotId()
+    activate spot
+    spot - -> ap : spotId
+    deactivate spot
+
+    ap -> ms : getInstance()
+    activate ms
+    ms - -> ap : store
+    deactivate ms
+
+    alt newState = true
+        ap -> ms : add(spotId)
+        activate ms
+        note right of ms
+          Persists spotId
+          to maintenance.txt.
+        end note
+        ms - -> ap
+        deactivate ms
+        ap - -> admin : display maintenance status
+    else newState = false
+        ap -> ms : remove(spotId)
+        activate ms
+        note right of ms
+          Removes spotId
+          from maintenance.txt.
+        end note
+        ms - -> ap
+        deactivate ms
+        ap - -> admin : display active status
+    end
+end
+
+deactivate ap
+
+note over spot, ms
+  Maintenance state is stored on ParkingSpot
+  and persisted by MaintenanceStore.
+  On app restart, ParkingLot restores
+  maintenance state before occupied spots.
+end note
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 05:25:05 EST 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: zh
+Country: CN
+--></g></svg>

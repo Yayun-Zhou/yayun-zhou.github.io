@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img">
+<rect width="1100" height="650" rx="24" fill="#f7f9fc"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8296aa"/></marker></defs>
+<text x="48" y="56" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start" fill="#20364b">计价策略：Strategy Pattern</text>
+<text x="48" y="90" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#62758a">运行时切换计价规则，不修改车辆离场流程</text>
+<path d="M48 110 L1052 110" stroke="#8296aa" stroke-width="2" fill="none"/>
+<rect x="140" y="143" width="260" height="84" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="270" y="178" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#20364b">ParkingLot</text>
+<text x="270" y="207" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#20364b">保存当前策略</text>
+<rect x="700" y="143" width="260" height="84" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="830" y="178" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#20364b">Ticket</text>
+<text x="830" y="207" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#20364b">计算停车费用</text>
+<path d="M270 227 V250 H550 V277" stroke="#8296aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M830 227 V250 H550" stroke="#8296aa" stroke-width="2" fill="none"/>
+<rect x="370" y="278" width="360" height="85" rx="9" fill="#d8e8fa" stroke="#a8b9c9" stroke-width="1"/>
+<text x="550" y="309" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#20364b">«interface»</text>
+<text x="550" y="341" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#20364b">PricingStrategy</text>
+<path d="M550 363 V389 H220 V420" stroke="#8296aa" stroke-width="2" fill="none"/>
+<path d="M550 389 H880 V420" stroke="#8296aa" stroke-width="2" fill="none"/>
+<path d="M550 389 L550 420" stroke="#8296aa" stroke-width="2" fill="none"/>
+<rect x="65" y="420" width="310" height="125" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="220" y="455" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20364b">Hourly</text>
+<text x="220" y="490" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364b">$3 / 小时</text>
+<text x="220" y="522" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#20364b">向上取整，最低 1 小时</text>
+<rect x="395" y="420" width="310" height="125" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="550" y="455" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20364b">Flat Rate</text>
+<text x="550" y="490" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364b">$15 / 次</text>
+<text x="550" y="522" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#20364b">每次固定收费</text>
+<rect x="725" y="420" width="310" height="125" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="880" y="455" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#20364b">Peak Hour</text>
+<text x="880" y="490" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#20364b">$2.50 或 $5 / 小时</text>
+<text x="880" y="522" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#20364b">按计费时本机时间选择费率</text>
+<text x="48" y="611" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#62758a">当前实现：离场时使用生效策略，不进行入场锁价或分段计费。</text>
+</svg>

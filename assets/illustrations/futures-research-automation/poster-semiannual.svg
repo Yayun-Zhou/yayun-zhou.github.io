@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1007" width="750" height="1007">
+  
+  <defs>
+   
+    <linearGradient id="grad-light-block" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5a8fc8;stop-opacity:0.35" />
+      <stop offset="100%" style="stop-color:#3a6799;stop-opacity:0.35" />
+    </linearGradient>
+    <linearGradient id="grad-dark-block" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#003366;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#001F4D;stop-opacity:0.6" />
+    </linearGradient>
+
+    
+    <linearGradient id="title-art-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbe2b4" />
+      <stop offset="50%" stop-color="#ffe9c2" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    
+    
+    <symbol id="supply-icon" viewBox="0 0 64 64">
+      <path d="M8 52h48V32L40 42V32L24 42V22h-8v30H8z" fill="#ff7f50" />
+      <rect x="28" y="12" width="8" height="16" fill="#ff7f50" />
+      <rect x="12" y="32" width="8" height="8" fill="#ffffff" />
+      <rect x="28" y="32" width="8" height="8" fill="#ffffff" />
+      <rect x="44" y="32" width="8" height="8" fill="#ffffff" />
+    </symbol>
+
+    <symbol id="demand-icon" viewBox="0 0 64 64">
+      <path d="M8 12h10l10 32h28" fill="none" stroke="#ff7f50" stroke-width="4" />
+      <circle cx="32" cy="52" r="4" fill="#ff7f50" />
+      <circle cx="52" cy="52" r="4" fill="#ff7f50" />
+      <circle cx="48" cy="16" r="12" fill="#ff7f50" />
+      <path d="M48 10v12M42 16h12" stroke="#ffffff" stroke-width="3" />
+    
+    </symbol>
+    
+    <symbol id="strategy-icon" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="28" fill="none" stroke="#fbe2b4" stroke-width="2" />
+    <path d="M32 12L38 32L32 52L26 32Z" fill="#ffffff" />
+    <circle cx="32" cy="32" r="3" fill="#fbe2b4" />
+    <path d="M32 8v6M32 50v6M56 32h-6M14 32h-6" stroke="#fbe2b4" stroke-width="2" />
+    <path d="M20 20L44 44M44 20L20 44" stroke="#fbe2b4" stroke-width="1" opacity="0.5" />
+    </symbol>
+  </defs>
+
+  
+  <rect width="100%" height="100%" fill="#1b3655" /><text x="50%" y="70" text-anchor="middle" font-size="40" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#ffffff" font-weight="bold">商品半年报摘要<tspan x="50%" dy="38" font-size="24" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">示例版式</tspan>
+  </text>
+
+  
+  <path d="M 0 135 Q 100 115 200 135 T 400 135 T 600 135 T 800 135" stroke="#bdc3c7" fill="none" stroke-width="2" />
+
+  
+  <g transform="translate(40, 160)">
+  
+    
+    <g transform="translate(0, 0)">
+      <use href="#strategy-icon" x="20" y="15" width="50" height="50" />
+      
+      <text x="75" y="52" font-size="30" fill="url(#title-art-gradient)" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold">观点与策略</text>
+      <text x="20" y="72" font-size="20" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" dominant-baseline="hanging">
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此处为示例文案。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此栏展示排版效果。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此处为示例文案。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此栏展示排版效果。</tspan>
+        
+          <tspan x="10" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan>
+        
+      </text>
+    </g>    
+    
+    
+    <g transform="translate(0, 398.0)" filter="url(#drop-shadow)">
+      <rect rx="20" width="330" height="362.0" fill="url(#grad-dark-block)" stroke="#dfe6e9" stroke-width="2" />
+      <use href="#supply-icon" x="20" y="15" width="50" height="50" />
+      <text x="75" y="52" font-size="24" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold">供应端分析</text>
+      <text x="20" y="72" font-size="18" fill="#F0F8FF" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" dominant-baseline="hanging">
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此处为示例文案。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此栏展示排版效果。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此处为示例文案。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此栏展示排版效果。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan>
+        
+      </text>
+    </g>
+        
+    
+    <g transform="translate(340, 398.0)" filter="url(#drop-shadow)">
+      <rect rx="20" width="330" height="362.0" fill="url(#grad-dark-block)" stroke="#dfe6e9" stroke-width="2" />
+      <use href="#demand-icon" x="20" y="15" width="50" height="50" />
+      <text x="75" y="52" font-size="24" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-weight="bold">需求端分析</text>
+      <text x="20" y="72" font-size="18" fill="#F0F8FF" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" dominant-baseline="hanging">
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此处为示例文案。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此栏展示排版效果。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此处为示例文案。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">■ 此栏展示排版效果。</tspan>
+        
+          <tspan x="20" dy="1.7em" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan>
+        
+      </text>
+    </g>
+  </g>
+
+  
+  
+  <path d="M 0 970.0 L 750 970.0" stroke="#ccc" stroke-width="2" fill="none" />
+  
+  
+  <title>商品半年报摘要</title></svg>

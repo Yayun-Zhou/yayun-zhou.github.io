@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1086" height="1148" viewBox="0 0 1086 1148" role="img">
+  <title>商品 A 月报摘要</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".7" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e1ecfc" />
+      <stop offset=".66" stop-color="#fbfdff" />
+      <stop offset="1" stop-color="#e8f3ff" />
+    </linearGradient>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2=".4">
+      <stop stop-color="#f6fbff" />
+      <stop offset="1" stop-color="#eef8ff" />
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#216cba" />
+      <stop offset="1" stop-color="#216cba" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#69a6dc" stop-opacity=".47" />
+      <stop offset="1" stop-color="#b4d8f6" stop-opacity=".03" />
+    </linearGradient>
+    <linearGradient id="rise">
+      <stop stop-color="#277dc7" stop-opacity="0" />
+      <stop offset=".65" stop-color="#4086ca" stop-opacity=".9" />
+    </linearGradient>
+    <linearGradient id="arrow">
+      <stop stop-color="#80c5eb" />
+      <stop offset="1" stop-color="#078cdb" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="blur" />
+      <feOffset in="blur" dy="13" result="off" />
+      <feFlood flood-color="#47729a" flood-opacity=".1" result="color" />
+      <feComposite in="color" in2="off" operator="in" result="shade" />
+      <feMerge>
+        <feMergeNode in="shade" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="weeklyCardFill" x1="47" y1="0" x2="1105" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".76" />
+      <stop offset=".92" stop-color="#ffffff" stop-opacity=".76" />
+      <stop offset=".965" stop-color="#ffffff" stop-opacity=".35" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1086" height="1448" rx="0" fill="url(#bg2)" />
+  <g>
+    <g>
+      <rect x="643" y="55" width="132" height="2" rx="0" fill="#c5deea" />
+      <rect x="660" y="309" width="35" height="41" rx="0" fill="url(#bar)" />
+      <rect x="722" y="294" width="35" height="56" rx="0" fill="url(#bar)" />
+      <rect x="783" y="270" width="35" height="80" rx="0" fill="url(#bar)" />
+      <rect x="846" y="244" width="35" height="106" rx="0" fill="url(#bar)" />
+      <rect x="908" y="219" width="35" height="131" rx="0" fill="url(#bar)" />
+      <rect x="964" y="188" width="35" height="162" rx="0" fill="url(#bar)" />
+      <rect x="1020" y="142" width="35" height="208" rx="0" fill="url(#bar)" />
+      <path d="M605 310 Q716 285 823 228 Q884 222 969 136 L1086 73" fill="none" stroke="#add5ec" stroke-width="3" opacity=".55" />
+      <circle cx="823" cy="228" r="8" fill="#8dceed" />
+      <circle cx="969" cy="136" r="8" fill="#a9def5" />
+      <text x="60" y="221" font-size="74.4" fill="#00294c" font-weight="700" id="title" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">商品 A 月报摘要</text>
+      <text x="63" y="293" font-size="48" fill="#303c48" font-weight="400" id="date" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">示例版式</text>
+      <rect x="35" y="326" width="750" height="3" rx="0" fill="url(#fade)" />
+      <text x="72" y="363" font-size="18" fill="#74818a" font-weight="400" letter-spacing="5" id="subtitle" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">FUTURES RESEARCH · POSTER SAMPLE</text>
+      <text x="974" y="291" font-size="15" fill="#96b0ba" font-weight="400" letter-spacing="2" id="deco1" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">COMMODITY</text>
+      <text x="974" y="318" font-size="15" fill="#96b0ba" font-weight="400" letter-spacing="2" id="deco2" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">INSIGHTS</text>
+      <text x="974" y="345" font-size="15" fill="#96b0ba" font-weight="400" letter-spacing="2" id="deco3" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" />
+    </g>
+  </g>
+  <rect x="31" y="399" width="1024" height="270" rx="22" fill="#e9f6ff" />
+  <g>
+    <g>
+      <circle cx="120" cy="474" r="50" fill="#d6ecfa" />
+      <circle cx="120" cy="474" r="39" fill="#dff2fb" />
+      <circle cx="120" cy="474" r="30" fill="none" stroke="#0b78b6" stroke-width="6.5" />
+      <circle cx="120" cy="474" r="15.5" fill="none" stroke="#0b78b6" stroke-width="5.5" />
+      <circle cx="120" cy="474" r="5.5" fill="#0870ae" />
+      <path d="M120 441 V432 M120 507 V516 M86 474 H77 M154 474 H163" fill="none" stroke="#4d93ba" stroke-width="3" stroke-linecap="round" />
+      <rect x="197" y="437" width="1.5" height="57" rx="0" fill="#a0c9d8" />
+      <text x="230" y="477" font-size="46" fill="#0e3053" font-weight="700" textLength="223" lengthAdjust="spacingAndGlyphs" id="outlook_title" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">观点与策略</text>
+    </g>
+  </g>
+  <circle cx="205" cy="526.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="outlook-0" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="232" y="536.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此处为示例文案。</tspan></text>
+  <circle cx="205" cy="575.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="outlook-1" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="232" y="585.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan></text>
+  <circle cx="205" cy="624.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="outlook-2" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="232" y="634.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此栏展示排版效果。</tspan></text>
+  <rect x="32" y="692" width="501" height="431" rx="19" fill="#fff" fill-opacity=".8" stroke="#e6f1f5" stroke-width="3" />
+  <rect x="553" y="692" width="501" height="431" rx="19" fill="#fff" fill-opacity=".8" stroke="#e6f1f5" stroke-width="3" />
+  <g transform="translate(0,0.00)">
+    <g>
+      <g>
+        <rect x="65" y="717" width="94" height="90" rx="17" fill="#e3f3fb" />
+        <rect x="187" y="736" width="1.5" height="55" rx="0" fill="#a9c9d8" />
+        <rect x="585" y="717" width="94" height="90" rx="17" fill="#e3f3fb" />
+        <rect x="707" y="736" width="1.5" height="55" rx="0" fill="#a9c9d8" />
+        <rect x="89" y="736" width="10" height="26" fill="#1682c5" />
+        <path d="M84 790 V748 H99 V762 L115 752 V766 L133 754 V790 Z" fill="#217fc1" />
+        <rect x="90" y="774" width="7" height="7" fill="#e3f3fb" />
+        <rect x="104" y="774" width="7" height="7" fill="#e3f3fb" />
+        <rect x="120" y="774" width="7" height="7" fill="#e3f3fb" />
+        <path d="M84 790 H142" fill="none" stroke="#b0d7eb" stroke-width="3" stroke-linecap="round" />
+        <path d="M602 742 H615 L623 774" fill="none" stroke="#217fc1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M620 754 H654 L648 776 H625 Z" fill="none" stroke="#217fc1" stroke-width="5" stroke-linejoin="round" />
+        <path d="M629 756 L633 774 M641 756 L643 774" fill="none" stroke="#1682c5" stroke-width="3" />
+        <circle cx="629" cy="787" r="6" fill="#217fc1" />
+        <circle cx="646" cy="787" r="6" fill="#217fc1" />
+        <text x="214" y="778" font-size="43" fill="#0e3053" font-weight="700" textLength="220" lengthAdjust="spacingAndGlyphs" id="environment_title" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">供应端分析</text>
+        <text x="734" y="778" font-size="43" fill="#0e3053" font-weight="700" textLength="220" lengthAdjust="spacingAndGlyphs" id="review_title" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">需求端分析</text>
+      </g>
+    </g>
+  </g>
+  <circle cx="73" cy="851.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="environment-0" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="95" y="861.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan><tspan x="95" y="903.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此处为示例文案。</tspan></text>
+  <circle cx="73" cy="941.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="environment-1" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="95" y="951.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan><tspan x="95" y="993.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此栏展示排版效果。</tspan></text>
+  <circle cx="73" cy="1031.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="environment-2" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="95" y="1041.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan><tspan x="95" y="1083.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此处为示例文案。</tspan></text>
+  <circle cx="594" cy="851.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="review-0" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="616" y="861.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan><tspan x="616" y="903.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此栏展示排版效果。</tspan></text>
+  <circle cx="594" cy="941.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="review-1" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="616" y="951.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">修改后可重新出图。</tspan><tspan x="616" y="993.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此处为示例文案。</tspan></text>
+  <circle cx="594" cy="1031.48" r="7.840000000000001" fill="#087cb9" />
+  <text id="review-2" font-size="28.0" fill="#283f53" xml:space="preserve" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><tspan x="616" y="1041.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">文案支持人工修改。</tspan><tspan x="616" y="1083.00" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">此栏展示排版效果。</tspan></text>
+  <g transform="translate(0,0.00)">
+    <g>
+      <g>
+        <rect x="32" y="1142" width="1023" height="239" rx="22" fill="#e7f5fe" />
+        <g transform="translate(69,1175)">
+          <rect x="0" y="0" width="47" height="43" rx="8" fill="#1687c9" />
+          <circle cx="23" cy="21" r="8" fill="#e7f5fe" />
+          <path d="M46 13 L59 6 V37 L46 29 Z" fill="#0969a9" />
+        </g>
+        <rect x="497" y="1179" width="1.4" height="174" rx="0" fill="#b7dcec" />
+        <rect x="530" y="1204" width="276" height="67" rx="33" fill="#ffffff" stroke="#8bbcd6" stroke-width="2" />
+        <path d="M578 1286 Q637 1331 716 1298 L710 1285 L754 1289 L727 1328 L722 1314 Q632 1352 578 1286 Z" fill="url(#arrow)" />
+      </g>
+    </g>
+  </g>
+  <g transform="translate(0,0.00)">
+    </g>
+  <g transform="translate(0,0.00)">
+    <g>
+      <g>
+        </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img">
+<rect width="1100" height="650" rx="24" fill="#f7f9fc"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8296aa"/></marker></defs>
+<text x="48" y="56" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start" fill="#20364b">Automated spot allocation</text>
+<text x="48" y="90" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#62758a">Filter incompatible spaces, then rank by floor and entrance distance</text>
+<path d="M48 110 L1052 110" stroke="#8296aa" stroke-width="2" fill="none"/>
+<rect x="55" y="168" width="65" height="55" rx="6" fill="#d8e8fa" stroke="#a8b9c9" stroke-width="1"/>
+<text x="87.5" y="202" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">01</text>
+<rect x="131" y="168" width="65" height="55" rx="6" fill="#d8e8fa" stroke="#a8b9c9" stroke-width="1"/>
+<text x="163.5" y="202" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">02</text>
+<rect x="207" y="168" width="65" height="55" rx="6" fill="#d8e8fa" stroke="#a8b9c9" stroke-width="1"/>
+<text x="239.5" y="202" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">03</text>
+<rect x="283" y="168" width="65" height="55" rx="6" fill="#d8e8fa" stroke="#a8b9c9" stroke-width="1"/>
+<text x="315.5" y="202" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">04</text>
+<rect x="359" y="168" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="391.5" y="202" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">05</text>
+<rect x="435" y="168" width="65" height="55" rx="6" fill="#e5ddf5" stroke="#a8b9c9" stroke-width="1"/>
+<text x="467.5" y="202" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">06</text>
+<rect x="55" y="234" width="65" height="55" rx="6" fill="#f9e5b9" stroke="#a8b9c9" stroke-width="1"/>
+<text x="87.5" y="268" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">07</text>
+<rect x="131" y="234" width="65" height="55" rx="6" fill="#8bc5a1" stroke="#31734f" stroke-width="3"/>
+<text x="163.5" y="268" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#20364b">08</text>
+<rect x="207" y="234" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="239.5" y="268" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">09</text>
+<rect x="283" y="234" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="315.5" y="268" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">10</text>
+<rect x="359" y="234" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="391.5" y="268" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">11</text>
+<rect x="435" y="234" width="65" height="55" rx="6" fill="#e5ddf5" stroke="#a8b9c9" stroke-width="1"/>
+<text x="467.5" y="268" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">12</text>
+<rect x="55" y="300" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="87.5" y="334" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">13</text>
+<rect x="131" y="300" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="163.5" y="334" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">14</text>
+<rect x="207" y="300" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="239.5" y="334" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">15</text>
+<rect x="283" y="300" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="315.5" y="334" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">16</text>
+<rect x="359" y="300" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="391.5" y="334" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">17</text>
+<rect x="435" y="300" width="65" height="55" rx="6" fill="#e5ddf5" stroke="#a8b9c9" stroke-width="1"/>
+<text x="467.5" y="334" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">18</text>
+<rect x="55" y="366" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="87.5" y="400" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">19</text>
+<rect x="131" y="366" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="163.5" y="400" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">20</text>
+<rect x="207" y="366" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="239.5" y="400" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">21</text>
+<rect x="283" y="366" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="315.5" y="400" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">22</text>
+<rect x="359" y="366" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="391.5" y="400" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">23</text>
+<rect x="435" y="366" width="65" height="55" rx="6" fill="#e5ddf5" stroke="#a8b9c9" stroke-width="1"/>
+<text x="467.5" y="400" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">24</text>
+<rect x="55" y="432" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="87.5" y="466" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">25</text>
+<rect x="131" y="432" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="163.5" y="466" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">26</text>
+<rect x="207" y="432" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="239.5" y="466" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">27</text>
+<rect x="283" y="432" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="315.5" y="466" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">28</text>
+<rect x="359" y="432" width="65" height="55" rx="6" fill="#d7eadc" stroke="#a8b9c9" stroke-width="1"/>
+<text x="391.5" y="466" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">29</text>
+<rect x="435" y="432" width="65" height="55" rx="6" fill="#e5ddf5" stroke="#a8b9c9" stroke-width="1"/>
+<text x="467.5" y="466" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#20364b">30</text>
+<text x="55" y="150" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#20364b">Floor 1 · Car without accessibility permit</text>
+<rect x="55" y="507" width="20" height="20" rx="4" fill="#d8e8fa" stroke="#a8b9c9" stroke-width="1"/>
+<text x="84" y="523" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#20364b">Accessible</text>
+<rect x="240" y="507" width="20" height="20" rx="4" fill="#f9e5b9" stroke="#a8b9c9" stroke-width="1"/>
+<text x="269" y="523" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#20364b">Maintenance</text>
+<rect x="55" y="544" width="20" height="20" rx="4" fill="#8bc5a1" stroke="#a8b9c9" stroke-width="1"/>
+<text x="84" y="560" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#20364b">Selected F1-08</text>
+<rect x="240" y="544" width="20" height="20" rx="4" fill="#e5ddf5" stroke="#a8b9c9" stroke-width="1"/>
+<text x="269" y="560" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#20364b">Large</text>
+<rect x="560" y="150" width="490" height="94" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="580" y="180" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#20364b">01 Filter</text>
+<text x="580" y="205" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#20364b">Exclude occupied, maintenance</text>
+<text x="580" y="227" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#20364b">and incompatible spots</text>
+<path d="M805 244 L805 266" stroke="#8296aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="266" width="490" height="94" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="580" y="296" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#20364b">02 Rank</text>
+<text x="580" y="331" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">floor × 1000 + row + col</text>
+<path d="M805 360 L805 382" stroke="#8296aa" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="560" y="382" width="490" height="94" rx="9" fill="white" stroke="#a8b9c9" stroke-width="1"/>
+<text x="580" y="412" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#20364b">03 Allocate</text>
+<text x="580" y="447" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">Lowest score; ties retain traversal order</text>
+<text x="560" y="540" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#20364b">Other vehicle test cases:</text>
+<text x="560" y="572" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#20364b">Truck → F1-06; permit holder → F1-01</text>
+<text x="48" y="615" font-family="Noto Sans CJK SC, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#62758a">Illustrative reconstruction of the archived F1-07 maintenance case.</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="313" viewBox="0 0 640 313" role="img" aria-labelledby="title">
+<title id="title">本地运行时间</title>
+<g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<rect x="0.5" y="0.5" width="639" height="312" rx="20" fill="#f7f8ef" stroke="#c7d5c4"/>
+<text x="28" y="58" fill="#22382c" font-size="37" font-weight="600" text-anchor="start">本地运行时间</text>
+<text x="28" y="107" fill="#22382c" font-size="28" font-weight="600" text-anchor="start">300 秒</text>
+<text x="612" y="107" fill="#315d46" font-size="30" font-weight="700" text-anchor="end">9 h 15 min</text>
+<rect x="28" y="120" width="584" height="18" rx="9" fill="#aabdad" stroke="none"/>
+<text x="28" y="179" fill="#22382c" font-size="28" font-weight="600" text-anchor="start">240 秒</text>
+<text x="612" y="179" fill="#315d46" font-size="30" font-weight="700" text-anchor="end">7 h 35 min</text>
+<rect x="28" y="192" width="479" height="18" rx="9" fill="#315d46" stroke="none"/>
+<rect x="28" y="229" width="584" height="60" rx="16" fill="#e8efdf" stroke="none"/>
+<text x="48" y="269" fill="#315d46" font-size="33" font-weight="750" text-anchor="start">−18%</text>
+<text x="169" y="268" fill="#22382c" font-size="27" font-weight="600" text-anchor="start">两版均通过 45/111 题</text>
+</g></svg>

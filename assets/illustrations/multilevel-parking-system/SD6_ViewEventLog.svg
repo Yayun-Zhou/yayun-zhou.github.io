@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="641px" preserveAspectRatio="none" style="width:375px;height:641px;" version="1.1" viewBox="0 0 375 641" width="375px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="115" x="129.25" y="23.2559">SD6: View Event Log</text><rect fill="#EEEEEE" height="402.083" style="stroke:#000000;stroke-width:1.0;" width="10" x="166.5" y="138.2466"/><rect fill="#EEEEEE" height="340.7852" style="stroke:#000000;stroke-width:1.0;" width="10" x="171.5" y="172.8955"/><rect fill="#EEEEEE" height="43.6489" style="stroke:#000000;stroke-width:1.0;" width="10" x="176.5" y="470.0317"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="305.5" y="204.5444"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="305.5" y="501.6807"/><rect fill="#FFFFFF" height="190.1895" style="stroke:#000000;stroke-width:2.0;" width="184" x="176" y="246.1934"/><rect fill="#FFFFFF" height="63.3965" style="stroke:none;stroke-width:1.0;" width="184" x="176" y="309.5898"/><rect fill="#FFFFFF" height="63.3965" style="stroke:none;stroke-width:1.0;" width="184" x="176" y="372.9863"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="26" x2="26" y1="109.5977" y2="634.375"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="171" x2="171" y1="109.5977" y2="634.375"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:5.0,5.0;" x1="310.5" x2="310.5" y1="109.5977" y2="634.375"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="37" x="5" y="107.0547">Admin</text><ellipse cx="26.5" cy="42.7988" fill="#FFFFFF" rx="8" ry="8" style="stroke:#000000;stroke-width:2.0;"/><path d="M26.5,50.7988 L26.5,77.7988 M13.5,58.7988 L39.5,58.7988 M26.5,77.7988 L13.5,92.7988 M26.5,77.7988 L39.5,92.7988 " fill="none" style="stroke:#000000;stroke-width:2.0;"/><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="121" x="111" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="107" x="118" y="99.0547">elp:EventLogPanel</text><rect fill="#FFFFFF" height="27.7988" style="stroke:#000000;stroke-width:1.5;" width="82" x="269.5" y="80.7988"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="68" x="276.5" y="99.0547">el:EventLog</text><rect fill="#EEEEEE" height="402.083" style="stroke:#000000;stroke-width:1.0;" width="10" x="166.5" y="138.2466"/><rect fill="#EEEEEE" height="340.7852" style="stroke:#000000;stroke-width:1.0;" width="10" x="171.5" y="172.8955"/><rect fill="#EEEEEE" height="43.6489" style="stroke:#000000;stroke-width:1.0;" width="10" x="176.5" y="470.0317"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="305.5" y="204.5444"/><rect fill="#EEEEEE" height="12" style="stroke:#000000;stroke-width:1.0;" width="10" x="305.5" y="501.6807"/><polygon fill="#000000" points="154.5,134.2466,164.5,138.2466,154.5,142.2466,158.5,138.2466" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="26.5" x2="160.5" y1="138.2466" y2="138.2466"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="71" x="61" y="133.9155">open event log</text><line style="stroke:#000000;stroke-width:1.0;" x1="176.5" x2="223.5" y1="159.8955" y2="159.8955"/><line style="stroke:#000000;stroke-width:1.0;" x1="223.5" x2="223.5" y1="159.8955" y2="172.8955"/><line style="stroke:#000000;stroke-width:1.0;" x1="182.5" x2="223.5" y1="172.8955" y2="172.8955"/><polygon fill="#000000" points="192.5,168.8955,182.5,172.8955,192.5,176.8955,188.5,172.8955" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="66" x="188.5" y="155.5645">refreshData()</text><polygon fill="#000000" points="293.5,200.5444,303.5,204.5444,293.5,208.5444,297.5,204.5444" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="181.5" x2="299.5" y1="204.5444" y2="204.5444"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="68" x="209.5" y="200.2134">getAllEvents()</text><polygon fill="#000000" points="192.5,212.5444,182.5,216.5444,192.5,220.5444,188.5,216.5444" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="186.5" x2="309.5" y1="216.5444" y2="216.5444"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="44" x="224" y="227.8623">allEvents</text><path d="M176,246.1934 L235,246.1934 L235,251.1934 L225,261.1934 L176,261.1934 L176,246.1934 " fill="#EEEEEE" style="stroke:#000000;stroke-width:1.0;"/><rect fill="none" height="190.1895" style="stroke:#000000;stroke-width:2.0;" width="184" x="176" y="246.1934"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="191" y="258.4492">alt</text><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="105" x="250" y="259.4492">[filter = Entry only]</text><path d="M186,266.9922 L186,303.9922 L309,303.9922 L309,276.9922 L299,266.9922 L186,266.9922 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M299,266.9922 L299,276.9922 L309,276.9922 L299,266.9922 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="102" x="192" y="283.248">Keep ENTRY rows</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="80" x="192" y="297.0469">from allEvents.</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="176" x2="360" y1="310.5898" y2="310.5898"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="96" x="181" y="321.8457">[filter = Exit only]</text><path d="M186,330.3887 L186,367.3887 L294,367.3887 L294,340.3887 L284,330.3887 L186,330.3887 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M284,330.3887 L284,340.3887 L294,340.3887 L284,330.3887 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="87" x="192" y="346.6445">Keep EXIT rows</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="80" x="192" y="360.4434">from allEvents.</text><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="176" x2="360" y1="373.9863" y2="373.9863"/><text fill="#000000" font-family="Arial" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="62" x="181" y="385.2422">[filter = All]</text><path d="M186,393.7852 L186,430.7852 L287,430.7852 L287,403.7852 L277,393.7852 L186,393.7852 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M277,393.7852 L277,403.7852 L287,403.7852 L277,393.7852 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="67" x="192" y="410.041">Use all rows</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="80" x="192" y="423.8398">from allEvents.</text><line style="stroke:#000000;stroke-width:1.0;" x1="181.5" x2="228.5" y1="457.0317" y2="457.0317"/><line style="stroke:#000000;stroke-width:1.0;" x1="228.5" x2="228.5" y1="457.0317" y2="470.0317"/><line style="stroke:#000000;stroke-width:1.0;" x1="187.5" x2="228.5" y1="470.0317" y2="470.0317"/><polygon fill="#000000" points="197.5,466.0317,187.5,470.0317,197.5,474.0317,193.5,470.0317" style="stroke:#000000;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="110" x="193.5" y="452.7007">updateStats(allEvents)</text><polygon fill="#000000" points="293.5,497.6807,303.5,501.6807,293.5,505.6807,297.5,501.6807" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;" x1="186.5" x2="299.5" y1="501.6807" y2="501.6807"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="91" x="200.5" y="497.3496">getDailyRevenue()</text><polygon fill="#000000" points="187.5,509.6807,177.5,513.6807,187.5,517.6807,183.5,513.6807" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="181.5" x2="309.5" y1="513.6807" y2="513.6807"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="40" x="223.5" y="524.9985">revenue</text><polygon fill="#000000" points="37.5,536.3296,27.5,540.3296,37.5,544.3296,33.5,540.3296" style="stroke:#000000;stroke-width:1.0;"/><line style="stroke:#000000;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="31.5" x2="170.5" y1="540.3296" y2="540.3296"/><text fill="#000000" font-family="Arial" font-size="11" lengthAdjust="spacing" textLength="116" x="41" y="551.6475">display filtered event log</text><path d="M113,567.9785 L113,618.9785 L368,618.9785 L368,577.9785 L358,567.9785 L113,567.9785 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><path d="M358,567.9785 L358,577.9785 L368,577.9785 L358,567.9785 " fill="#ECECEC" style="stroke:#383838;stroke-width:1.0;"/><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="185" x="143.75" y="584.2344">EventLogPanel displays persisted</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="180" x="143.75" y="598.0332">ENTRY and EXIT rows loaded by</text><text fill="#000000" font-family="Arial" font-size="12" lengthAdjust="spacing" textLength="171" x="143.75" y="611.832">EventLog from parking_log.csv.</text><!--MD5=[1350e7538d6d9726ba68bb25abe543d1]
+@startuml
+hide footbox
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 260
+
+skinparam participant {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+    FontSize 12
+    Padding 10
+}
+
+skinparam actor {
+    BackgroundColor White
+    FontColor Black
+    BorderColor Black
+    FontStyle Bold
+}
+
+skinparam sequence {
+    ArrowColor              Black
+    ArrowFontSize           11
+    ArrowFontColor          Black
+    LifeLineBorderColor     Black
+    LifeLineBackgroundColor #EEEEEE
+    GroupBorderColor        Black
+    GroupFontColor          Black
+    GroupBodyBackgroundColor White
+    DividerBackgroundColor  #DDDDDD
+    DividerBorderColor      Black
+    DividerFontColor        Black
+    DividerFontSize         12
+    NoteBackgroundColor     #F5F5F5
+    NoteBorderColor         Black
+    NoteFontColor           Black
+    NoteFontSize            11
+}
+
+title SD6: View Event Log
+
+actor Admin as admin
+
+participant "elp:EventLogPanel" as elp
+participant "el:EventLog"       as el
+
+admin -> elp : open event log
+activate elp
+
+elp -> elp : refreshData()
+activate elp
+
+elp -> el : getAllEvents()
+activate el
+el - -> elp : allEvents
+deactivate el
+
+alt filter = Entry only
+    note right of elp
+      Keep ENTRY rows
+      from allEvents.
+    end note
+else filter = Exit only
+    note right of elp
+      Keep EXIT rows
+      from allEvents.
+    end note
+else filter = All
+    note right of elp
+      Use all rows
+      from allEvents.
+    end note
+end
+
+elp -> elp : updateStats(allEvents)
+activate elp
+
+elp -> el : getDailyRevenue()
+activate el
+el - -> elp : revenue
+deactivate el
+
+deactivate elp
+
+deactivate elp
+
+elp - -> admin : display filtered event log
+
+deactivate elp
+
+note over elp, el
+  EventLogPanel displays persisted
+  ENTRY and EXIT rows loaded by
+  EventLog from parking_log.csv.
+end note
+
+@enduml
+
+PlantUML version 1.2021.00(Sun Jan 10 05:25:05 EST 2021)
+(MIT source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Default Encoding: UTF-8
+Language: zh
+Country: CN
+--></g></svg>

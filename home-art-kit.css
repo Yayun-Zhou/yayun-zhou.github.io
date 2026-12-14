@@ -1,0 +1,1063 @@
+/* Compositing rules for the supplied homepage artwork. */
+.home .header-inner {
+  min-height: 72px;
+  background: none;
+  border-image: url('assets/art-kit/wood-nav.webp') 12 53 fill / 9px 32px stretch;
+}
+
+.home .brand {
+  display: grid;
+  flex: none;
+  grid-template-columns: 26% 59% 15%;
+  align-items: center;
+  width: clamp(205px, 20vw, 254px);
+  aspect-ratio: 640 / 164;
+  background: url('assets/art-kit/portfolio-brand-sign.webp') center / 100% 100% no-repeat;
+  font: 650 clamp(1.05rem, 1.65vw, 1.38rem)/1.1 var(--display);
+  text-decoration: none;
+  text-shadow: 0 2px 2px #26170c;
+}
+
+.home .brand-label {
+  grid-column: 2;
+  justify-self: center;
+  transform: translateY(-8%);
+  white-space: nowrap;
+}
+
+.home .brand:focus-visible {
+  outline: 2px solid #fff2ad;
+  outline-offset: 3px;
+  border-radius: .5rem;
+}
+
+.home .site-header nav a[aria-current] {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
+}
+
+.home .site-header nav a[aria-current]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -.34rem;
+  background: url('assets/art-kit/button-gold.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.home .hero-art {
+  object-position: center 16%;
+}
+
+.home .hero::after {
+  background: linear-gradient(90deg, #0a2b1d20 4%, #0b2e21e0 19%, #103524c9 39%, #204a301f 61%, transparent 70%);
+}
+
+.home .hero, .home .hero-inner {
+  min-height: clamp(495px, 33vw, 555px);
+}
+
+.home .hero-inner {
+  padding-block: 111px 54px;
+}
+
+.home .hero h1 {
+  font-size: clamp(2.8rem, 4.65vw, 4.75rem);
+}
+
+.home .hero .eyebrow {
+  margin-bottom: .8rem;
+}
+
+.home .hero .lede {
+  margin-top: .9rem;
+}
+
+.home .hero-copy {
+  pointer-events: none;
+}
+
+.home .hero-copy :is(h1, p, a) {
+  pointer-events: auto;
+}
+
+.home .hero .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: .96rem 1.65rem 1.06rem;
+  background: center / 100% 100% no-repeat;
+  color: #302618;
+}
+
+.home .hero .button::before {
+  content: '';
+  display: block;
+  flex: none;
+}
+
+.home .hero .primary::before {
+  width: .8em;
+  height: .9em;
+  background: currentColor;
+  clip-path: polygon(4% 0, 100% 50%, 4% 100%);
+}
+
+.home .hero .secondary::before {
+  width: .94em;
+  height: 1.08em;
+  color: #293c28;
+  border: 2px solid currentColor;
+  border-radius: .15em;
+  clip-path: polygon(0 0, 67% 0, 100% 28%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(45deg, transparent 41%, currentColor 42% 64%, transparent 65%) right top / .32em .32em no-repeat,
+    linear-gradient(currentColor 0 0) center 34% / 54% 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) center 59% / 54% 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) center 84% / 54% 1.5px no-repeat;
+}
+
+.home .hero .primary {
+  min-width: 15rem;
+  text-align: center;
+  background-image: url('assets/art-kit/button-gold.webp');
+}
+
+.home .hero .secondary {
+  min-width: 13rem;
+  text-align: center;
+  background-image: url('assets/art-kit/button-cream.webp');
+}
+
+
+.home .garden-sun {
+  width: clamp(55px, 7vw, 105px);
+  right: 33%;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home .garden-sun img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home .garden-sun:hover {
+  filter: drop-shadow(0 0 20px #f5ee68);
+}
+
+.home .garden-sun[data-hideout="1"] {
+  top: 24%;
+  right: 8%;
+}
+
+.home .garden-sun[data-hideout="2"] {
+  top: 45%;
+  right: 19%;
+}
+
+.home .garden-cast .plant {
+  animation: none;
+  filter: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home .garden-cast .plant:hover {
+  filter: brightness(1.07);
+}
+
+.home .garden-cast .plant:focus-visible,
+.home .garden-sun:focus-visible {
+  outline: 3px solid #fff2ad;
+  outline-offset: 4px;
+  border-radius: .8rem;
+}
+
+.home .sunflower {
+  width: 13%;
+  height: auto;
+  left: 54.3%;
+  bottom: 38px;
+}
+
+.home .peashooter {
+  width: 12%;
+  height: auto;
+  left: 67.1%;
+  bottom: 58px;
+}
+
+.home .walnut {
+  width: 8.7%;
+  left: 79.8%;
+  bottom: 77px;
+  cursor: pointer;
+}
+
+.home .plant img {
+  height: auto;
+}
+
+.home .sun-counter {
+  right: max(1rem, 7%);
+  transform: none;
+  max-width: min(26rem, 86%);
+  z-index: 3;
+  background: #183d2a;
+  font-size: .95rem;
+}
+
+.home .sun-counter:empty {
+  display: none;
+}
+
+.home .garden-story {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: clamp(1.4rem, 6vw, 2rem);
+  border: 0;
+  border-image: url('assets/art-kit/parchment-card-light.webp') 70 fill / 22px stretch;
+  background: transparent;
+  color: #293c23;
+  box-shadow: 0 12px 40px #142b1da6;
+}
+
+.home .garden-story::backdrop {
+  background: #10291fba;
+}
+
+.home .garden-story-kicker {
+  margin-bottom: .3rem;
+  color: #4a6230;
+  font-weight: 850;
+}
+
+.home .garden-story h2 {
+  margin-bottom: .55rem;
+}
+
+.home .garden-story .button {
+  margin-top: 1rem;
+  border: 0;
+  background: url('assets/art-kit/button-gold.webp') center / 100% 100% no-repeat;
+  color: #302618;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.home .project-card {
+  --paper-frame-width: 15px;
+  isolation: isolate;
+  border-width: var(--paper-frame-width);
+  border-image: none;
+}
+
+.home .project-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--paper-frame-width));
+  border-image: var(--project-paper-frame);
+  pointer-events: none;
+}
+
+@media (min-width: 1101px) {
+  .home .hero-copy {
+    width: 58%;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .home .header-inner {
+    padding-inline: 24px;
+  }
+
+  .home .site-header nav {
+    column-gap: .55rem;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .home .sunflower {
+    width: 17%;
+    left: 54%;
+  }
+  .home .peashooter {
+    width: 15%;
+    left: 69%;
+  }
+  .home .walnut {
+    width: 11%;
+    left: 84%;
+  }
+  .home .hero .primary, .home .hero .secondary {
+    min-width: 0;
+  }
+  .home .hero-copy {
+    width: 68%;
+  }
+}
+
+@media (max-width: 700px) {
+  .home .header-inner {
+    min-height: 110px;
+  }
+
+  .home .hero, .home .hero-inner {
+    min-height: 695px;
+  }
+
+  .home .hero-inner {
+    padding-block: 151px 210px;
+  }
+
+  .home .hero-art {
+    object-position: 88% top;
+  }
+
+  .home .hero::after {
+    background: linear-gradient(#143b2b70, #143b2baf 50%, transparent 78%);
+  }
+
+  .home .hero .primary, .home .hero .secondary {
+    min-width: 0;
+    padding-inline: 1.25rem;
+  }
+
+
+  .home .garden-sun {
+    width: 56px;
+  }
+
+  .home .garden-sun[data-hideout="1"] {
+    top: auto;
+    right: 73%;
+    bottom: 182px;
+  }
+
+  .home .garden-sun[data-hideout="2"] {
+    top: auto;
+    right: 8%;
+    bottom: 147px;
+  }
+
+  .home .sunflower {
+    width: 32%;
+    left: 7%;
+    bottom: 41px;
+  }
+
+  .home .peashooter {
+    width: 29%;
+    left: 39%;
+    bottom: 48px;
+  }
+
+  .home .walnut {
+    width: 23%;
+    left: 72%;
+    bottom: 53px;
+  }
+
+}
+
+@font-face {
+  font-family: Fredoka;
+  src: url('assets/fonts/fredoka-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('assets/fonts/nunito-sans-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+.home {
+  --display: Fredoka, 'Trebuchet MS', sans-serif;
+  --body: 'Nunito Sans', 'Segoe UI', sans-serif;
+  font-family: var(--body);
+}
+
+.home .hero h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.02;
+}
+
+.home .hero h1 span {
+  font-weight: 650;
+  font-size: .71em;
+}
+
+.home .hero .lede {
+  font-weight: 750;
+}
+
+@font-face {
+  font-family: 'Bree Serif';
+  src: url('assets/fonts/bree-serif-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lilita One';
+  src: url('assets/fonts/lilita-one-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+html[lang="en"] .home:not(.inner-page) {
+  --display: 'Lilita One', Fredoka, 'Trebuchet MS', sans-serif;
+}
+
+html[lang="en"] .home:not(.inner-page) .hero h1,
+html[lang="en"] .home:not(.inner-page) .hero h1 span {
+  font-family: 'Bree Serif', var(--display);
+  font-weight: 700;
+  letter-spacing: -.018em;
+}
+
+html[lang="en"] .home:not(.inner-page) .hero h1 {
+  -webkit-text-stroke: 1px #193628;
+  paint-order: stroke fill;
+  text-shadow: 0 2px #193628, 0 4px 2px #122d24d9;
+}
+
+html[lang="en"] .home .site-header :is(.brand, nav a),
+html[lang="en"] .home.inner-page :is(h1, h2) {
+  font-family: 'Lilita One', Fredoka, 'Trebuchet MS', sans-serif;
+  font-weight: 400;
+}
+
+html[lang="en"] .home:not(.inner-page) :is(.hero .eyebrow, .hero .button, .case-entry, .garden-story .button) {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+html[lang="en"] .home:not(.inner-page) :is(.section-heading h2, .card-copy h3, .stones span) {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.home .garden-plaza {
+  --parchment-edge-height: clamp(76px, 9vw, 140px);
+  --parchment-join: calc(var(--parchment-edge-height) * .26);
+  --connecting-vine-width: clamp(82px, 8.6vw, 125px);
+  --connecting-vine-peek: 62px;
+  --connecting-vine-rise: calc(var(--connecting-vine-width) * 1.1);
+  --featured-heading-inset: 2rem;
+  background: linear-gradient(transparent var(--parchment-join), var(--paper-surface) var(--parchment-join));
+}
+
+@media (min-width: 1101px) {
+  .home .garden-plaza {
+    --connecting-vine-width: clamp(116px, 9vw, 139px);
+    --connecting-vine-peek: 110px;
+    --featured-heading-inset: max(1.4rem, calc(7.5rem - max(4.25rem, (100vw - 1280px) / 2)));
+  }
+}
+
+.home .garden-plaza::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--parchment-edge-height);
+  background: url('assets/art-kit/featured-parchment-edge-light.webp') center top / max(720px, 100%) 100% no-repeat;
+  mask-image: linear-gradient(#000 29%, transparent);
+  pointer-events: none;
+}
+
+.home .garden-plaza::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: calc(-1 * var(--connecting-vine-rise)) 0 1.5rem;
+  background:
+    url('assets/art-kit/home-connecting-vine.webp') left calc(var(--connecting-vine-peek) - var(--connecting-vine-width)) top / var(--connecting-vine-width) auto no-repeat,
+    url('assets/art-kit/right-foliage-v2.webp') right -19px bottom 5px / clamp(74px, 11vw, 152px) auto no-repeat,
+    url('assets/art-kit/back-shrub-large-v2.webp') left -38px bottom / clamp(92px, 14vw, 188px) auto no-repeat;
+  pointer-events: none;
+}
+
+.home .garden-plaza > .projects {
+  z-index: auto;
+  border: 0;
+  padding-block: clamp(2.3rem, 4vw, 3.1rem) 1.1rem;
+}
+
+.home .garden-plaza .section-heading {
+  padding-inline-start: var(--featured-heading-inset);
+}
+
+.home .projects .section-heading, .home .project-grid, .home .stones {
+  position: relative;
+  z-index: 5;
+}
+
+.home .project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  padding: 8px 8px 12px;
+}
+
+.home .card-art {
+  align-self: start;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border: 2px solid #b78c5a;
+  border-radius: .45rem;
+  background: #2f4332;
+  transform: none;
+  box-shadow: 0 2px 3px #56381530;
+}
+
+.home .card-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+
+.home .card-copy {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: .55rem;
+  min-width: 0;
+  padding: 0 .3rem;
+}
+
+.home .card-copy h3 {
+  font-size: clamp(1.12rem, 1.6vw, 1.46rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.home .project-card .tags {
+  align-self: start;
+  margin: 0;
+}
+
+.home .card-copy p {
+  min-height: 0;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.home .case-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  justify-self: start;
+  align-self: start;
+  min-height: 42px;
+  padding: .48rem .92rem .62rem;
+  color: #302618;
+  background: url('assets/art-kit/button-cream.webp') center / 100% 100% no-repeat;
+  font: 750 1rem/1.25 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home .case-entry:hover {
+  filter: brightness(1.065);
+}
+
+.home .case-entry:focus-visible {
+  outline: 3px solid #326548;
+  outline-offset: 3px;
+}
+
+.home .card-case {
+  width: 100%;
+}
+
+.home .card-case summary {
+  list-style: none;
+}
+
+.home .card-case summary::-webkit-details-marker {
+  display: none;
+}
+
+.home .card-case summary::after {
+  content: '+';
+  font-size: 1.1em;
+}
+
+.home .card-case[open] summary::after {
+  content: '−';
+}
+
+.home .card-case p {
+  margin-top: .65rem;
+  padding-left: .6rem;
+  border-left: 2px solid #b78948;
+}
+
+@media (min-width: 961px) {
+  .home .project-card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+
+  .home .card-copy {
+    grid-row: 2 / -1;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-width: 960px) {
+  .home .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .home .project-grid:not(:has(details[open])) {
+    grid-auto-rows: 1fr;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 960px) {
+  .home .project-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+}
+
+.home .garden-links {
+  z-index: auto;
+  padding-block: .25rem 1.6rem;
+  border: 0;
+  background:
+    url('assets/art-kit/back-shrub-large-v2.webp') 19% calc(100% - 1.25rem) / clamp(130px, 19vw, 250px) auto no-repeat,
+    url('assets/art-kit/back-shrub-small-v2.webp') 39% calc(100% - 1.55rem) / clamp(102px, 16vw, 210px) auto no-repeat,
+    url('assets/art-kit/back-shrub-large-v2.webp') 61% calc(100% - 1.25rem) / clamp(130px, 19vw, 250px) auto no-repeat,
+    url('assets/art-kit/back-shrub-small-v2.webp') 79% calc(100% - 1.45rem) / clamp(102px, 16vw, 210px) auto no-repeat;
+}
+
+.home .garden-links::after {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  inset: auto 0 0;
+  height: clamp(44px, 4.4vw, 70px);
+  background: url('assets/art-kit/tombstone-ground-v2.webp') center top / max(108%, 760px) 130% no-repeat;
+  pointer-events: none;
+}
+
+.home .stones {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 184px));
+  width: min(1040px, calc(100% - 2rem));
+  gap: clamp(.5rem, 2.3vw, 1.7rem);
+}
+
+.home .stones a {
+  display: block;
+  position: relative;
+  aspect-ratio: 1.16;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  color: #37251a;
+  text-shadow: 0 1px #fff1cb;
+  filter: drop-shadow(0 4px 3px #34442159);
+}
+
+.home .tombstone-art {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.home .stones span {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 76%;
+  transform: translate(-50%, -50%);
+  font: 650 clamp(.875rem, 1.2vw, 1.1rem)/1 var(--display);
+  overflow-wrap: normal;
+}
+
+.home .garden-notes {
+  background: #244334;
+}
+
+.home .garden-notes-inner {
+  width: min(1090px, calc(100% - 3rem));
+  display: grid;
+  gap: clamp(1.8rem, 5vw, 3.6rem);
+  padding-block: clamp(1.7rem, 5vw, 3.6rem);
+}
+
+.home .almanac {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: .65rem;
+}
+
+.home .almanac-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home .almanac-pages {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11%;
+  padding: 13% 19% 15% 18%;
+}
+
+.home .almanac-page {
+  min-width: 0;
+}
+
+.home .almanac h1,
+.home .contact-letter h1 {
+  font-size: clamp(1.7rem, 3vw, 2.65rem);
+  color: #34291b;
+  margin-bottom: .5rem;
+}
+
+.home .almanac h2,
+.home .contact-letter h2 {
+  font-size: clamp(1.06rem, 1.55vw, 1.3rem);
+  color: #34291b;
+  margin-bottom: .35rem;
+}
+
+.home .almanac p,
+.home .contact-letter p {
+  color: #402f20;
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.home .almanac p + h2 {
+  margin-top: .9rem;
+}
+
+.home .mail-station {
+  display: grid;
+  grid-template-columns: minmax(0, 235px) minmax(0, 550px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.35rem, 3vw, 1.7rem);
+}
+
+.home .mailbox-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 6px #10251970);
+}
+
+.home .contact-letter {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 960 / 648;
+  width: 100%;
+}
+
+.home .letter-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.home .letter-copy {
+  padding: 22% 20% 24% 16%;
+}
+
+.home .letter-copy .resume-note {
+  margin-top: .7rem;
+}
+
+.home .site-footer {
+  background: #1d3326;
+}
+
+@media (max-width: 960px) {
+  .home .almanac-pages {
+    position: static;
+    gap: 1.1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-surface);
+  }
+}
+
+@media (max-width: 700px) {
+  .home .hero h1 {
+    font-size: clamp(2.55rem, 11vw, 3.4rem);
+  }
+
+  .home .stones {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 400px;
+    gap: 2rem .28rem;
+  }
+
+  .home .stones a {
+    grid-column: span 2;
+  }
+
+  .home .stones a:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .home .stones a:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+
+  .home .stones span {
+    width: 86%;
+  }
+
+  .home .garden-plaza {
+    --connecting-vine-width: 63px;
+    --connecting-vine-peek: 22px;
+    --connecting-vine-rise: 48px;
+    --featured-heading-inset: 1.25rem;
+  }
+
+  .home .garden-plaza::after {
+    background-position: left calc(var(--connecting-vine-peek) - var(--connecting-vine-width)) top, right -36px bottom 5px, left -55px bottom;
+  }
+
+  .home .garden-links {
+    padding-bottom: 1.2rem;
+    background-position:
+      left -22px bottom .65rem, 34% calc(100% - 1.1rem), 65% calc(100% - .6rem), right -18px bottom .8rem;
+  }
+
+  .home .stones::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -2% -1rem;
+    background:
+      url('assets/art-kit/tombstone-ground-v2.webp') center calc(50% - 18px) / max(100%, 330px) 54px no-repeat,
+      url('assets/art-kit/back-shrub-small-v2.webp') center calc(50% - 47px) / 150px auto no-repeat;
+    pointer-events: none;
+  }
+
+  .home .garden-notes-inner {
+    width: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .home .almanac-pages {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .home .header-inner {
+    padding-inline: 12px;
+  }
+
+  .home .hero,
+  .home .hero-inner {
+    min-height: 719px;
+  }
+
+  .home .hero-inner {
+    padding-block-start: 175px;
+  }
+
+  .home .garden-sun {
+    bottom: 168px;
+  }
+}
+
+@media (max-width: 380px) {
+  html[lang="en"] .home :is(.hero, .hero-inner) {
+    min-height: 759px;
+  }
+
+  html[lang="en"] .home .hero-inner {
+    padding-block-start: 215px;
+  }
+}
+
+@media (max-width: 650px) {
+  .home .mail-station {
+    grid-template-columns: minmax(0, 420px);
+    justify-items: center;
+  }
+
+  .home .mailbox-art {
+    width: min(52%, 180px);
+  }
+}
+
+@media (max-width: 365px) {
+  .home .letter-copy {
+    padding: 22% 23% 31% 17%;
+  }
+
+  .home .letter-copy .resume-note {
+    margin-top: .4rem;
+  }
+}
+
+.inner-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #244334;
+}
+
+.inner-page .site-header {
+  position: relative;
+  inset: auto;
+  padding-block: 10px;
+  background:
+    linear-gradient(#163c29a0, #244334),
+    url('assets/art-kit/daytime-backyard.webp') center 20% / cover;
+}
+
+@media (max-width: 700px) {
+  .inner-page .site-header {
+    padding-block-start: 5px;
+  }
+}
+
+.inner-page .garden-notes {
+  display: grid;
+  flex: 1;
+  align-items: center;
+}
+
+.inner-page .garden-notes-inner {
+  padding-block: clamp(1rem, 3.5vw, 3.25rem);
+}
+
+.inner-page .mail-station {
+  grid-template-columns: minmax(0, 255px) minmax(0, 610px);
+}
+
+@media (max-width: 650px) {
+  .inner-page .mail-station {
+    grid-template-columns: minmax(0, 420px);
+  }
+}
+
+.home .section-heading:has(.all-projects) {
+  flex-wrap: wrap;
+}
+
+.home .all-projects {
+  align-self: center;
+  margin-inline-start: auto;
+}
+
+/* Progressive mobile header. Leave the whole navigation visible without JS. */
+.home.compact-top .site-header {z-index:15;}
+.home.compact-top .header-inner.compact {
+  position:relative; display:flex; flex-flow:row nowrap; align-items:center;
+  width:min(calc(100% - 16px), 49rem); min-height:66px; padding:9px 14px;
+  gap:clamp(4px,1.3vw,12px); justify-content:flex-start;
+}
+.home .header-inner.compact .brand {
+  width:clamp(156px,49vw,206px); min-width:0; flex-shrink:1; margin-right:auto;
+  font-size:clamp(.94rem,4.15vw,1.14rem); min-height:44px;
+}
+.home .header-inner.compact > :is(.language-switch,.garden-toggle) {
+  display:inline-grid; place-items:center; min-width:44px; min-height:44px;
+  font:700 .96rem/1.2 var(--body); background:transparent; border:0; color:#fff6cf;
+  text-shadow:0 1px 2px #352012; cursor:pointer; text-decoration:none;
+  padding:0 3px; border-radius:9px;
+}
+.home .header-inner.compact .garden-toggle {background:#321c0f5e;border:1px solid #f9da937a;}
+.garden-toggle span,.garden-toggle span::after,.garden-toggle span::before {
+  display:block; width:21px; height:2px; background:currentColor; border-radius:3px;
+}
+.garden-toggle span {position:relative;}
+.garden-toggle span::before,.garden-toggle span::after {content:'';position:absolute;left:0;}
+.garden-toggle span::before {top:-7px;}
+.garden-toggle span::after {top:7px;}
+.menu-open .garden-toggle span {background:transparent;}
+.menu-open .garden-toggle span::before {top:0;transform:rotate(45deg);}
+.menu-open .garden-toggle span::after {top:0;transform:rotate(-45deg);}
+.home .site-header .header-inner.compact nav {
+  display:none; position:absolute; z-index:1; top:calc(100% + 3px); right:5px;
+  width:min(23rem,calc(100% - 10px)); padding:.65rem; gap:.3rem .5rem;
+  grid-template-columns:repeat(2,minmax(0,1fr)); border:2px solid #6c4727;
+  box-shadow:0 5px 0 #623a1b30,0 10px 22px #35241133; border-radius:15px;
+  background:#fff6d8; color:#394a27; max-height:calc(100vh - 110px);
+  max-height:calc(100svh - 110px); overflow:auto; overscroll-behavior:contain;
+}
+.home .site-header .header-inner.compact.menu-open nav {display:grid;}
+.home .header-inner.compact nav a {
+  display:grid; place-items:center; padding:.38rem .2rem; min-height:44px; height:100%;
+  font:750 1rem/1.25 var(--body); text-align:center; text-shadow:none;
+  border-radius:9px; color:#354526; overflow-wrap:anywhere;
+}
+.home .header-inner.compact nav a:is(:hover,:focus-visible,[aria-current]) {background:#f4d680;color:#472910;}
+.home .header-inner.compact nav a[aria-current]::before {content:none;}
+.home .header-inner.compact nav .nav-resume {grid-column:1/-1;}
+@media (max-width:700px) {
+  html[lang] .home.compact-top :is(.hero,.hero-inner) {min-height:625px;}
+  html[lang] .home.compact-top .hero-inner {padding-block:98px clamp(242px,calc(38vw + 80px),345px);}
+  .home.compact-top.inner-page .site-header {padding-block:5px;}
+  .home.compact-top .hero .actions .button {min-height:44px;}
+}
+@media (min-width:60.01rem) and (max-width:70rem) {
+  .home .site-header .header-inner {padding-inline:18px;gap:.4rem;}
+  .home .site-header .header-inner nav {gap:.1rem;}
+  .home .site-header .header-inner nav a {font-size:1rem;padding-inline:.36rem;}
+}
+
+/* Touch spacing */
+@media (max-width:700px) {
+  .home.compact-top .garden-sun,
+  .home.compact-top .garden-sun[data-hideout] {top:auto;bottom:clamp(172px,calc(34vw + 32px),265px);}
+  .home.compact-top .garden-sun[data-hideout="1"] {right:73%;}
+  .home.compact-top .garden-sun[data-hideout="2"] {right:8%;}
+  .home.compact-top .garden-cast .plant {height:auto;}
+  .home.compact-top .hero .actions {gap:.55rem; margin-top:1.15rem;}
+  .home.compact-top .hero .actions .button {min-width:0;max-width:100%;padding-inline:1rem;}
+}
+@media (max-width:26rem) {
+  html[lang="zh-CN"] .home.compact-top .hero h1 {font-size:clamp(2rem,10.7vw,2.7rem);}
+  .home.compact-top .hero .actions .button {font-size:1rem; padding-inline:.85rem;}
+}

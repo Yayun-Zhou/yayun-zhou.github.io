@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compact image representation learning through autoencoders and knowledge distillation.">
+  <link rel="icon" href="../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Pokémon Image Autoencoder | Yayun Zhou</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../home-art-kit.css">
+  <link rel="stylesheet" href="../../projects.css">
+  <script src="../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/pokemon-image-autoencoder/index.html">
+  <script src="../../language-switch.js" defer></script>
+  <link rel="stylesheet" href="../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study pokemon-image-autoencoder-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="true">Projects</a>
+        <a href="../../about.html">About Me</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../skills.html">Skills</a>
+        <a href="../../contact.html">Contact</a>
+        <a class="language-switch" href="../../zh/projects/pokemon-image-autoencoder/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">Projects Almanac</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Deep Learning · Representation Learning</p>
+            <h1 id="case-title">Pokémon Image Autoencoder</h1>
+            <p class="lede">Learning Compact Representations for Reconstruction and Classification</p>
+            <p class="pokemon-affiliation">NYU Shanghai · Spring 2025 · Machine Learning Course Competition</p>
+            <ul aria-label="Tools and methods" class="tags"><li>Python</li><li>PyTorch</li><li>torchvision</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Google Colab</li></ul>
+          </div>
+          <figure class="case-cover paper pokemon-cover">
+            <img src="../../assets/illustrations/image-autoencoder.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="5" class="case-metrics paper pokemon-metrics">
+          <div class="case-metric"><dt>Training images</dt><dd>18,900</dd></div>
+          <div class="case-metric"><dt>RGB image resolution</dt><dd>128 × 128</dd></div>
+          <div class="case-metric"><dt>Classes</dt><dd>170</dd></div>
+          <div class="case-metric"><dt>Latent dimension limit</dt><dd>8,192</dd></div>
+          <div class="case-metric"><dt>Input-to-bottleneck element ratio</dt><dd>6:1</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="Case study sections">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Overview</span></a>
+          <a href="#objective"><img alt="" height="26" src="../../assets/case-nav/problem.webp" width="26"/><span>Competition Objective</span></a>
+          <a href="#architecture"><img alt="" height="26" src="../../assets/case-nav/pipeline.webp" width="26"/><span>Model Architecture</span></a>
+          <a href="#distillation"><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/><span>Teacher–Student Distillation</span></a>
+          <a href="#classification"><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/><span>Classification-aware Learning</span></a>
+          <a href="#evaluation"><img alt="" height="26" src="../../assets/case-nav/results-validation.webp" width="26"/><span>Experimental Results</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Project Resources</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/>Overview</h2>
+            <p>Conventional autoencoders learn compact image representations by minimizing reconstruction error. Features that reconstruct an image accurately are not necessarily effective for downstream classification.</p>
+            <p>Using Pokémon Fusion images, this project explores different network architectures and training objectives to balance reconstruction quality and class-discriminative information within an 8,192-dimensional representation limit.</p>
+
+          </section>
+          <section id="objective">
+            <h2><img alt="" height="26" src="../../assets/case-nav/problem.webp" width="26"/>01 / Competition Objective</h2>
+            <p>Each input image contains 49,152 RGB channel elements. The encoder must produce a representation of no more than 8,192 dimensions, from which the decoder reconstructs the original image.</p>
+            <p>The competition evaluates models using two metrics.</p>
+            <ul>
+            <li><strong>Reconstruction MSE</strong> measures pixel-level error between the original and reconstructed images.</li>
+            <li><strong>Linear Probe Accuracy</strong> measures how accurately logistic regression classifies the learned representations across 170 classes.</li>
+            </ul>
+            <p><strong>Competition Score = Reconstruction MSE / Linear Probe Accuracy</strong></p>
+            <p>Lower scores indicate better performance. The scoring rewards both low reconstruction error and features a downstream classifier can use.</p>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/pipeline-en.svg?v=2"><img src="../../assets/illustrations/pokemon-image-autoencoder/pipeline-en.svg?v=2" width="1200" height="720" alt="The 8,192-dimensional representation and dual evaluation" loading="lazy" decoding="async"></a><figcaption>The 8,192-dimensional representation and dual evaluation</figcaption></figure>
+          </section>
+          <section id="architecture">
+            <h2><img alt="" height="26" src="../../assets/case-nav/pipeline.webp" width="26"/>02 / Model Architecture: From Skip Connections to a Self-contained Bottleneck</h2>
+            <h3>Convolutional VAE</h3>
+            <p>The initial experiment uses a convolutional variational autoencoder with two downsampling stages, producing a 4 × 32 × 32 latent representation.</p>
+            <p>Training combines reconstruction error with KL divergence.</p>
+            <p><strong>Loss = MSE + 0.1 × KL Divergence</strong></p>
+            <p>The initial model reconstructs general Pokémon shapes but loses some complex textures, colors, and fine details.</p>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/baseline-recon.png"><img src="../../assets/illustrations/pokemon-image-autoencoder/baseline-recon.png" width="1260" height="319" alt="Convolutional VAE · Originals and reconstructions" loading="lazy" decoding="async"></a><figcaption>Convolutional VAE · Originals and reconstructions</figcaption></figure>
+            <h3>Skip Connections</h3>
+            <p>Subsequent experiments introduce skip connections between the encoder and decoder to preserve intermediate spatial information.</p>
+            <p>These connections provide additional information for reconstruction. This also means that the decoder needs intermediate encoder features alongside the latent representation, even if the bottleneck meets the dimensionality constraint.</p>
+            <p>Teacher–student distillation was subsequently explored as a way to transfer reconstruction capabilities into a model with a self-contained bottleneck.</p>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/skip-en.svg?v=2"><img src="../../assets/illustrations/pokemon-image-autoencoder/skip-en.svg?v=2" width="1200" height="720" alt="Skip-connected and bottleneck-only decoding paths" loading="lazy" decoding="async"></a><figcaption>Skip-connected and bottleneck-only decoding paths</figcaption></figure>
+          </section>
+          <section id="distillation">
+            <h2><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/>03 / Teacher–Student Knowledge Distillation</h2>
+            <h3>Model Design</h3>
+            <p>A skip-connected autoencoder serves as the teacher, with its parameters frozen during student training.</p>
+            <p>The student uses four downsampling stages to transform a 128 × 128 image into a 128 × 8 × 8 latent representation containing 8,192 elements. The student decoder reconstructs images using only the bottleneck representation.</p>
+            <h3>Training Objectives</h3>
+            <p>The student learns from two reconstruction targets.</p>
+            <ul>
+            <li><strong>Pixel Loss</strong> measures the difference between the student's output and the original image.</li>
+            <li><strong>Mimic Loss</strong> measures the difference between the student's output and the teacher's reconstruction.</li>
+            </ul>
+            <p><strong>Student Loss = 0.5 × Pixel MSE + 1.5 × Mimic MSE</strong></p>
+            <p>The teacher-training experiments also incorporate the Structural Similarity Index (SSIM), capturing local image structure, luminance, and contrast alongside pixel-level differences.</p>
+            <p><strong>Teacher Loss = MSE + 0.5 × (1 − SSIM)</strong></p>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/distillation-en.svg?v=2"><img src="../../assets/illustrations/pokemon-image-autoencoder/distillation-en.svg?v=2" width="1200" height="720" alt="Teacher–student reconstruction losses" loading="lazy" decoding="async"></a><figcaption>Teacher–student reconstruction losses</figcaption></figure>
+            <h3>Training Results</h3>
+            <p>Following initial training, the student was trained for an additional 200 epochs. Total loss, pixel loss, and mimic loss all showed downward trends.</p>
+            <p>The lowest composite training loss during continued training was 0.002275. After initial training, eight training-image examples achieved a mean reconstruction MSE of 0.00147.</p>
+            <figure class="pokemon-figure" id="training-curves"><a href="../../assets/illustrations/pokemon-image-autoencoder/distillation-curve.png"><img src="../../assets/illustrations/pokemon-image-autoencoder/distillation-curve.png" width="872" height="470" alt="Loss curves over 200 additional distillation epochs" loading="lazy" decoding="async"></a><figcaption>Loss curves over 200 additional distillation epochs</figcaption></figure>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/distilled-recon.png"><img src="../../assets/illustrations/pokemon-image-autoencoder/distilled-recon.png" width="1557" height="394" alt="Distilled student · Originals and reconstructions" loading="lazy" decoding="async"></a><figcaption>Distilled student · Originals and reconstructions</figcaption></figure>
+          </section>
+          <section id="classification">
+            <h2><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/>04 / Classification-aware Representation Learning</h2>
+            <p>Reconstruction emphasizes colors, textures, and spatial details, while classification depends on features that distinguish semantic categories. Additional experiments investigate this distinction by allocating separate portions of the bottleneck to each task.</p>
+            <h3>Splitting the Latent Representation</h3>
+            <table>
+            <thead>
+            <tr>
+            <th>Purpose</th>
+            <th>Feature Shape</th>
+            <th style="text-align: right;">Dimensions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Reconstruction</td>
+            <td>112 × 8 × 8</td>
+            <td style="text-align: right;">7,168</td>
+            </tr>
+            <tr>
+            <td>Classification</td>
+            <td>13 × 8 × 8</td>
+            <td style="text-align: right;">832</td>
+            </tr>
+            <tr>
+            <td>Total</td>
+            <td>125 × 8 × 8</td>
+            <td style="text-align: right;">8,000</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>The decoder receives only the reconstruction channels, while the classification objective operates on dedicated class features. The combined representation remains within the competition's dimensionality constraint.</p>
+            <p>This architecture explores whether explicitly allocating feature capacity can reduce interference between reconstruction and classification objectives.</p>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/split-en.svg?v=2"><img src="../../assets/illustrations/pokemon-image-autoencoder/split-en.svg?v=2" width="1200" height="720" alt="Channel allocation for reconstruction and classification" loading="lazy" decoding="async"></a><figcaption>Channel allocation for reconstruction and classification</figcaption></figure>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/split-recon.png"><img src="../../assets/illustrations/pokemon-image-autoencoder/split-recon.png" width="1557" height="394" alt="model_plus channel-split experiment · Originals and reconstructions" loading="lazy" decoding="async"></a><figcaption>model_plus channel-split experiment · Originals and reconstructions</figcaption></figure>
+            <p>Other experiments investigate residual blocks, attention mechanisms, depthwise separable convolutions, and PixelShuffle upsampling, alongside training objectives such as MS-SSIM, perceptual loss, cross-entropy, and supervised contrastive loss.</p>
+          </section>
+          <section id="evaluation">
+            <h2><img alt="" height="26" src="../../assets/case-nav/results-validation.webp" width="26"/>05 / Experimental Results</h2>
+            <h3 id="reconstruction">Image Reconstruction</h3>
+            <p>Reconstruction-focused experiments recover the main contours, color distributions, and selected local details of Pokémon images. One set of eight training-image examples achieved a mean reconstruction MSE of 0.00051.</p>
+            <figure class="pokemon-figure"><a href="../../assets/illustrations/pokemon-image-autoencoder/star2-recon.png"><img src="../../assets/illustrations/pokemon-image-autoencoder/star2-recon.png" width="1557" height="394" alt="model_star2 · Eight training examples" loading="lazy" decoding="async"></a><figcaption>model_star2 · Eight training examples</figcaption></figure>
+            <h3>Latent Representation Classification</h3>
+            <p>Independent classifiers were trained on 8,192-dimensional latent representations using a stratified training and validation split.</p>
+            <ul>
+            <li>Training set of 17,010 images</li>
+            <li>Validation set of 1,890 images</li>
+            <li>Classification across 170 classes</li>
+            </ul>
+            <table>
+            <thead>
+            <tr>
+            <th>Classifier</th>
+            <th style="text-align: right;">Local Validation Accuracy</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Logistic Regression</td>
+            <td style="text-align: right;">6.24%</td>
+            </tr>
+            <tr>
+            <td>Single-hidden-layer MLP</td>
+            <td style="text-align: right;">6.03%</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>Logistic regression evaluates linear separability in the learned representations, while the MLP provides an additional comparison. The results highlight the remaining challenge of learning class-discriminative features alongside accurate image reconstruction.</p>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/>Project Resources</h2>
+            <ul>
+            <li><a href="https://github.com/Yayun-Zhou/pokemon-autoencoder-competition">GitHub — Source Code and Experiment Notebooks</a></li>
+            <li><a href="#architecture">Model Architecture — Autoencoders and Knowledge Distillation</a></li>
+            <li><a href="#reconstruction">Reconstruction Gallery — Original and Reconstructed Images</a></li>
+            <li><a href="#training-curves">Training Curves — Distillation Experiments</a></li>
+            </ul>
+          </section>
+          <a class="project-action" data-directory href="../index.html">Back to projects</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

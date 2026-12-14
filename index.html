@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected software, AI, and data engineering projects by Yayun Zhou.">
+  <link rel="icon" href="assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Yayun Zhou | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home-art-kit.css">
+  <script src="garden.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="zh/index.html">
+  <script src="language-switch.js" defer></script>
+  <link rel="stylesheet" href="portfolio-palette.css">
+  <link rel="stylesheet" href="home-showcase.css">
+  <script src="home-showcase.js" defer></script>
+  <link rel="stylesheet" href="garden-design.css">
+  <link rel="preload" as="image" href="assets/art-kit/daytime-backyard-v03.webp" fetchpriority="high">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-current="page"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="projects/index.html">Projects</a>
+        <a href="about.html">About Me</a>
+        <a href="experience.html">Experience</a>
+        <a href="skills.html">Skills</a>
+        <a href="contact.html">Contact</a>
+        <a class="language-switch" href="zh/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <img class="hero-art" src="assets/art-kit/daytime-backyard-v03.webp" width="1671" height="941" alt="" fetchpriority="high">
+      <button class="garden-sun" type="button" aria-label="Tap the sun" aria-controls="garden-story"><img src="assets/garden-sun.webp" alt="" width="160" height="160"></button>
+      <div class="garden-cast" aria-label="Interactive garden">
+        <button class="plant sunflower" type="button" aria-controls="garden-story" aria-label="Collect sunshine from the sunflower"><img src="assets/art-kit/sunflower-hero.webp" alt="Smiling sunflower" width="618" height="665"></button>
+        <a class="plant peashooter" href="projects/index.html" aria-label="Browse the project collection"><img src="assets/art-kit/peashooter-hero.webp" alt="Green pea shooter" width="603" height="578"></a>
+        <button class="plant walnut" type="button" aria-label="Tap the walnut to check on the garden guard"><img src="assets/art-kit/walnut-hero.webp" alt="" width="526" height="576"></button>
+        <output class="sun-counter" role="status"></output>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">NYU Shanghai · Computer Science · Mathematics</p>
+          <h1 id="intro">Hi, I’m Yayun.<br><span>Welcome to my <em>backyard.</em></span></h1>
+          <p class="lede">I study NYC crashes with data and trace what happens when coding agents get stuck.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">Explore Projects</a>
+            <a class="button secondary" href="contact.html#resume">Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="garden-story" id="garden-story" aria-labelledby="garden-story-title">
+      <p class="garden-story-kicker">Backyard surprise</p>
+      <h2 id="garden-story-title">2009–2026, still defending this backyard.</h2>
+      <p>I started playing Plants vs. Zombies in kindergarten. I never imagined that more than a decade later, I’d study computer science and turn my own website into a backyard.</p>
+      <form method="dialog">
+        <button class="button" autofocus>Back to the garden</button>
+      </form>
+    </dialog>
+
+    <div class="garden-plaza">
+      <section class="projects" id="projects" aria-labelledby="featured">
+        <div class="wrap">
+          <div class="section-heading">
+            <img class="featured-mark" src="assets/art-kit/sprout.webp" alt="" width="144" height="127">
+            <div><h2 id="featured">Featured Projects</h2></div>
+            <a class="case-entry all-projects" href="projects/index.html">View all projects</a>
+          </div>
+          <div class="featured-shelf" data-featured-shelf>
+            <div class="featured-choices" role="group" aria-label="Select a featured project" hidden>
+              <button type="button" aria-controls="featured-work0"><img src="assets/illustrations/nyc-collision-taxi.webp" alt=""><span>NYC Crashes</span></button>
+              <button type="button" aria-controls="featured-work1"><img src="assets/illustrations/gemma-agent-lab.webp" alt=""><span>Gemma Agent</span></button>
+              <button type="button" aria-controls="featured-work2"><img src="assets/illustrations/futures-print-workshop.webp" alt=""><span>Poster Automation</span></button>
+            </div>
+            <div class="featured-details" aria-label="Featured project details">
+              <article class="featured-folio" id="featured-work0"><img src="assets/illustrations/nyc-collision-taxi.webp" alt="A yellow taxi passes a New York intersection beside a collision heat map."><div><h3>Fewer crashes. Safer streets?</h3><p>From 2013 to 2025, recorded crashes fell <b>58%</b>, yet deaths per 1,000 crashes rose <b>82%</b>. I used 2.25 million records to compare the hours with the most crashes and the most deaths.</p><ul class="tags" aria-label="Topics"><li>Scala</li><li>Spark</li><li>Hive</li></ul><a href="projects/nyc-collisions/index.html#results">Explore the findings →</a></div></article>
+              <article class="featured-folio" id="featured-work1"><img src="assets/illustrations/gemma-agent-lab.webp" alt="An inventor and robots diagnose, repair, and test code in a workshop."><div><h3>Gemma 4 Autonomous Coding Agent</h3><p>Built a coding agent and ran 100+ experiments and diagnostics.</p><ul class="tags" aria-label="Topics"><li>Python</li><li>Gemma 4</li><li>ADK</li><li>vLLM</li><li>AI Agents</li></ul><a href="projects/gemma-developer-agent/index.html">See the experiment →</a></div></article>
+              <article class="featured-folio" id="featured-work2"><img src="assets/illustrations/futures-print-workshop.webp" alt="A print shop turns research reports into illustrated charts and posters."><div><h3>Futures Research Poster Automation</h3><p>Automated document processing and poster generation for futures research reports.</p><ul class="tags" aria-label="Topics"><li>Python</li><li>DeepSeek API</li><li>Document Processing</li><li>SVG</li></ul><a href="projects/futures-research-automation/index.html">See the workflow →</a></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="garden-links">
+        <nav class="wrap stones" aria-label="Garden shortcuts">
+          <a href="about.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="assets/illustrations/tombstone-about-v4.webp" width="236" height="199" alt="">
+              <span>About Me</span>
+            </div>
+          </a>
+          <a href="projects/index.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="assets/illustrations/tombstone-projects-v4.webp" width="223" height="198" alt="">
+              <span>Projects</span>
+            </div>
+          </a>
+          <a href="experience.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="assets/illustrations/tombstone-experience-v4.webp" width="235" height="201" alt="">
+              <span>Experience</span>
+            </div>
+          </a>
+          <a href="skills.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="assets/illustrations/tombstone-skills-v4.webp" width="229" height="197" alt="">
+              <span>Skills</span>
+            </div>
+          </a>
+          <a href="contact.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="assets/illustrations/tombstone-contact-v4.webp" width="243" height="196" alt="">
+              <span>Contact</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a href="#main">Back to top</a></div></footer>
+</body>
+</html>
