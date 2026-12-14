@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于金融时序特征与机器学习的商品期货波动排序预警。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>商品期货波动预警｜周雅芸</title>
+  <meta property="og:title" content="商品期货波动预警｜周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="基于金融时序特征与机器学习的商品期货波动排序预警。">
+  <meta property="og:image" content="../../../assets/illustrations/futures-volatility-alerts.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/commodity-volatility-alerts/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css?v=1b4a88195">
+</head>
+<body class="home inner-page project-page case-study commodity-volatility-alerts-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/commodity-volatility-alerts/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">金融机器学习 · 时间序列分析 · 横截面排序</p>
+            <h1 id="case-title">商品期货波动预警</h1>
+            <p class="lede">未来 40 个交易日，哪些期货品种值得优先关注？</p>
+            <p class="case-placement">建信期货研究发展部 | 量化编程实习 | Fall 2026</p>
+            <ul class="tags" aria-label="技术与方法"><li>Python</li><li>LightGBM</li><li>Financial Time Series</li><li>Cross-sectional Ranking</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/futures-volatility-alerts.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="3" class="case-metrics paper case-facts">
+          <div class="case-metric"><dt>期货品种</dt><dd>86</dd></div>
+          <div class="case-metric"><dt>有效品种日</dt><dd>55,260</dd></div>
+          <div class="case-metric"><dt>全期货模型特征</dt><dd>79</dd></div>
+          <div class="case-metric"><dt>波动预测目标</dt><dd>2</dd></div>
+          <div class="case-metric"><dt>预测窗口</dt><dd>40 个交易日</dd></div>
+          <div class="case-metric"><dt>期权标的期货池 · 累计绝对收益 Top 10</dt><dd>77.6%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>项目概览</span></a>
+          <a href="#workflow"><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>三个研究阶段</span></a>
+          <a href="#data"><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>数据与特征</span></a>
+          <a href="#decisions"><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>模型与基线</span></a>
+          <a href="#validation"><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>时间切分与验证</span></a>
+          <a href="#results"><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>评估结果</span></a>
+          <a href="#delivery"><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>交付与研究应用</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">项目概览</span></h2>
+            <p>价格频繁涨跌的商品，与持续单边上涨或下跌的商品，具有截然不同的行情特征。前者可能具有较大的累计波动，却始终在有限的价格区间内震荡；后者的日度波动可能并不突出，却能形成显著的价格趋势。</p>
+            <p>对于同时跟踪多个商品的期货研究员而言，如何定义值得关注的行情，以及如何从大量品种中筛选潜在的高波动品种，是一个兼具金融意义与技术挑战的问题。</p>
+            <p>项目在既有波动率预警工具的基础上，对数据处理、预测目标、金融特征、模型训练及评估方法进行系统性迭代，最终形成以累计绝对收益和最高最低振幅为双目标的商品期货波动预警流程。</p>
+            <p><strong>技术栈</strong></p>
+            <p>Python · pandas · NumPy · LightGBM · scikit-learn · LSTM · LambdaRank · Wind · Matplotlib</p>
+          </section>
+          <section id="workflow">
+            <h2><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">01 / 从波动率预测到双目标波动预警</span></h2>
+            <p>项目经历了三个主要研究阶段。随着实验不断推进，预测目标也从传统波动率逐渐转向更符合研究员实际需求的价格变动指标。</p>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/model-evolution-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/model-evolution-zh.svg" alt="三个研究阶段：修复波动率流程、探索单边行情排序、交付双目标预警" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <h4>第一阶段：重构波动率预警流程</h4>
+            <p>原有系统采用 LightGBM 和 LSTM，分别对全期货池及期权标的期货池生成未来 20 日、40 日波动率预警。</p>
+            <p>在模型优化之前，首先需要解决数据处理与预测流程中的问题。</p>
+            <p>由于训练数据与预测数据采用不同的缺失值过滤规则，直接复用训练数据的行索引可能导致预测时读取过期行情，甚至错误匹配其他品种的特征。</p>
+            <p>此外，最新行情尚未形成完整的未来预测标签。如果将缺少标签的记录直接删除，预测程序就无法使用最新的市场信息。</p>
+            <p>重新组织数据流程后：</p>
+            <ul>
+            <li>训练数据仅保留已经形成完整未来标签的样本。</li>
+            <li>预测数据独立保留各品种最新的有效特征。</li>
+            <li>输出明确标注实际使用的特征日期。</li>
+            <li>数据读取、特征构建、模型训练、评估及预测拆分为独立模块。</li>
+            </ul>
+            <p>在包含 16 个模拟品种的测试中，修复后的 LSTM 流程将缺失预测数量从 7 个降至 0 个。</p>
+            <p>这一阶段解决的是数据与预测流程的正确性问题，为后续模型研究提供可靠的基础。</p>
+            <h4>第二阶段：识别具有持续性的单边行情</h4>
+            <p>传统波动率能够衡量价格变动程度，却不一定能够区分持续上涨、持续下跌与反复震荡。</p>
+            <p>为了寻找未来可能出现较大单边行情的品种，进一步探索了基于价格路径的预测目标。</p>
+            <p>在未来 40 个交易日内，寻找持续至少 10 个交易日的价格区间，并从三个方面描述行情：</p>
+            <ul>
+            <li>Magnitude：区间首尾的绝对对数价格变化。</li>
+            <li>Duration：行情持续的交易日数量。</li>
+            <li>Path Efficiency：净价格变化占累计价格变化的比例。</li>
+            </ul>
+            <p>路径效率定义为：</p>
+            <p class="case-formula">Path Efficiency = |log(P_end / P_start)| / Σ|r_log|</p>
+            <p>当价格持续沿同一方向变化时，路径效率接近 1；当价格反复震荡时，路径效率则相对较低。</p>
+            <p>在此基础上，使用 LightGBM LambdaRank 学习未来单边行情幅度的横截面排序，并探索通过路径效率对候选品种进行二次筛选。</p>
+            <p>实验还对训练品种范围、市场相对特征的计算范围以及 IV/HV 特征的作用进行消融分析，在相同的 63 个期权标的期货及评估日期上比较七种训练方案和六个时间切分。</p>
+            <p>研究发现，行情幅度具有一定的排序预测信号，但涨跌方向及路径效率更难稳定预测。</p>
+            <p>部分二阶段筛选规则虽然能够改善滚动窗口中的结果，却在固定留出集上出现反向变化。因此，最终交付方案没有继续将单边趋势识别作为主要预警目标。</p>
+            <h4>第三阶段：双目标波动排序</h4>
+            <p>最终方案采用两个具有明确数学定义、便于计算和验证的价格变动指标，分别生成未来 40 个交易日的品种关注榜单。</p>
+            <p><strong>Target A — 累计绝对收益</strong></p>
+            <p>设预测日为 t，日简单收益为：</p>
+            <p class="case-formula">r(t) = C(t) / C(t−1) − 1</p>
+            <p>未来 40 日累计绝对收益定义为：</p>
+            <p class="case-formula">CAR₄₀(t) = Σ |r(t+k)|，k = 1, ..., 40</p>
+            <p>该指标衡量整个预测窗口内价格累计变动的幅度，上涨与下跌均计入。</p>
+            <p>即使价格最终回到起点，期间频繁发生的价格变化仍会使累计绝对收益较高。</p>
+            <p><strong>Target B — 最高最低振幅</strong></p>
+            <p class="case-formula">Range₄₀(t) = [max(H) − min(L)] / C(t)</p>
+            <p>其中，最高价和最低价均取自预测日之后的 40 个交易日。</p>
+            <p>该指标衡量整个预测窗口内价格所覆盖的区间宽度。</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>预测指标</th>
+            <th>衡量内容</th>
+            <th>主要特点</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>累计绝对收益</td>
+            <td>价格沿路径累计变动的幅度</td>
+            <td>对反复涨跌较为敏感</td>
+            </tr>
+            <tr>
+            <td>最高最低振幅</td>
+            <td>整个期间的价格区间宽度</td>
+            <td>对价格极值及区间扩张较为敏感</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/price-paths-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/price-paths-zh.svg" alt="对比模拟震荡和持续上涨的累计绝对收益、最高最低振幅与路径效率" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>两个指标均不预测具体涨跌方向，也不等同于持有收益或传统统计波动率。</p>
+            <p>最终分别针对两个品种池生成累计绝对收益榜和最高最低振幅榜，每张榜单展示排名前十的品种，并提供预测值相对历史同口径指标的倍数，辅助研究员筛选重点跟踪对象。</p>
+          </section>
+          <section id="data">
+            <h2><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">02 / 金融数据处理与特征工程</span></h2>
+            <h4>数据来源</h4>
+            <p>使用 Wind 金融终端导出的日频期货行情数据，覆盖 2024 年 1 月 2 日至 2026 年 11 月 13 日。</p>
+            <p>原始数据包括开盘价、最高价、最低价、收盘价、结算价、成交量、成交额及持仓量等字段。</p>
+            <p>针对具有期权市场信息的期货品种，进一步使用隐含波动率（IV）、30 日历史波动率（HV）及 IV–HV 差值。</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>数据范围</th>
+            <th style="text-align: right;">全期货池</th>
+            <th style="text-align: right;">期权标的期货池</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>品种数量</td>
+            <td style="text-align: right;">86</td>
+            <td style="text-align: right;">63</td>
+            </tr>
+            <tr>
+            <td>有效品种日</td>
+            <td style="text-align: right;">55,260</td>
+            <td style="text-align: right;">40,638</td>
+            </tr>
+            <tr>
+            <td>特征数量</td>
+            <td style="text-align: right;">79</td>
+            <td style="text-align: right;">54</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <p>期权标的期货池是具有相应期权品种的期货标的子集，两套模型分别进行特征构建、训练和评估。</p>
+            <p>数据处理流程包括多工作簿解析、品种识别、字段标准化、价格有效性检查、重复记录检查、历史长度检查及观测日期校验。</p>
+            <h4>多维金融特征</h4>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/feature-engineering-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/feature-engineering-zh.svg" alt="48 项公共特征，全期货池增加 31 项特征，期权标的期货池增加 6 项特征" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>模型使用 48 项公共特征，并根据两个品种池的数据特点分别扩展。</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>特征类别</th>
+            <th>代表性特征</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>历史波动</td>
+            <td>Yang–Zhang 类波动估计、Parkinson 波动估计、Realized Volatility、波动率比值</td>
+            </tr>
+            <tr>
+            <td>收益与动量</td>
+            <td>多周期累计收益、累计绝对收益、日内振幅、开收盘及结算价差</td>
+            </tr>
+            <tr>
+            <td>流动性</td>
+            <td>Amihud 类非流动性指标、成交量标准分数、量价相关性</td>
+            </tr>
+            <tr>
+            <td>持仓变化</td>
+            <td>持仓量变化率、滚动持仓标准分数</td>
+            </tr>
+            <tr>
+            <td>市场状态</td>
+            <td>板块相对波动、市场横截面排名、市场波动状态</td>
+            </tr>
+            <tr>
+            <td>区间几何</td>
+            <td>历史高低区间、上下行半极差、相对收盘价的价格跨度</td>
+            </tr>
+            <tr>
+            <td>价格路径</td>
+            <td>路径效率、方差比、自相关、方向持续性、回撤</td>
+            </tr>
+            <tr>
+            <td>收益分布</td>
+            <td>多时间窗口滚动偏度</td>
+            </tr>
+            <tr>
+            <td>期权相关信息</td>
+            <td>IV、30 日 HV、IV–HV 及其五日变化</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <p>全期货池在公共特征基础上增加 31 项区间几何、路径形状及偏度特征，共 79 项。</p>
+            <p>期权标的期货池则增加 6 项 IV/HV 相关特征，共 54 项。</p>
+            <h4>代表性金融特征</h4>
+            <p><strong>Amihud 类非流动性指标</strong></p>
+            <p>通过历史窗口内绝对日收益与成交量之比的均值，描述价格变化与成交活跃程度之间的关系。</p>
+            <p><strong>Variance Ratio</strong></p>
+            <p>比较多期聚合收益的方差与单期收益方差，描述价格序列在不同时间尺度下的相关结构。</p>
+            <p><strong>Path Efficiency</strong></p>
+            <p>计算历史窗口内净价格变化与累计价格变化之比，区分相对持续的方向性行情与反复震荡的价格路径。</p>
+            <p>这些特征从不同角度描述市场状态，而不是仅依赖过去某一个窗口的波动率数值。</p>
+          </section>
+          <section id="decisions">
+            <h2><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">03 / LightGBM 与历史基线融合</span></h2>
+            <h4>回归预测与横截面排序</h4>
+            <p>最终模型采用 LightGBM Regression，将各品种、各交易日的特征组织为统一训练样本。</p>
+            <p>针对两个预测目标分别训练回归模型：</p>
+            <ul>
+            <li>累计绝对收益：在原始数值尺度上使用 L2 Loss。</li>
+            <li>最高最低振幅：对目标取对数后使用 L2 Loss，预测时还原至原始尺度。</li>
+            </ul>
+            <p>模型预测未来波动指标的数值，再对同一预测日期的不同期货品种进行横截面排序。</p>
+            <p>主要训练参数：</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>参数</th>
+            <th style="text-align: right;">设置</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>num_leaves</td>
+            <td style="text-align: right;">31</td>
+            </tr>
+            <tr>
+            <td>learning_rate</td>
+            <td style="text-align: right;">0.05</td>
+            </tr>
+            <tr>
+            <td>Maximum Boosting Rounds</td>
+            <td style="text-align: right;">1,200</td>
+            </tr>
+            <tr>
+            <td>Early Stopping Patience</td>
+            <td style="text-align: right;">80</td>
+            </tr>
+            <tr>
+            <td>Random Seed</td>
+            <td style="text-align: right;">42</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <h4>历史基线</h4>
+            <p>金融市场中的波动具有一定持续性。近期波动较大的品种，在未来一段时间内仍可能保持较高的波动水平。</p>
+            <p>因此，不直接将机器学习模型作为唯一预测方法，而是使用每个品种过去 40 个交易日的同口径指标作为历史基线。</p>
+            <p>历史基线既是模型评估的对照，也是最终预测的一部分。</p>
+            <h4>模型融合</h4>
+            <p>将 LightGBM 预测与历史基线进行线性融合：</p>
+            <p class="case-formula">Prediction = w × LightGBM + (1 − w) × Historical Baseline</p>
+            <p>在验证集上搜索融合权重，结合日均横截面 Spearman 相关系数及 Top 5、Top 10 命中率进行方案选择。</p>
+            <p>验证评分为：</p>
+            <p class="case-formula">Score = 0.7 × Mean Spearman + 0.3 × Mean(Top 5, Top 10)</p>
+            <p>考虑到历史基线的稳定性，交付候选方案中模型预测权重限制为不超过 0.5。</p>
+            <p>最终两个品种池的两项主要预测目标均采用等权融合：</p>
+            <p><strong>50% LightGBM + 50% Historical Baseline</strong></p>
+          </section>
+          <section id="validation">
+            <h2><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">04 / 时间序列验证与数据泄漏控制</span></h2>
+            <p>金融时间序列不能简单采用随机训练集与测试集切分。</p>
+            <p>在预测未来 40 个交易日波动的任务中，即使按照日期顺序划分数据，也可能出现训练标签包含验证期或测试期行情的问题。</p>
+            <p>例如，某个训练样本的预测日期位于训练集末尾，但其对应的未来 40 日行情可能已经进入验证区间。</p>
+            <h4>Purged Time-series Split</h4>
+            <p>采用按日期划分的净化时间切分：</p>
+            <ul>
+            <li>同一交易日的所有品种划入同一个数据分区。</li>
+            <li>训练集与验证集、验证集与测试集之间分别设置净化间隔。</li>
+            <li>根据各品种实际的标签结束日期进一步过滤跨界样本。</li>
+            <li>检查训练标签严格结束于验证期之前，验证标签严格结束于测试期之前。</li>
+            </ul>
+            <p>回测期间的特征截尾边界也仅使用训练数据估计，避免将后续数据分布引入预处理。</p>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/purged-split-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/purged-split-zh.svg" alt="净化时间切分在各数据集之间留出间隔，并剔除预测标签跨界的样本" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <h4>固定留出集</h4>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>数据分区</th>
+            <th>预测日期范围</th>
+            <th style="text-align: right;">交易日期数量</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>训练集</td>
+            <td>2024.03.06–2025.12.01</td>
+            <td style="text-align: right;">423</td>
+            </tr>
+            <tr>
+            <td>验证集</td>
+            <td>2026.01.29–2026.05.06</td>
+            <td style="text-align: right;">60</td>
+            </tr>
+            <tr>
+            <td>测试集</td>
+            <td>2026.07.03–2026.09.10</td>
+            <td style="text-align: right;">50</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <p>验证集用于模型选择、早停及融合权重确定，测试集用于最终样本外评估。</p>
+            <h4>滚动窗口验证</h4>
+            <p>除固定留出集外，还采用五个连续的 20 个交易日测试窗口，对不同预测期限及候选模型进行滚动比较。</p>
+            <p>每个窗口重新划分训练与验证区间，训练模型并选择融合权重，以观察模型在不同市场阶段中的表现。</p>
+            <p>在完成样本外评估后，使用全部已经形成完整标签的数据重新训练交付模型，用于更新后续关注榜单。</p>
+          </section>
+          <section id="results">
+            <h2><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">05 / 模型评估与研究发现</span></h2>
+            <h4>评价指标</h4>
+            <p>模型的主要目标是筛选未来可能具有较大价格变动幅度的品种，而不是精确预测每个品种的具体价格。</p>
+            <p>因此，除 MAE 等数值预测误差外，重点使用横截面排序指标。</p>
+            <p><strong>Top-K Overlap</strong></p>
+            <p>预测排名前 K 的品种与实际排名前 K 的品种的重合比例。</p>
+            <p>例如，某日预测前十与实际前十共有八个品种重合，则该日 Top 10 命中率为 80%。</p>
+            <p>最终结果为所有测试日期的日均重合比例。</p>
+            <p><strong>Spearman Rank Correlation</strong></p>
+            <p>衡量预测排序与实际排序之间的一致程度，反映模型在整个品种截面上的排序能力。</p>
+            <h4>Finding 01 — 纯机器学习模型未能超过历史基线</h4>
+            <p>在 2026 年 7 月 3 日至 9 月 10 日的 50 个交易日留出集上，对历史基线、纯 LightGBM 及融合模型进行比较。</p>
+            <p><strong>Top 10 命中率</strong></p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>品种池与预测目标</th>
+            <th style="text-align: right;">历史基线</th>
+            <th style="text-align: right;">纯 LightGBM</th>
+            <th style="text-align: right;">融合模型</th>
+            <th style="text-align: right;">较基线提升</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>全期货 · 累计绝对收益</td>
+            <td style="text-align: right;">68.6%</td>
+            <td style="text-align: right;">66.0%</td>
+            <td style="text-align: right;"><strong>72.6%</strong></td>
+            <td style="text-align: right;">+4.0 pp</td>
+            </tr>
+            <tr>
+            <td>全期货 · 最高最低振幅</td>
+            <td style="text-align: right;">57.8%</td>
+            <td style="text-align: right;">47.6%</td>
+            <td style="text-align: right;"><strong>62.2%</strong></td>
+            <td style="text-align: right;">+4.4 pp</td>
+            </tr>
+            <tr>
+            <td>期权标的 · 累计绝对收益</td>
+            <td style="text-align: right;">71.8%</td>
+            <td style="text-align: right;">60.8%</td>
+            <td style="text-align: right;"><strong>77.6%</strong></td>
+            <td style="text-align: right;">+5.8 pp</td>
+            </tr>
+            <tr>
+            <td>期权标的 · 最高最低振幅</td>
+            <td style="text-align: right;">62.2%</td>
+            <td style="text-align: right;">47.4%</td>
+            <td style="text-align: right;"><strong>64.4%</strong></td>
+            <td style="text-align: right;">+2.2 pp</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/benchmark-comparison-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/benchmark-comparison-zh.svg" alt="四组对照中，等权融合的 Top 10 命中率均高于各自的历史基线" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>pp 表示百分点。</p>
+            <p>四组对照中，纯 LightGBM 的 Top 10 命中率均低于历史基线。</p>
+            <p>然而，将两者进行融合后，四组结果均超过各自的历史基线。</p>
+            <p>这表明在当前数据与评估窗口下，近期历史波动仍然是重要的预测信息，而机器学习模型可以作为补充，改善品种之间的相对排序。</p>
+            <h4>Finding 02 — 排名能力改善，不代表数值预测更加准确</h4>
+            <p>对于期权标的期货池的累计绝对收益目标：</p>
+            <ul>
+            <li>Top 10 命中率：71.8% → 77.6%</li>
+            <li>日均横截面 Spearman：0.904 → 0.922</li>
+            <li>MAE：0.08625 → 0.08788</li>
+            </ul>
+            <p>融合模型改善了排名结果，但数值预测误差略有增加。</p>
+            <p>此外，全期货最高最低振幅的 Top 10 命中率由 57.8% 提升至 62.2%，Top 5 命中率却由 58.0% 降至 56.0%。</p>
+            <p>这说明模型评价需要与实际使用目的保持一致。适合筛选十个重点关注品种的模型，不一定同样适合精确预测波动数值或筛选更少的品种。</p>
+            <h4>Finding 03 — 分位数预测的优势并不稳定</h4>
+            <p>为研究较大价格振幅的预测能力，进一步训练了 90% 分位数回归模型，通过 Quantile Loss（Pinball Loss）估计振幅的条件上分位数。</p>
+            <p>与常规 L2 回归方案比较：</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>评估方式</th>
+            <th style="text-align: right;">L2 方案 Top 10</th>
+            <th style="text-align: right;">q90 方案 Top 10</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>5×20 日滚动评估</td>
+            <td style="text-align: right;">60.3%</td>
+            <td style="text-align: right;"><strong>62.0%</strong></td>
+            </tr>
+            <tr>
+            <td>50 日固定留出集</td>
+            <td style="text-align: right;"><strong>62.2%</strong></td>
+            <td style="text-align: right;">61.4%</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/quantile-comparison-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/quantile-comparison-zh.svg" alt="全期货池振幅排名中，q90 在滚动评估领先，L2 在固定留出集领先" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>q90 方案在滚动评估中表现较好，但这一优势没有延续至固定留出集。</p>
+            <p>因此，最终保留 L2 模型作为主要振幅排名方案，将 q90 预测作为独立的辅助观察指标，而不直接替换主榜。</p>
+            <p>模型选择不依赖某一次实验的最佳结果，而是综合比较不同评估窗口及实际业务目标。</p>
+          </section>
+          <section id="delivery">
+            <h2><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">06 / 预警流程与研究应用</span></h2>
+            <p>最终交付流程将数据读取、质量检查、特征构建、标签计算、时间切分、模型训练、预测及评估组织为独立模块。</p>
+            <p><strong>整体流程</strong></p>
+            <p>Wind 行情数据 → 数据清洗与时效检查 → 金融特征构建 → 双目标 LightGBM 回归 → 历史基线融合 → 横截面排序 → 商品关注榜单</p>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/commodity-volatility-alerts/forecast-pipeline-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/commodity-volatility-alerts/forecast-pipeline-zh.svg" alt="Wind 日频行情经数据校验、特征构建、LightGBM 预测与历史基线融合后，生成四张 Top 10 关注榜单" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>更新行情数据后，程序读取各品种最新有效特征，生成两个品种池的累计绝对收益及最高最低振幅排名，并提供历史基线、融合预测及辅助观察指标。</p>
+            <p>系统将模型评估与实际出榜过程分开，支持模型重训、预测更新及后续研究维护。</p>
+            <p>项目的最终目标不是直接生成买卖信号，而是从大量商品期货中筛选值得进一步研究的品种，为研究员提供可量化的市场关注名单。</p>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../gemma-developer-agent/index.html">上一个项目 · Gemma 4 自主代码修复智能体</a><a class="project-action" href="../futures-research-automation/index.html">下一个项目 · 期货研报海报自动化</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

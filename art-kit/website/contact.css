@@ -1,0 +1,183 @@
+.contact-page .garden-notes {
+  background: #244334;
+  background:
+    linear-gradient(180deg, #244334 0%, #162f23b8 45%, #1d3326 100%),
+    url('assets/art-kit/daytime-backyard.webp') center 65% / cover;
+}
+
+.contact-page .garden-notes-inner {
+  gap: .85rem;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.contact-page .mail-station {
+  grid-template-columns: minmax(0, 17rem) minmax(0, 39rem);
+  gap: clamp(1rem, 4vw, 2.75rem);
+}
+
+.contact-page .contact-letter {
+  display: grid;
+}
+
+.contact-page .letter-copy {
+  min-width: 0;
+}
+
+.contact-page .contact-channels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: .55rem;
+  margin: .85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-page .contact-channels a {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 2.75rem;
+  color: #34532c;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-page .contact-icon {
+  flex: 0 0 1.7rem;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid #b3b88a;
+  border-radius: .4rem;
+  background: #e5e9cb;
+  font: 700 1rem / 1 system-ui, sans-serif;
+}
+
+.contact-page .contact-link-label {
+  display: block;
+  font-weight: 800;
+}
+
+.contact-page .contact-link-value {
+  display: block;
+}
+
+.contact-page .contact-channels a[href^="tel:"] .contact-link-value {
+  white-space: nowrap;
+}
+
+.contact-page .contact-channels a:hover {
+  color: #233b1e;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.contact-page .contact-channels a:focus-visible {
+  outline: 2px solid #34532c;
+  outline-offset: .2rem;
+}
+
+.contact-page .contact-resume {
+  margin: 0;
+  justify-self: center;
+  max-width: 100%;
+  padding: .4rem .85rem;
+  color: #fff4d5;
+  text-align: center;
+}
+
+.contact-page .contact-resume:target {
+  outline: 1px solid #c6ae77;
+  border-radius: .35rem;
+}
+
+@media (width > 960px) {
+  .contact-page .contact-letter {
+    align-items: start;
+  }
+
+  /* Start below the clip and keep the contact links inside the letter's clear area. */
+  .contact-page .letter-copy {
+    padding: 15% 25% 0 17%;
+  }
+
+  .contact-page .contact-letter h1 {
+    margin-bottom: .35rem;
+    font-size: clamp(1.9rem, 3vw, 2.45rem);
+    line-height: 1.1;
+  }
+
+  .contact-page .letter-copy > p {
+    margin-inline-end: 0;
+  }
+
+  .contact-page .contact-channels {
+    gap: .26rem .55rem;
+    margin-top: .5rem;
+  }
+
+  .contact-page .contact-channels a {
+    min-height: 2.5rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .contact-page .mail-station {
+    grid-template-columns: minmax(0, 29rem);
+    justify-items: center;
+  }
+
+  .contact-page .mailbox-art {
+    width: min(45%, 10rem);
+  }
+
+  .contact-page .contact-letter {
+    aspect-ratio: auto;
+    border: 1px solid #c8a46c;
+    border-radius: .7rem;
+    background: #f9edcf;
+    box-shadow: 0 4px #1a3024;
+  }
+
+  .contact-page .letter-art {
+    display: none;
+  }
+
+  .contact-page .letter-copy {
+    padding: 1.4rem clamp(1.1rem, 5vw, 2rem);
+  }
+}
+
+@media (max-width: 30rem) {
+  .contact-page .contact-channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-channels :is(li, a, a > span) {min-width: 0;}
+.contact-page .contact-channels .contact-link-value {
+  line-height: 1.4;
+  font-size: var(--note-size);
+}
+.contact-page .letter-copy h1 {line-height: var(--heading-leading);}
+.contact-page .contact-letter {min-width: 0;}
+@media (width > 960px) {
+  .contact-page .mail-station {grid-template-columns: minmax(0, 15rem) minmax(0, 40rem);}
+  .contact-page .letter-copy {padding: 15% 23.5% 8% 16.5%;}
+}
+
+/* Touch spacing */
+@media (max-width:60rem) {
+  .contact-page .contact-channels a {min-height:48px;overflow-wrap:anywhere;}
+  .contact-page .contact-link-value {overflow-wrap:anywhere;}
+}
+
+@media (max-width:38rem) {
+  .contact-page .contact-channels {grid-template-columns:minmax(0,1fr);}
+  .contact-page .contact-channels a[href^="tel:"] .contact-link-value {white-space:normal;}
+}
+
+#resume.contact-resume{display:flex;gap:6px 20px;align-items:center;justify-content:center;flex-wrap:wrap}
+#resume a{display:inline-flex;align-items:center;min-height:40px}

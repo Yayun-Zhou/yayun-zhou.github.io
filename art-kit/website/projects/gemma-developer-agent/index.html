@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Built and evaluated an autonomous software repair agent through 100+ experiments and diagnostics spanning agent architecture, model training, program analysis, and inference optimization.">
+  <link rel="icon" href="../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Gemma 4 Autonomous Coding Agent | Yayun Zhou</title>
+  <meta property="og:title" content="Gemma 4 Autonomous Coding Agent | Yayun Zhou">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Built and evaluated an autonomous software repair agent through 100+ experiments and diagnostics spanning agent architecture, model training, program analysis, and inference optimization.">
+  <meta property="og:image" content="../../assets/illustrations/gemma-agent-lab.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../home-art-kit.css">
+  <link rel="stylesheet" href="../../projects.css?v=2e02e8e527">
+  <script src="../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/gemma-developer-agent/index.html">
+  <script src="../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study gemma-developer-agent-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="true">Projects</a>
+        <a href="../../about.html">About Me</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../skills.html">Skills</a>
+        <a href="../../contact.html">Contact</a>
+        <a class="language-switch" href="../../zh/projects/gemma-developer-agent/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">Projects Almanac</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Google × Kaggle · AI Agents · 2026</p>
+            <h1 id="case-title">Gemma 4 Autonomous Coding Agent</h1>
+            <p class="lede">How can an AI agent solve real-world software engineering problems under a limited compute budget?</p>
+            <ul class="tags" aria-label="Technology and methods"><li>Python</li><li>Gemma 4</li><li>Google ADK</li><li>vLLM</li><li>LoRA</li><li>SFT</li><li>DPO</li><li>Reinforcement Learning</li><li>Docker</li><li>Linux</li><li>Git</li><li>AST</li><li>BM25</li><li>GPU Profiling</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../assets/illustrations/gemma-agent-lab.webp" width="1200" height="675" alt="Illustrated workshop with a coding agent, tools, and a test checklist">
+          </figure>
+        </div>
+        <dl data-columns="4" class="case-metrics paper gemma-metrics">
+          <div class="case-metric"><dt>Experiment &amp; diagnostic records</dt><dd>114+</dd></div>
+          <div class="case-metric"><dt>Public software repair tasks</dt><dd>129</dd></div>
+          <div class="case-metric"><dt>Local baseline pass rate (45/111)</dt><dd>40.5%</dd></div>
+          <div class="case-metric"><dt>Cumulative runtime reduction at the same pass count</dt><dd>18%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="Case study sections">
+          <a href="#overview" aria-current="location"><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>Overview</span></a>
+          <a href="#workflow"><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>Agent Architecture &amp; Workflow Design</span></a>
+          <a href="#training"><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>Model Training &amp; Behavioral Optimization</span></a>
+          <a href="#program-analysis"><img src="../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span>Code Retrieval, Program Analysis &amp; Tool Engineering</span></a>
+          <a href="#inference"><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>Inference Efficiency &amp; Compute Budget Optimization</span></a>
+          <a href="#evaluation"><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>Reproducible Evaluation &amp; Failure Diagnosis</span></a>
+          <a href="#generalization"><img src="../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span>Cross-Repository Generalization &amp; Evaluation Reliability</span></a>
+          <a href="#results"><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>Project Outcomes</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">Overview</span></h2>
+            <p>The Google Gemma 4 Developer Agent Competition challenged participants to build autonomous coding agents capable of resolving real GitHub issues. Given an issue description and a repository, the agent must understand the problem, locate the relevant code, implement a fix, run tests, and produce a valid Git patch.</p>
+            <p>Beyond code generation, the competition introduced a systems-level challenge: completing a large number of software repair tasks within a 12-hour execution budget and limited GPU resources.</p>
+            <p>Starting with a functional coding agent, this project expanded into a systematic investigation of agent architecture, model training, program analysis, inference efficiency, and evaluation reliability, with over 100 documented experiments and diagnostics.</p>
+            <figure class="gemma-project-figure">
+              <a href="../../assets/illustrations/gemma/figures/02-research-map-en-technical.svg" aria-label="Enlarge Research areas">
+                <img src="../../assets/illustrations/gemma/figures/02-research-map-en-technical.svg" alt="Research areas" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </section>
+          <section id="workflow">
+            <h2><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">01 / Agent Architecture &amp; Workflow Design</span></h2>
+            <p>Built a software repair workflow using Gemma 4 and Google ADK, integrating repository search, file editing, shell execution, test verification, and patch submission as callable tools.</p>
+            <p>The primary architecture consisted of three components:</p>
+            <ul>
+            <li><strong>Dispatcher:</strong> Receives tasks and initiates the repair workflow.</li>
+            <li><strong>Implementer:</strong> Interprets issues, localizes defects, modifies source code, and performs initial verification.</li>
+            <li><strong>Reviewer:</strong> Examines existing changes, identifies remaining issues, performs additional repairs, and submits patches.</li>
+            </ul>
+            <p>Alternative designs explored single-agent workflows, multi-agent collaboration, persistent checklists, adaptive handoff, structured planning, and automated verification.</p>
+            <p>To measure the contribution of the review stage, intermediate patches were reconstructed and evaluated against final patches. Across 20 comparable tasks, the number of passing patches increased from 14 at handoff to 15 at completion, confirming one successful repair during review.</p>
+            <p>Further analysis revealed that 51 of 56 failed tasks exhausted their execution budgets before issuing a Reviewer request, exposing a significant limitation in prompt-based handoff.</p>
+            <figure class="gemma-project-figure">
+              <a href="../../assets/illustrations/gemma/figures/01-agent-architecture-en-technical.svg" aria-label="Enlarge Agent workflow">
+                <img src="../../assets/illustrations/gemma/figures/01-agent-architecture-en-technical.svg" alt="Agent workflow" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </section>
+          <section id="training">
+            <h2><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">02 / Model Training &amp; Behavioral Optimization</span></h2>
+            <p>The project investigated model-level optimization beyond prompt engineering.</p>
+            <ul>
+            <li><strong>Supervised Fine-Tuning (SFT):</strong> Constructed demonstration trajectories covering code localization, tool usage, error recovery, and patch generation, and conducted parameter-efficient fine-tuning with LoRA.</li>
+            <li><strong>Direct Preference Optimization (DPO):</strong> Built preference datasets from successful and unsuccessful repairs to investigate improvements in model decision-making.</li>
+            <li><strong>Online Reinforcement Learning:</strong> Developed an experimental pipeline for rollout collection, token and log-probability capture, test-based reward computation, LoRA updates, and adapter reloading.</li>
+            <li><strong>External Training Data:</strong> Curated software repair tasks from SWE-smith, validating issue descriptions, repository snapshots, and evaluation environments.</li>
+            </ul>
+            <p>These experiments revealed an important distinction between training objectives and end-to-end agent performance. Lower training loss did not consistently translate into higher task success rates, particularly when tool reliability and inference latency remained limiting factors.</p>
+            <p>As the training approaches did not demonstrate consistent end-to-end gains, the original 31B model without LoRA remained the primary experimental baseline.</p>
+          </section>
+          <section id="program-analysis">
+            <h2><img src="../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span class="heading-copy">03 / Code Retrieval, Program Analysis &amp; Tool Engineering</span></h2>
+            <p>Explored methods for combining traditional software engineering techniques with LLM-based agents to reduce unproductive repository exploration and improve repair reliability.</p>
+            <p><strong>Code Localization</strong></p>
+            <p>Developed retrieval prototypes using BM25, abstract syntax trees (ASTs), repository maps, and graph-based retrieval.</p>
+            <p>A hybrid BM25 and AST prototype achieved 46.0% function-level Recall@10 across 14 tasks with identifiable target functions. However, integrating the repository map into the agent did not produce consistent improvements in end-to-end repair accuracy.</p>
+            <p><strong>Program Analysis</strong></p>
+            <p>Investigated static analysis, dynamic execution tracing, and automatic test selection to identify invalid patches, trace runtime behavior, and select relevant verification cases.</p>
+            <p><strong>Tool Reliability</strong></p>
+            <p>Explored line-based editing, AST-based editing, targeted error feedback, argument recovery, and diff recovery to address malformed tool calls and unsuccessful code modifications.</p>
+            <p>An offline audit of 57 historical missing-argument events found insufficient evidence to uniquely reconstruct the missing replacement targets. Automatic argument guessing was therefore excluded from the baseline.</p>
+            <p>These experiments distinguished the effectiveness of a tool itself from the model's ability to invoke it correctly and use its results.</p>
+          </section>
+          <section id="inference">
+            <h2><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">04 / Inference Efficiency &amp; Compute Budget Optimization</span></h2>
+            <p>As the agent matured, the research focus shifted toward maximizing useful computation within a fixed execution budget.</p>
+            <p>Deployed Gemma 4 through vLLM on an NVIDIA RTX PRO 6000 Blackwell GPU and benchmarked inference against Kaggle's four-GPU NVIDIA L4 environment.</p>
+            <p>Across an identical chain of 48 inference requests, cumulative inference time on Kaggle was approximately 1.65 times that of the local environment. Profiling 89 local tasks further revealed that 96.9% of agent execution time was spent waiting for model requests.</p>
+            <figure class="gemma-project-figure">
+              <a href="../../assets/illustrations/gemma/figures/03-inference-profiling-en-technical.svg" aria-label="Enlarge Matched inference requests">
+                <span class="phone-plot"><strong>Inference time · 48 identical requests</strong><span class="plot-row" style="--fill:60.59%"><span>RTX PRO 6000</span><b>124.69 s</b></span><span class="plot-row" style="--fill:100.00%"><span>Kaggle · 4 × L4</span><b>205.78 s</b></span><small>Open full chart ↗</small></span>
+                <img src="../../assets/illustrations/gemma/figures/03-inference-profiling-en-technical.svg" alt="Matched inference requests" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>Optimization experiments investigated:</p>
+            <ul>
+            <li>Thinking budgets and output token limits.</li>
+            <li>Context engineering and historical reasoning removal.</li>
+            <li>Prefix caching, prefill, and decoding performance.</li>
+            <li>Parallel inference and tool-call batching.</li>
+            <li>Temperature and sampling configurations.</li>
+            <li>Early stopping, dynamic time allocation, and role-specific execution budgets.</li>
+            </ul>
+            <p>On a local benchmark of 111 scored tasks, a 240-second configuration (512 Thinking) preserved the original 300-second baseline's 45 successful repairs while reducing cumulative execution time from approximately 9 hours 15 minutes to 7 hours 35 minutes — an 18% reduction.</p>
+            <p>Reducing the budget further to 215 seconds decreased the number of passing tasks from 44 to 39 across 110 jointly scored tasks, demonstrating the trade-off between inference cost and repair accuracy.</p>
+            <figure class="gemma-project-figure">
+              <a href="../../assets/illustrations/gemma/figures/04-compute-budget-en-technical.svg" aria-label="Enlarge Local runtime">
+                <span class="phone-plot"><strong>Total time · both passed 45/111</strong><span class="plot-row" style="--fill:100.00%"><span>300 s</span><b>9 h 15 min</b></span><span class="plot-row" style="--fill:81.98%"><span>240 s</span><b>7 h 35 min</b></span><strong>Tasks passed · 110 paired tasks</strong><span class="plot-row" style="--fill:100.00%"><span>240 s</span><b>44/110</b></span><span class="plot-row" style="--fill:88.64%"><span>215 s</span><b>39/110</b></span><small>Open full chart ↗</small></span>
+                <img src="../../assets/illustrations/gemma/figures/04-compute-budget-en-technical.svg" alt="Local runtime" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </section>
+          <section id="evaluation">
+            <h2><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">05 / Reproducible Evaluation &amp; Failure Diagnosis</span></h2>
+            <p>Established an evaluation framework that examined not only final success rates but also the intermediate decisions and execution states responsible for each outcome.</p>
+            <p>Of the 129 publicly available competition tasks, 113 were confirmed to pass evaluation with their reference patches. Empty-patch controls were used to further assess benchmark validity.</p>
+            <p>The evaluation workflow archived model requests, tool calls, source modifications, handoff states, test outputs, and final Git patches, enabling controlled comparisons, trace replay, and intermediate patch evaluation.</p>
+            <p>This made it possible to distinguish several failure modes:</p>
+            <ul>
+            <li>Unsuccessful code localization.</li>
+            <li>Failed source modifications despite successful localization.</li>
+            <li>Incorrect or incomplete implementations.</li>
+            <li>Insufficient verification and undetected regressions.</li>
+            <li>Correct patches produced before timeout but not submitted in time.</li>
+            <li>Evaluation or dependency-related failures.</li>
+            </ul>
+            <p>Rather than treating all unsuccessful runs as equivalent, the framework provided evidence for identifying bottlenecks and designing targeted experiments.</p>
+          </section>
+          <section id="generalization">
+            <h2><img src="../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span class="heading-copy">06 / Cross-Repository Generalization &amp; Evaluation Reliability</span></h2>
+            <p>Investigated discrepancies between local benchmark performance and Kaggle's hidden evaluation by examining compute constraints, repository generalization, and evaluation behavior.</p>
+            <p>Curated previously unused SWE-smith tasks from repositories including mypy, pipdeptree, and termcolor, with reference-patch and empty-patch validation across macOS and Linux environments.</p>
+            <p>In one mypy repair task, the local evaluator rejected an otherwise functional patch because an auxiliary reproduction script fell outside its source-path whitelist.</p>
+            <p>Re-evaluation using the official harness's patch filtering and application functions preserved the original patch, which subsequently passed all 270 local tests.</p>
+            <p>This case demonstrated that an unsuccessful evaluation can originate from the surrounding infrastructure rather than the model's repair capabilities alone.</p>
+            <p>The gap between local and hidden-set performance remained unresolved, with inference speed, distribution shift, execution variability, and evaluation differences identified as potential contributing factors.</p>
+          </section>
+          <section id="results">
+            <h2><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">Project Outcomes</span></h2>
+            <ul>
+            <li>Developed an autonomous Gemma 4 coding agent with a multi-stage software repair workflow.</li>
+            <li>Built experimental pipelines for supervised fine-tuning, preference optimization, and reinforcement learning.</li>
+            <li>Implemented and evaluated code retrieval, program analysis, and tool reliability prototypes.</li>
+            <li>Established an evaluation framework supporting controlled experiments, execution tracing, patch reconstruction, and inference profiling.</li>
+            <li>Achieved a 40.5% local benchmark pass rate across 111 scored tasks while identifying a configuration that reduced cumulative execution time by 18% without decreasing the number of successful repairs.</li>
+            </ul>
+            <p>The project documents a complete experimental process spanning model behavior, agent design, inference systems, and evaluation infrastructure. Both successful and unsuccessful approaches were retained with their supporting evidence and limitations, providing a foundation for further research into compute-efficient autonomous coding agents.</p>
+          </section>
+          <nav class="case-sequence" aria-label="Project navigation"><a class="project-action" href="../commodity-volatility-alerts/index.html">Next project · Commodity Futures Volatility Alerts</a></nav>
+          <a class="project-action" data-directory href="../index.html">Back to projects</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a class="style-choice" href="../../../../index.html?lang=en">Switch style</a><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

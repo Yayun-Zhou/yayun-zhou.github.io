@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于关系数据库的学术文献检索、引用与研究管理平台。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>ResearchHub｜周雅芸</title>
+  <meta property="og:title" content="ResearchHub｜周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="基于关系数据库的学术文献检索、引用与研究管理平台。">
+  <meta property="og:image" content="../../../assets/illustrations/researchhub-library.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/researchhub/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study researchhub-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/researchhub/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">关系数据库设计 · Web 应用开发</p>
+            <h1 id="case-title">ResearchHub</h1>
+            <p class="lede">连接学术文献、引用关系与个人研究资料</p>
+            <p class="rh-org">NYU · Fall 2025 · 三人课程项目</p>
+            <ul class="tags" aria-label="技术栈"><li>PHP</li><li>PDO</li><li>MySQL</li><li>SQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>XAMPP</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/researchhub-library.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="6" class="case-metrics paper rh-metrics">
+          <div class="case-metric"><dt>业务数据表</dt><dd>13</dd></div>
+          <div class="case-metric"><dt>审计日志表</dt><dd>1</dd></div>
+          <div class="case-metric"><dt>引用查询</dt><dd>双向</dd></div>
+          <div class="case-metric"><dt>SQL 检索</dt><dd>多条件</dd></div>
+          <div class="case-metric"><dt>文献录入</dt><dd>事务化</dd></div>
+          <div class="case-metric"><dt>权限管理</dt><dd>双层</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目概览</span></a>
+          <a href="#schema"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>关系数据库设计</span></a>
+          <a href="#workflow"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>文献录入与事务处理</span></a>
+          <a href="#search"><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/><span>多表查询与文献检索</span></a>
+          <a href="#research"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>个人研究资料管理</span></a>
+          <a href="#access"><img alt="" height="26" src="../../../assets/case-nav/problem.webp" width="26"/><span>权限管理与数据库审计</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目资源</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目概览</span></h2>
+            <p>ResearchHub 是一个集学术文献检索、引用关系浏览、个人收藏及研究笔记于一体的 Web 应用。</p>
+            <p>平台将文献、作者、研究机构、出版来源、标签及引用关系纳入统一的关系数据库。用户可以在浏览文献时追踪相关研究，并通过个人合集和笔记整理阅读内容。</p>
+            <p>项目完成于 NYU 的 Introduction to Databases 课程。我主要负责关系模式设计及管理员业务流程，并参与文献录入、引用关系和检索功能的实现。</p>
+          </section>
+          <section id="schema">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">01 / 关系数据库设计</span></h2>
+            <p>数据库以 <code>Document</code>（文献）为核心，以第三范式（3NF）为设计目标来组织文献元数据、作者、引用关系及用户研究资料，减少重复存储和更新时的不一致。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>数据模块</th>
+            <th>主要数据表</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>文献与出版来源</td>
+            <td>Document、Source</td>
+            </tr>
+            <tr>
+            <td>用户、作者与机构</td>
+            <td>User、Author、Affiliation</td>
+            </tr>
+            <tr>
+            <td>作者与标签关联</td>
+            <td>DocumentAuthor、DocumentTag、Tag</td>
+            </tr>
+            <tr>
+            <td>文献引用</td>
+            <td>Citation</td>
+            </tr>
+            <tr>
+            <td>个人研究资料</td>
+            <td>Collection、CollectionDocument、Notes、Comment</td>
+            </tr>
+            <tr>
+            <td>操作审计</td>
+            <td>action_log</td>
+            </tr>
+            </tbody>
+            </table>
+            <figure class="rh-figure"><a href="../../../assets/illustrations/researchhub/schema-zh-chat.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/schema-zh-chat.svg" alt="数据库核心关系" width="1000" height="650" loading="lazy" decoding="async"></a><figcaption>数据库核心关系</figcaption></figure>
+            <figure class="rh-figure" id="course-erd"><a href="../../../assets/illustrations/researchhub/course-erd.png" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/course-erd.png" alt="完整 ER 图 · 课程原图" width="2048" height="1069" loading="lazy" decoding="async"></a><figcaption>完整 ER 图 · 课程原图</figcaption></figure>
+            <h3>多对多关系</h3>
+            <p>同一篇文献可以关联多位作者和多个标签。同一位作者或同一个标签也可以关联多篇文献。独立的 <code>DocumentAuthor</code> 和 <code>DocumentTag</code> 关系表表示这两组多对多关系，并用复合主键防止重复关联。</p>
+            <p>作者和平台用户分别建模，使未注册的作者也能被收录。研究机构和出版来源由独立数据表管理，相关记录可共享同一份机构或来源信息。</p>
+            <h3>文献引用关系</h3>
+            <p><code>Citation</code> 表中的两个外键均指向 <code>Document</code>，分别表示引用文献和被引用文献。每条引用有明确方向，也可记录引用页码和上下文。</p>
+            <p>例如，文献 A 在第 32 页引用文献 B，只需保存一条 A → B 的关系。A 的 <strong>References</strong> 列表显示 B，B 的 <strong>Cited By</strong> 列表显示 A。两个视图查询的是同一条引用记录。</p>
+            <figure class="rh-figure"><a href="../../../assets/illustrations/researchhub/citation-zh-chat.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/citation-zh-chat.svg" alt="一条引用记录，两种查询方向" width="1000" height="470" loading="lazy" decoding="async"></a><figcaption>一条引用记录，两种查询方向</figcaption></figure>
+            <div class="rh-screens">
+            <figure class="rh-figure">
+  <a href="../../../assets/illustrations/researchhub/02-document-detail.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/02-document-detail.webp" alt="文献详情" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>文献详情</figcaption>
+            </figure>
+            <figure class="rh-figure">
+  <a href="../../../assets/illustrations/researchhub/03-cited-by.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/03-cited-by.webp" alt="被引文献列表" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>被引文献列表</figcaption>
+            </figure>
+            </div>
+          </section>
+          <section id="workflow">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">02 / 文献录入与事务处理</span></h2>
+            <h3>管理员录入流程</h3>
+            <p>管理员可以填写标题、摘要、出版年份、ISBN、链接及研究领域，并关联作者、出版来源、标签和参考文献。作者和标签可以复用，也可以在管理页面添加。</p>
+            <p>一篇完整文献涉及多张表，录入由 PDO 管理为一次数据库事务。</p>
+            <ol>
+            <li>校验管理员身份和必填字段。</li>
+            <li>启动数据库事务。</li>
+            <li>写入 <code>Document</code> 并取得新文献 ID。</li>
+            <li>写入作者、标签和引用关系。</li>
+            <li>全部操作成功后提交事务。</li>
+            </ol>
+            <p>出现异常时回滚整个事务，防止主记录和关联数据只写入一部分。关联表的键约束配合 <code>INSERT IGNORE</code> 处理重复关联。</p>
+            <figure class="rh-figure">
+  <a href="../../../assets/illustrations/researchhub/04-document-ingestion.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/04-document-ingestion.webp" alt="管理员录入文献" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>管理员录入文献</figcaption>
+            </figure>
+            <h3>文献审核与重复检查</h3>
+            <p>新文献默认处于 <strong>Pending</strong> 状态，经过管理员批准后才进入普通用户的检索范围。</p>
+            <ul>
+            <li><strong>候选查重</strong> 搜索标题相近的已收录文献，供管理员人工比较。</li>
+            <li><strong>审批查重</strong> 调用存储过程 <code>sp_review_document</code>，在事务中锁定待审记录，批准前检查是否有同名的已批准文献。</li>
+            </ul>
+            <p>数据库存储过程集中处理审批校验与状态更新。</p>
+            <div class="rh-screens">
+            <figure class="rh-figure">
+  <a href="../../../assets/illustrations/researchhub/05-review-queue.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/05-review-queue.webp" alt="待审核文献" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>待审核文献</figcaption>
+            </figure>
+            <figure class="rh-figure">
+  <a href="../../../assets/illustrations/researchhub/06-duplicate-check.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/06-duplicate-check.webp" alt="重复标题检查" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>重复标题检查</figcaption>
+            </figure>
+            </div>
+            <figure class="rh-figure"><a href="../../../assets/illustrations/researchhub/review-zh-chat.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/review-zh-chat.svg" alt="文献审核的批准与驳回路径" width="1000" height="530" loading="lazy" decoding="async"></a><figcaption>文献审核的批准与驳回路径</figcaption></figure>
+          </section>
+          <section id="search">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/><span class="heading-copy">03 / 多表查询与文献检索</span></h2>
+            <h3>跨表关键词搜索</h3>
+            <p>普通关键词检索匹配文献标题、摘要、研究领域、作者姓名、标签及出版来源。SQL 以 <code>Document</code> 为主表，通过六个 <code>LEFT JOIN</code> 读取相关信息，用 <code>LIKE</code> 匹配关键词。</p>
+            <figure class="rh-figure" id="application-screenshots">
+  <a href="../../../assets/illustrations/researchhub/01-advanced-search.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/01-advanced-search.webp" alt="高级检索与结果" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>高级检索与结果</figcaption>
+            </figure>
+            <h3>处理多对多连接产生的重复结果</h3>
+            <p>一篇文献同时关联两位作者和两个标签时，连接后会产生四种组合。直接统计这些中间行，可能重复计算作者、标签和引用次数。</p>
+            <p>查询按文献 ID 分组，用 <code>GROUP_CONCAT(DISTINCT ...)</code> 汇总匹配结果中的作者和标签，用 <code>COUNT(DISTINCT ...)</code> 统计不同的引用记录。最终每篇文献对应一条检索结果。</p>
+            <figure class="rh-figure"><a href="../../../assets/illustrations/researchhub/join-zh-chat.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/researchhub/join-zh-chat.svg" alt="多表 JOIN 与去重聚合示例" width="1000" height="660" loading="lazy" decoding="async"></a><figcaption>两位作者与两个标签产生四条中间记录，去重聚合后显示一条文献。</figcaption></figure>
+            <h3>高级检索与相关性排序</h3>
+            <p>高级检索支持组合标题或摘要、作者、标签及出版年份区间。除了按年份或标题排序，用户也可以按字段匹配的加权分数排序。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>匹配字段</th>
+            <th style="text-align: right;">权重</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>标题</td>
+            <td style="text-align: right;">3</td>
+            </tr>
+            <tr>
+            <td>摘要</td>
+            <td style="text-align: right;">2</td>
+            </tr>
+            <tr>
+            <td>作者</td>
+            <td style="text-align: right;">2</td>
+            </tr>
+            <tr>
+            <td>标签</td>
+            <td style="text-align: right;">1</td>
+            </tr>
+            </tbody>
+            </table>
+          </section>
+          <section id="research">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">04 / 个人研究资料管理</span></h2>
+            <h3>文献合集</h3>
+            <p><code>CollectionDocument</code> 关系表允许一篇文献加入多个合集，同一合集中的同一文献关联只保存一次。用户可以加入已有合集，也可以在一次事务中创建新合集并加入文献。</p>
+            <h3>阅读笔记与评论</h3>
+            <p>笔记关联用户和文献，并可记录具体页码。合集和笔记支持公开或私有。文献详情页集中展示文献元数据、作者、标签、引用关系、相关笔记和评论。</p>
+            <h3>个人研究仪表盘</h3>
+            <p>仪表盘统计用户的笔记、评论和合集数量。SQL <code>UNION</code> 用于去重用户互动过的文献，<code>UNION ALL</code> 则合并笔记、评论及合集活动，按时间排序后展示最近五条。</p>
+          </section>
+          <section id="access">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/problem.webp" width="26"/><span class="heading-copy">05 / 权限管理与数据库审计</span></h2>
+            <h3>角色与操作权限</h3>
+            <table>
+            <thead>
+            <tr>
+            <th>功能</th>
+            <th>普通用户</th>
+            <th>管理员</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>检索已批准文献</td>
+            <td>支持</td>
+            <td>支持</td>
+            </tr>
+            <tr>
+            <td>管理个人合集与笔记</td>
+            <td>支持</td>
+            <td>支持</td>
+            </tr>
+            <tr>
+            <td>录入文献与引用关系</td>
+            <td>—</td>
+            <td>支持</td>
+            </tr>
+            <tr>
+            <td>维护作者、标签及来源</td>
+            <td>—</td>
+            <td>支持</td>
+            </tr>
+            <tr>
+            <td>审核文献</td>
+            <td>—</td>
+            <td>支持</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>PHP 根据会话角色判断页面访问和操作权限，并选择对应的 PDO 数据库连接。数据库通过 SQL <code>GRANT</code> 定义不同账号可以读取和修改的表。</p>
+            <h3>数据库触发器与审计</h3>
+            <p>部分写入操作通过 Trigger（触发器）检查用户角色或数据所有权。<code>action_log</code> 记录纳入审计范围的数据变更，包括操作用户、角色、对象表、操作类型、目标记录和时间。应用权限、数据库权限、事务和触发器共同维护数据完整性。</p>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目资源</span></h2>
+            <ul>
+            <li><a href="https://github.com/Yayun-Zhou/ResearchHub">GitHub — 项目源码</a></li>
+            <li><a href="#course-erd">Entity Relationship Diagram — 数据库关系模型</a></li>
+            <li><a href="https://github.com/Yayun-Zhou/ResearchHub/tree/HEAD/Database">SQL Implementation — 建表、存储过程及权限管理</a></li>
+            <li><a href="#application-screenshots">Application Screenshots — 用户端与管理员端界面</a></li>
+            
+            </ul>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../multilevel-parking-system/index.html">上一个项目 · 多层停车场管理系统</a><a class="project-action" href="../pokemon-image-autoencoder/index.html">下一个项目 · Pokémon 图像自编码器</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

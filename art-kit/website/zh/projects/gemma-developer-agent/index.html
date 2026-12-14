@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="构建自主代码修复 Agent，开展百余项实验与诊断，探索模型训练、Agent 架构、程序分析及推理效率优化。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Gemma 4 自主代码修复智能体｜周雅芸</title>
+  <meta property="og:title" content="Gemma 4 自主代码修复智能体｜周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="构建自主代码修复 Agent，开展百余项实验与诊断，探索模型训练、Agent 架构、程序分析及推理效率优化。">
+  <meta property="og:image" content="../../../assets/illustrations/gemma-agent-lab.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/gemma-developer-agent/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study gemma-developer-agent-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/gemma-developer-agent/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Google × Kaggle · AI Agent · 2026</p>
+            <h1 id="case-title">Gemma 4 自主代码修复智能体</h1>
+            <p class="lede">在有限的计算资源下，如何让 AI Agent 更有效地解决真实的软件工程问题？</p>
+            <ul class="tags" aria-label="技术与方法"><li>Python</li><li>Gemma 4</li><li>Google ADK</li><li>vLLM</li><li>LoRA</li><li>SFT</li><li>DPO</li><li>Reinforcement Learning</li><li>Docker</li><li>Linux</li><li>Git</li><li>AST</li><li>BM25</li><li>GPU Profiling</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/gemma-agent-lab.webp" width="1200" height="675" alt="带编码智能体、工具与测试清单的实验室插画">
+          </figure>
+        </div>
+        <dl data-columns="4" class="case-metrics paper gemma-metrics">
+          <div class="case-metric"><dt>实验与诊断记录</dt><dd>114+</dd></div>
+          <div class="case-metric"><dt>公开代码修复任务</dt><dd>129</dd></div>
+          <div class="case-metric"><dt>本地基线通过率（45/111）</dt><dd>40.5%</dd></div>
+          <div class="case-metric"><dt>通过数相同时的累计运行时间降幅</dt><dd>18%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>项目背景</span></a>
+          <a href="#workflow"><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>Agent 架构与工作流设计</span></a>
+          <a href="#training"><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>模型训练与行为优化</span></a>
+          <a href="#program-analysis"><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span>代码检索、程序分析与工具设计</span></a>
+          <a href="#inference"><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>GPU 推理性能与计算预算优化</span></a>
+          <a href="#evaluation"><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>可复现评测与失败诊断</span></a>
+          <a href="#generalization"><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span>跨仓库泛化与评测可靠性</span></a>
+          <a href="#results"><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>项目成果</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">项目背景</span></h2>
+            <p>Google Gemma 4 Developer Agent Competition 要求参赛者构建能够自主解决 GitHub Issue 的编码智能体。Agent 需要理解问题描述、阅读陌生代码库、定位缺陷、修改源码、运行测试，并最终提交可通过评测的 Git Patch。</p>
+            <p>比赛不仅考验模型的代码理解与生成能力，还要求整个系统在有限的 GPU 资源和 12 小时总运行预算内完成大量修复任务。</p>
+            <p>围绕这一问题，项目从基础 Agent 的搭建出发，逐步扩展至模型训练、工具设计、程序分析、推理性能优化和评测体系建设，累计开展百余项实验与诊断。</p>
+            <figure class="gemma-project-figure">
+              <a href="../../../assets/illustrations/gemma/figures/02-research-map-zh-technical.svg" aria-label="放大查看 研究方向">
+                <img src="../../../assets/illustrations/gemma/figures/02-research-map-zh-technical.svg" alt="研究方向" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </section>
+          <section id="workflow">
+            <h2><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">01 / Agent 架构与工作流设计</span></h2>
+            <p>基于 Gemma 4 和 Google ADK 构建代码修复工作流，将代码搜索、文件读写、命令执行、测试验证及补丁提交封装为 Agent 可调用的工具。</p>
+            <p>主要架构由三个角色组成：</p>
+            <ul>
+            <li><strong>Dispatcher</strong>：接收任务并启动修复流程。</li>
+            <li><strong>Implementer</strong>：理解 Issue、定位缺陷、修改源码并执行初步验证。</li>
+            <li><strong>Reviewer</strong>：检查已有修改、补充测试、修复遗留问题并提交补丁。</li>
+            </ul>
+            <p>在此基础上，进一步探索了 Single Agent、多角色协作、Checklist、动态角色交接、结构化任务规划和自动验证等方案，研究不同工作流对修复成功率及运行成本的影响。</p>
+            <p>通过重建历史运行中的交接补丁，单独评估 Reviewer 的贡献。在 20 道可配对评分的任务中，通过数从交接时的 14 道增加至最终的 15 道，确认了审查阶段的补救能力；同时发现，56 道失败任务中有 51 道在进入 Reviewer 前便耗尽了时间预算。</p>
+            <figure class="gemma-project-figure">
+              <a href="../../../assets/illustrations/gemma/figures/01-agent-architecture-zh-technical.svg" aria-label="放大查看 Agent 工作流程">
+                <img src="../../../assets/illustrations/gemma/figures/01-agent-architecture-zh-technical.svg" alt="Agent 工作流程" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </section>
+          <section id="training">
+            <h2><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">02 / 模型训练与行为优化</span></h2>
+            <p>除 Prompt Engineering 外，项目进一步探索通过模型训练改善 Agent 的代码修复和工具调用能力。</p>
+            <ul>
+            <li><strong>SFT（Supervised Fine-Tuning）</strong>：构建包含代码定位、工具调用、错误恢复和补丁生成的示范轨迹，使用 LoRA 进行参数高效微调。</li>
+            <li><strong>DPO（Direct Preference Optimization）</strong>：利用正确与错误的修复样本构建偏好数据，尝试改善模型的修复决策。</li>
+            <li><strong>Online RL（Reinforcement Learning）</strong>：搭建包含轨迹采样、Token 与 Log Probability 捕获、测试奖励计算、LoRA 更新和模型回载的训练流程。</li>
+            <li><strong>外部训练数据</strong>：从 SWE-smith 筛选代码修复任务，检查题面、源码快照及测试环境，构建训练与评测候选数据。</li>
+            </ul>
+            <p>实验发现，训练 Loss 的下降并不必然带来完整 Agent 任务成功率的提升。部分模型在示范数据上的拟合能力有所改善，但实际运行仍面临工具调用错误、推理开销和修复失败等问题。</p>
+            <p>由于训练方案未取得稳定的整题收益，后续研究保留未经 LoRA 微调的 31B 模型作为主要基线。</p>
+          </section>
+          <section id="program-analysis">
+            <h2><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span class="heading-copy">03 / 代码检索、程序分析与工具设计</span></h2>
+            <p>为减少 Agent 在陌生代码库中的无效搜索，探索了传统程序分析方法与 LLM Agent 的结合。</p>
+            <p><strong>代码定位</strong></p>
+            <p>使用 BM25、AST（抽象语法树）、Repository Map 和 Graph Retrieval 建立代码索引，比较不同检索方式对目标文件及函数的定位效果。</p>
+            <p>在一组包含 14 道可映射目标函数的任务中，结合 BM25 与 AST 的检索原型达到 46.0% 的函数 Recall@10。不过，接入 Agent 后未观察到稳定的整题通过率提升。</p>
+            <p><strong>代码验证</strong></p>
+            <p>探索 Static Analysis、Dynamic Execution Tracing 和 Automatic Test Selection，通过语法检查、运行时追踪和相关测试筛选，辅助发现错误补丁及定位缺陷。</p>
+            <p><strong>工具可靠性</strong></p>
+            <p>针对编辑工具缺参、文本匹配失败、补丁格式错误等问题，研究按行编辑、AST 编辑、定向错误反馈、参数恢复与 Diff Recovery。</p>
+            <p>通过对 57 次历史编辑缺参事件的离线审计，发现已有信息不足以唯一恢复缺失参数，因此没有将自动猜测编辑内容的方案纳入基线。</p>
+            <p>这一阶段不仅关注工具本身是否有效，也关注模型能否正确选择工具、理解返回结果，并将其转化为实际的代码修复。</p>
+          </section>
+          <section id="inference">
+            <h2><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">04 / GPU 推理性能与计算预算优化</span></h2>
+            <p>随着 Agent 的功能逐步完善，研究重点转向推理效率：如何在固定时间内完成更多有效的代码修复工作。</p>
+            <p>在 NVIDIA RTX PRO 6000 Blackwell 上部署 Gemma 4 与 vLLM，并与 Kaggle 的 4×NVIDIA L4 环境进行同请求链性能对照。</p>
+            <p>对 48 次相同推理请求的测速显示，Kaggle 环境的累计推理耗时约为本地环境的 1.65 倍。对 89 道本地任务的运行分析进一步发现，96.9% 的 Agent 运行时间用于等待模型请求。</p>
+            <figure class="gemma-project-figure">
+              <a href="../../../assets/illustrations/gemma/figures/03-inference-profiling-zh-technical.svg" aria-label="放大查看 同批请求的推理耗时">
+                <span class="phone-plot"><strong>48 次相同请求 · 累计推理耗时</strong><span class="plot-row" style="--fill:60.59%"><span>RTX PRO 6000</span><b>124.69 s</b></span><span class="plot-row" style="--fill:100.00%"><span>Kaggle · 4 × L4</span><b>205.78 s</b></span><small>查看完整图表 ↗</small></span>
+                <img src="../../../assets/illustrations/gemma/figures/03-inference-profiling-zh-technical.svg" alt="同批请求的推理耗时" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>围绕这一瓶颈，开展了多个方向的研究：</p>
+            <ul>
+            <li>Thinking Budget 与输出 Token 上限优化。</li>
+            <li>历史推理内容裁剪与 Context Engineering。</li>
+            <li>Prefix Caching、Prefill 与 Decode 性能分析。</li>
+            <li>Parallel Inference 与 Tool Call Batching。</li>
+            <li>Temperature 等采样参数调整。</li>
+            <li>Early Stopping、动态时间预算与角色时间分配。</li>
+            </ul>
+            <p>在同一批 111 道已评分任务中，512 Thinking、240 秒配置与原 300 秒基线均通过 45 道题，累计运行时间由约 9 小时 15 分钟降至 7 小时 35 分钟，减少约 18%。</p>
+            <p>进一步缩短至 215 秒时，110 道共同评分任务的通过数从 44 降至 39，显示了计算预算与修复成功率之间的实际取舍。</p>
+            <figure class="gemma-project-figure">
+              <a href="../../../assets/illustrations/gemma/figures/04-compute-budget-zh-technical.svg" aria-label="放大查看 本地运行时间">
+                <span class="phone-plot"><strong>累计运行时间 · 均通过 45/111 题</strong><span class="plot-row" style="--fill:100.00%"><span>300 s</span><b>9 h 15 min</b></span><span class="plot-row" style="--fill:81.98%"><span>240 s</span><b>7 h 35 min</b></span><strong>通过题数 · 110 道配对题</strong><span class="plot-row" style="--fill:100.00%"><span>240 s</span><b>44/110</b></span><span class="plot-row" style="--fill:88.64%"><span>215 s</span><b>39/110</b></span><small>查看完整图表 ↗</small></span>
+                <img src="../../../assets/illustrations/gemma/figures/04-compute-budget-zh-technical.svg" alt="本地运行时间" width="1600" height="900" loading="lazy" decoding="async">
+              </a>
+            </figure>
+          </section>
+          <section id="evaluation">
+            <h2><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">05 / 可复现评测与失败诊断</span></h2>
+            <p>为了避免仅凭最终分数判断 Agent 的能力，建立了覆盖任务环境、运行轨迹、补丁状态和测试结果的本地评测体系。</p>
+            <p>从官方 129 道公开任务中验证出 113 道 Gold Patch 可通过的任务，并通过空补丁测试进一步检查评测有效性。</p>
+            <p>每次运行保留模型请求、工具调用、源码修改、交接状态、测试输出及最终 Git Patch，支持历史轨迹分析、补丁复评和控制变量实验。</p>
+            <p>通过这些记录，可以进一步区分：</p>
+            <ul>
+            <li>未能定位目标代码。</li>
+            <li>已定位缺陷，但未成功修改源码。</li>
+            <li>生成了错误或不完整的补丁。</li>
+            <li>测试不足，未能发现功能回归。</li>
+            <li>已产生正确补丁，但没有及时结束。</li>
+            <li>评分规则或依赖环境导致的异常。</li>
+            </ul>
+            <p>相比单纯比较通过率，这套评测方式能够将最终失败追溯至具体的系统环节，并为后续实验提供依据。</p>
+          </section>
+          <section id="generalization">
+            <h2><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span class="heading-copy">06 / 跨仓库泛化与评测可靠性</span></h2>
+            <p>针对本地正确率与 Kaggle 隐藏测试成绩之间的差距，进一步研究 Agent 在不同代码仓库和计算环境中的泛化能力。</p>
+            <p>从 SWE-smith 筛选未参与此前调参的外部任务，覆盖 mypy、pipdeptree 和 termcolor，并使用 Mac 与 Linux 环境验证空补丁和 Gold Patch 的测试结果。</p>
+            <p>在 mypy 的一次修复任务中，原始补丁因本地评分器的路径白名单限制被拒绝。使用官方 Harness 的补丁过滤及应用规则复核后，原始完整补丁成功应用，并通过全部 270 项本地测试。</p>
+            <p>这一案例说明，Agent 的失败不仅可能来自模型本身，也可能来自工具接口、运行环境或评测规则。</p>
+            <p>正式比赛中的本地与隐藏集表现仍存在差距，推理速度、题目分布、运行波动及评测环境均是需要考虑的因素。</p>
+          </section>
+          <section id="results">
+            <h2><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">项目成果</span></h2>
+            <ul>
+            <li>构建了一套基于 Gemma 4 的自主代码修复 Agent 及多角色工作流。</li>
+            <li>搭建了模型微调、偏好训练和强化学习的实验流程。</li>
+            <li>实现了多种代码检索、程序分析及工具可靠性优化原型。</li>
+            <li>建立了支持任务级评测、轨迹回放、补丁复核和性能分析的实验体系。</li>
+            <li>在本地 111 道已评分任务上实现 40.5% 的基线通过率，并在保持通过数的情况下将累计运行时间减少约 18%。</li>
+            </ul>
+            <p>整个项目贯穿了从模型能力、Agent 行为到推理系统及评测环境的研究过程。对于未能取得稳定收益的方案，同样保留实验结果、适用范围及技术限制，为后续研究提供可复用的依据。</p>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../commodity-volatility-alerts/index.html">下一个项目 · 商品期货波动预警</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

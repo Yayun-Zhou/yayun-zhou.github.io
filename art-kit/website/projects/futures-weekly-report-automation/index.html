@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Combines market data, indicator checks, and Word drafting across six futures research workflows.">
+  <link rel="icon" href="../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Futures Weekly Report Automation | Yayun Zhou</title>
+  <meta property="og:title" content="Futures Weekly Report Automation | Yayun Zhou">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Combines market data, indicator checks, and Word drafting across six futures research workflows.">
+  <meta property="og:image" content="../../assets/illustrations/futures-weekly-report.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../home-art-kit.css">
+  <link rel="stylesheet" href="../../projects.css?v=2e02e8e527">
+  <script src="../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/futures-weekly-report-automation/index.html">
+  <script src="../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study futures-weekly-report-automation-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="true">Projects</a>
+        <a href="../../about.html">About Me</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../skills.html">Skills</a>
+        <a href="../../contact.html">Contact</a>
+        <a class="language-switch" href="../../zh/projects/futures-weekly-report-automation/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">Projects Almanac</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Financial Data Processing · Report Automation</p>
+            <h1 id="case-title">Futures Weekly Report Automation</h1>
+            <p class="lede">From Market Data to Research Reports</p>
+            <p class="weekly-placement">CCB Futures · Research &amp; Development · Fall 2026</p>
+            <ul class="tags" aria-label="Topics"><li>Python</li><li>pandas</li><li>DeepSeek API</li><li>Financial Data Processing</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../assets/illustrations/futures-weekly-report.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="5" class="case-metrics paper weekly-metrics">
+          <div class="case-metric"><dt>Weekly report workflows</dt><dd>6</dd></div>
+          <div class="case-metric"><dt>v3 data extraction blocks</dt><dd>48</dd></div>
+          <div class="case-metric"><dt>v3 paragraph tasks</dt><dd>22</dd></div>
+          <div class="case-metric"><dt>v3 research charts</dt><dd>19</dd></div>
+          <div class="case-metric"><dt>v3 offline tests passed</dt><dd>33</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="Case study sections">
+          <a href="#overview" aria-current="location"><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>Overview</span></a>
+          <a href="#nonferrous"><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>Financial Data Extraction</span></a>
+          <a href="#validation"><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>Financial Calculations and Data Validation</span></a>
+          <a href="#writing"><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>Report Content Generation</span></a>
+          <a href="#efficiency"><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>Generation Efficiency and Error Handling</span></a>
+          <a href="#output"><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>Chart Generation and Word Output</span></a>
+          <a href="#workflows"><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>Commodity Coverage</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">Overview</span></h2>
+            <p>Weekly futures research reports require regular updates to market prices, inventories, production volumes, operating rates, costs, and profit margins. These indicators are distributed across Excel workbooks and third-party research documents, often with different reporting frequencies and measurement conventions.</p>
+            <p>Building on existing reporting tools, the project refined data extraction, financial calculations, content generation, chart updates, and Word document production across six commodity research workflows.</p>
+            <p><strong>Technology Stack</strong>　Python · pandas · openpyxl · pypdf · pdfplumber · Matplotlib · python-docx · xlwings · DeepSeek API</p>
+            <figure class="weekly-figure">
+              <a href="../../assets/illustrations/futures-weekly-report-automation/pipeline-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/futures-weekly-report-automation/pipeline-en.svg" alt="Data from Excel and PDF is extracted and checked. The text and charts are generated separately, then combined in a Word draft for researcher review." width="1200" height="700" loading="lazy" decoding="async"></a>
+            </figure>
+          </section>
+          <section id="nonferrous">
+            <h2><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">01 / Financial Data Extraction</span></h2>
+            <p>Commodity research reports draw on multiple workbooks, worksheets, and data providers. Market prices may update daily, while inventories, production volumes, and operating rates follow weekly or monthly reporting schedules.</p>
+            <p>Even within the same worksheet, different indicators may have different latest observation dates.</p>
+            <h3>Configuration-driven Extraction</h3>
+            <p>The copper and lithium carbonate v3 workflow uses 48 configured data extraction blocks to define worksheet names, column mappings, data ranges, reporting frequencies, and minimum observation requirements.</p>
+            <p>The extraction process validates source structures, observation dates, and available values while standardizing numerical formats.</p>
+            <p>Manually supplied figures are associated with specific reporting dates to prevent supplementary data from previous issues being reused unintentionally.</p>
+            <h3>Indicator-specific Observation Dates</h3>
+            <p>The final row of a worksheet may contain updated values for some indicators while leaving others empty.</p>
+            <p>Reading only that row can introduce missing values, while falling back to an earlier row for every indicator may discard newly available information.</p>
+            <p>The extraction logic therefore identifies the latest valid observation independently for each indicator and checks its date against the reporting requirements.</p>
+            <p>Missing or outdated critical figures are handled according to their individual data contracts.</p>
+            <figure class="weekly-figure">
+              <a href="../../assets/illustrations/futures-weekly-report-automation/observations-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/futures-weekly-report-automation/observations-en.svg" alt="Example of selecting the latest non-empty value by indicator. A is 128 on November 13, B is 87 on November 7, and C is 64 on November 10." width="1200" height="700" loading="lazy" decoding="async"></a>
+            </figure>
+            <h3>Separating Observations from Forecasts</h3>
+            <p>Some source workbooks contain both historical observations and future projections.</p>
+            <p>An earlier copper operating-rate chart included forecast rows in its historical data series. The extraction logic was revised to apply the report date as the cutoff for observed data, while retaining forecasts for separate discussion in the report text.</p>
+            <p>Chart data and written content are checked separately to maintain consistent reporting periods and indicator definitions.</p>
+            <figure class="weekly-figure">
+              <a href="../../assets/illustrations/futures-weekly-report-automation/forecast-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/futures-weekly-report-automation/forecast-en.svg" alt="Illustrative chart. Before the fix, the observed series extends into the forecast period. After the fix, it stops at the report date." width="1200" height="700" loading="lazy" decoding="async"></a>
+            </figure>
+          </section>
+          <section id="validation">
+            <h2><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">02 / Financial Calculations and Data Validation</span></h2>
+            <p>Financial data errors do not necessarily produce runtime exceptions. A valid number with the correct measurement unit can still represent the wrong financial indicator.</p>
+            <p>Validation checks data types, missing values, and the business definitions behind each figure.</p>
+            <h3>Prices and Spreads</h3>
+            <p>The Tianjin–Shanghai spread in the zinc report is calculated as the difference between the two cities' prices on the same observation date.</p>
+            <p>An earlier implementation referenced the Tianjin price directly. The revised workflow extracts both prices, verifies their dates, calculates the spread, and checks the direction of the premium or discount.</p>
+            <h3>Indicator Mapping</h3>
+            <p>A lithium carbonate spot-price chart previously referenced an adjacent sentiment indicator. Both columns contained valid numerical values, making the mismatch undetectable through conventional data-type checks.</p>
+            <p>A similar issue occurred in the egg futures report, where production inventory and distribution inventory share the same measurement unit but represent different business indicators.</p>
+            <p>These extraction paths were corrected by checking source mappings and handling each indicator and its comparison values independently.</p>
+            <h3>Cross-source Validation</h3>
+            <p>The polyolefin workflow combines Excel workbooks and supplier PDFs covering spot prices, production margins, inventories, and maintenance forecasts.</p>
+            <p>For polyethylene maintenance forecasts, the LLDPE, LDPE, and HDPE figures are reconciled against the reported total.</p>
+            <p>A discrepancy of more than 500 tonnes halts extraction for that forecast before the figures enter the report.</p>
+            <p>Calculations also follow indicator-specific measurement conventions, including percentage-point changes for operating rates and inventory quantities measured in tonnes or days.</p>
+          </section>
+          <section id="writing">
+            <h2><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">03 / Report Content Generation</span></h2>
+            <h3>Calculate Facts Before Generating Text</h3>
+            <p>Price changes, inventory movements, operating-rate differences, and profit margins follow defined numerical rules.</p>
+            <p>Python calculates current observations, comparison values, absolute changes, directions, and display precision before generating report content.</p>
+            <p>Straightforward statements, such as price ranges, spreads, and inventory movements, use deterministic text templates. The DeepSeek API is used for paragraphs requiring more flexible organization of multiple indicators.</p>
+            <p>The copper and lithium carbonate v3 workflow contains 22 paragraph tasks combining deterministic generation and LLM-assisted writing.</p>
+            <figure class="weekly-figure">
+              <a href="../../assets/illustrations/futures-weekly-report-automation/facts-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/futures-weekly-report-automation/facts-en.svg" alt="Inventory example. Python calculates a drop from 100 to 95 tonnes, a decrease of 5 tonnes or 5 percent. The calculated facts are then used in template-based or LLM-assisted writing." width="1200" height="700" loading="lazy" decoding="async"></a>
+            </figure>
+            <h3>Constrained Language Generation</h3>
+            <p>Financial commentary often includes qualitative descriptions such as strengthening prices, declining inventories, or narrowing import margins.</p>
+            <p>The aluminum workflow derives permitted phrases for six qualitative text fields from calculated market, inventory, and import-margin data.</p>
+            <p>Outputs outside the permitted candidates are replaced with fallback values. Repeated invalid JSON responses trigger a fallback for the complete group of fields.</p>
+            <p>Generated paragraphs are also checked for missing statements, inconsistent numerical directions, duplicate content, and unresolved placeholders.</p>
+            <p>For example, repeated references to the LME calendar spread within the copper report must remain consistent.</p>
+          </section>
+          <section id="efficiency">
+            <h2><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">04 / Generation Efficiency and Error Handling</span></h2>
+            <h3>Paragraph-level Caching and Parallel Execution</h3>
+            <p>Reports are organized into independent paragraph-generation tasks that can be executed individually.</p>
+            <p>Cached outputs are identified by reporting date, paragraph ID, and an input fingerprint incorporating the model, source workbook, supplementary data, relevant code, and template dependencies.</p>
+            <p>Unchanged inputs allow existing paragraph outputs to be reused. The copper and lithium carbonate workflows each support up to three worker threads.</p>
+            <h3>Reducing Redundant LLM Inputs</h3>
+            <p>The earlier egg futures workflow passed large portions of raw spreadsheet data to the language model, even when a paragraph required only a limited set of current, weekly, and year-over-year observations.</p>
+            <p>The v2 workflow extracts the necessary figures and comparison values in Python before constructing the model request.</p>
+            <table>
+            <thead>
+            <tr>
+            <th>Paragraph Task</th>
+            <th class="weekly-align-right">Before</th>
+            <th class="weekly-align-right">After</th>
+            <th class="weekly-align-right">Reduction</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>2.2</td>
+            <td class="weekly-align-right">96,701 characters</td>
+            <td class="weekly-align-right">1,412 characters</td>
+            <td class="weekly-align-right">98.5%</td>
+            </tr>
+            <tr>
+            <td>2.4</td>
+            <td class="weekly-align-right">47,539 characters</td>
+            <td class="weekly-align-right">1,090 characters</td>
+            <td class="weekly-align-right">97.7%</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>The offline comparison measures request message character counts using the same workbook.</p>
+            <figure class="weekly-figure">
+              <a href="../../assets/illustrations/futures-weekly-report-automation/input-reduction-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/futures-weekly-report-automation/input-reduction-en.svg" alt="Message character counts for the same workbook. Task 2.2 falls from 96,701 to 1,412, a 98.5 percent reduction. Task 2.4 falls from 47,539 to 1,090, a 97.7 percent reduction." width="1200" height="700" loading="lazy" decoding="async"></a>
+            </figure>
+            <h3>Response Handling</h3>
+            <p>Generation workflows include checks, retries, and fallback behavior for empty responses, truncated content, and invalid JSON.</p>
+            <p>All six egg futures paragraph tasks passed simulated retry-path tests.</p>
+          </section>
+          <section id="output">
+            <h2><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">05 / Chart Generation and Word Output</span></h2>
+            <p>Different commodity reports use different chart-generation methods.</p>
+            <p>The copper, lithium carbonate, and energy-chemical workflows generate financial charts from workbook data using Matplotlib. The egg futures workflow exports selected Excel regions through xlwings, while reports with established visual templates retain their existing chart layouts.</p>
+            <p>Generated paragraphs and images are inserted into Word templates alongside updated titles, cover dates, captions, and data sources.</p>
+            <p>The copper and lithium carbonate workflow also supports table-of-contents updates and PDF export through WPS for final document inspection.</p>
+          </section>
+          <section id="workflows">
+            <h2><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">06 / Commodity Coverage</span></h2>
+            <table>
+            <thead>
+            <tr>
+            <th>Report</th>
+            <th>Research Coverage</th>
+            <th>Output Scope</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Copper &amp; Lithium Carbonate</td>
+            <td>Prices, inventories, supply, downstream demand</td>
+            <td>22 paragraph tasks, 19 charts</td>
+            </tr>
+            <tr>
+            <td>Zinc</td>
+            <td>Spot premiums and discounts, treatment charges, operating rates</td>
+            <td>5 generated paragraphs</td>
+            </tr>
+            <tr>
+            <td>Polyolefins</td>
+            <td>PE and PP prices, margins, maintenance, inventories</td>
+            <td>7 generated paragraphs</td>
+            </tr>
+            <tr>
+            <td>Energy &amp; Chemicals</td>
+            <td>PTA, ethylene glycol, PX, staple fiber</td>
+            <td>18 body paragraphs, 18 charts</td>
+            </tr>
+            <tr>
+            <td>Aluminum</td>
+            <td>Prices, positions, inventories, costs and margins</td>
+            <td>16 body paragraphs</td>
+            </tr>
+            <tr>
+            <td>Egg Futures</td>
+            <td>Flock statistics, egg prices, feed costs, inventories</td>
+            <td>6 paragraph tasks, 19 images</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>Each workflow maintains its own data extraction requirements, calculation rules, and report templates.</p>
+            <p>All 33 offline regression tests for the copper and lithium carbonate v3 workflow passed, covering observation dates, numerical units, inventory directions, simulated model failures, and document formatting.</p>
+            <p>The generated Word drafts support researcher review and subsequent revisions to data, commentary, and charts.</p>
+          </section>
+          <nav class="case-sequence" aria-label="Project navigation"><a class="project-action" href="../nyc-collisions/index.html">Previous project · NYC Traffic Collision Analysis</a><a class="project-action" href="../multilevel-parking-system/index.html">Next project · Parking Lot Management System</a></nav>
+          <a class="project-action" data-directory href="../index.html">Back to projects</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a class="style-choice" href="../../../../index.html?lang=en">Switch style</a><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

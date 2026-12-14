@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于 Java 实现多层停车场车位分配、计费及状态管理。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>多层停车场管理系统 | 周雅芸</title>
+  <meta property="og:title" content="多层停车场管理系统 | 周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="基于 Java 实现多层停车场车位分配、计费及状态管理。">
+  <meta property="og:image" content="../../../assets/illustrations/parking-system.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/multilevel-parking-system/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study multilevel-parking-system-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/multilevel-parking-system/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">面向对象设计 · Java 桌面应用</p>
+            <h1 id="case-title">多层停车场管理系统</h1>
+            <p class="lede">Parking Lot Management System</p>
+            <p class="parking-org">NYU · Spring 2026 · 双人课程项目</p>
+            <ul class="tags" aria-label="技术栈"><li>Java 17</li><li>JavaFX 21</li><li>Maven</li><li>JUnit 5</li><li>CSV</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/parking-system.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="6" class="case-metrics paper parking-metrics"><div class="case-metric"><dt>楼层</dt><dd>3</dd></div><div class="case-metric"><dt>停车位</dt><dd>90</dd></div><div class="case-metric"><dt>车位类型</dt><dd>3</dd></div><div class="case-metric"><dt>计价策略</dt><dd>3</dd></div><div class="case-metric"><dt>设计模式</dt><dd>4</dd></div><div class="case-metric"><dt>通过的单测</dt><dd>12</dd></div></dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目概览</span></a>
+          <a href="#features"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>系统功能与界面</span></a>
+          <a href="#allocation"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>自动车位分配</span></a>
+          <a href="#design"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>面向对象设计与计价策略</span></a>
+          <a href="#persistence"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>本地持久化与状态恢复</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目资源</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目概览</span></h2>
+            <p>基于 Java 和 JavaFX 开发的停车场管理程序，模拟三层、共 90 个车位的停车场日常运营，包括车辆进出场、车位分配、停车计费、车位维护及运营记录查询。</p>
+            <p>项目完成于 NYU 的 Object-Oriented Programming 课程。我和队友共同完成系统设计与开发，我的工作主要涉及业务逻辑、数据持久化及功能测试。</p>
+            <figure class="parking-figure"><a href="../../../assets/illustrations/multilevel-parking-system/layout-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/layout-zh.svg" alt="停车场楼层布局" width="1100" height="650" loading="lazy" decoding="async"></a><figcaption>停车场楼层布局</figcaption></figure>
+          </section>
+          <section id="features">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">01 / 系统功能与界面</span></h2>
+            <p>系统提供操作员和管理员两种操作界面。</p>
+            <h3>操作员端</h3>
+            <ul>
+            <li>查看各楼层的车位分布及占用状态。</li>
+            <li>根据车型及无障碍停车许可自动分配车位。</li>
+            <li>办理车辆入场并生成停车票据。</li>
+            <li>通过票号或车牌查询停车记录、预览费用及办理离场。</li>
+            </ul>
+            <h3>管理员端</h3>
+            <ul>
+            <li>查看停车场的整体使用情况。</li>
+            <li>设置指定车位的维护状态。</li>
+            <li>在程序运行期间切换计价策略。</li>
+            <li>查询车辆进出记录、当日离场次数及停车收入。</li>
+            </ul>
+            <p>JavaFX 楼层图通过颜色区分空闲、占用、无障碍及维护中的车位。楼层图和维护面板约每两秒刷新一次，事件日志及部分运营统计约每三秒刷新一次。</p>
+            <p>后台刷新任务通过 <code>Platform.runLater()</code> 将界面更新提交至 JavaFX Application Thread。整个程序在本地运行，无需网络连接或外部数据库。</p>
+            <div class="parking-original-screens" id="application-screenshots">
+            <figure class="parking-figure">
+  <a href="../../../assets/illustrations/multilevel-parking-system/01-floor-map-original.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/01-floor-map-original.webp" alt="首层车位图" width="554" height="434" loading="lazy" decoding="async"></a>
+  <figcaption>首层车位图</figcaption>
+            </figure>
+            <figure class="parking-figure">
+  <a href="../../../assets/illustrations/multilevel-parking-system/02-maintenance-original.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/02-maintenance-original.webp" alt="车位维护面板" width="1348" height="472" loading="lazy" decoding="async"></a>
+  <figcaption>车位维护面板</figcaption>
+            </figure>
+            </div>
+          </section>
+          <section id="allocation">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">02 / 自动车位分配</span></h2>
+            <h3>车型匹配与车位状态</h3>
+            <p>停车场共三层，每层采用 5 × 6 的网格布局，包含三种车位。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>车位类型</th>
+            <th style="text-align: right;">数量</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>紧凑型车位</td>
+            <td style="text-align: right;">63</td>
+            </tr>
+            <tr>
+            <td>大型车位</td>
+            <td style="text-align: right;">15</td>
+            </tr>
+            <tr>
+            <td>无障碍车位</td>
+            <td style="text-align: right;">12</td>
+            </tr>
+            <tr>
+            <td>合计</td>
+            <td style="text-align: right;">90</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>普通汽车和摩托车可以使用紧凑型或大型车位，卡车只能使用大型车位。持有无障碍停车许可的车辆匹配无障碍车位。</p>
+            <p>车辆入场时，系统首先检查车牌是否已存在于当前停车记录中，再从所有楼层中筛选符合车型及停车许可要求的空闲车位，排除已占用和维护中的车位。</p>
+            <h3>楼层优先与距离排序</h3>
+            <p>系统为所有符合条件的车位计算分数，评分越低，分配优先级越高。</p>
+            <p><strong>Score = Floor × 1000 + Row + Column</strong></p>
+            <p>较大的楼层权重保证低楼层优先，同一楼层内则根据车位与入口角之间的 Manhattan Distance（曼哈顿距离）排序。</p>
+            <p>初版先在各层选择车位，再比较各层结果。后续将所有符合条件的车位放入统一候选集，用同一套规则排序。</p>
+            <p>例如，当首层 26 个普通车辆兼容车位全部占用后，第 27 辆普通汽车会被自动分配至第二层。分配完成后，系统生成停车票据，记录车辆信息、车位编号及入场时间。</p>
+            <figure class="parking-figure"><a href="../../../assets/illustrations/multilevel-parking-system/allocation-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/allocation-zh.svg" alt="车位分配示例" width="1100" height="650" loading="lazy" decoding="async"></a><figcaption>车位分配示例</figcaption></figure>
+          </section>
+          <section id="design">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">03 / 面向对象设计与计价策略</span></h2>
+            <p>系统将车辆、车位、楼层、闸机、停车票据及计价规则划分为不同的业务对象，通过四种设计模式组织对象创建、状态管理及业务流程。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>设计模式</th>
+            <th>应用场景</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Singleton</td>
+            <td>统一管理停车场实例及其运行状态</td>
+            </tr>
+            <tr>
+            <td>Factory</td>
+            <td>根据车辆类别和布局规则创建车辆及车位对象</td>
+            </tr>
+            <tr>
+            <td>Strategy</td>
+            <td>将不同停车计价规则封装为独立实现</td>
+            </tr>
+            <tr>
+            <td>Facade</td>
+            <td>通过 ParkingLot 提供统一的进场及离场业务入口</td>
+            </tr>
+            </tbody>
+            </table>
+            <h3 id="pricing">运行时切换计价规则</h3>
+            <p>停车计费采用 Strategy Pattern，将不同收费方式封装为 <code>PricingStrategy</code> 接口的独立实现。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>计价策略</th>
+            <th>当前实现</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Hourly Pricing</td>
+            <td>每小时 $3，向上取整，最低收费一小时</td>
+            </tr>
+            <tr>
+            <td>Flat Rate Pricing</td>
+            <td>每次停车固定收费 $15</td>
+            </tr>
+            <tr>
+            <td>Peak Hour Pricing</td>
+            <td>高峰时段每小时 $5，其他时段每小时 $2.50</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>管理员可以在程序运行期间切换计价策略。车辆离场时，根据当前策略计算停车费用，无需修改车位分配、票据管理或车辆进出场逻辑。新增计价规则可通过实现 <code>PricingStrategy</code> 接入。</p>
+            <p>高峰收费根据结算时的本机时间选择单一费率，并将该费率用于整段停车时长。</p>
+            <figure class="parking-figure"><a href="../../../assets/illustrations/multilevel-parking-system/pricing-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/pricing-zh.svg" alt="计价策略接口与实现" width="1100" height="650" loading="lazy" decoding="async"></a><figcaption>计价策略接口与实现</figcaption></figure>
+            <figure class="parking-figure">
+  <a href="../../../assets/illustrations/multilevel-parking-system/04-admin-pricing-interface-reconstruction.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/04-admin-pricing-interface-reconstruction.webp" alt="管理员计价策略 · 界面复原图" width="2440" height="1300" loading="lazy" decoding="async"></a>
+  <figcaption>管理员计价策略 · 界面复原图</figcaption>
+            </figure>
+            <figure class="parking-figure">
+  <a href="../../../assets/illustrations/multilevel-parking-system/03-exit-fee-interface-reconstruction.webp" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/03-exit-fee-interface-reconstruction.webp" alt="离场费用预览 · 界面复原图" width="2440" height="1180" loading="lazy" decoding="async"></a>
+  <figcaption>离场费用预览 · 界面复原图</figcaption>
+            </figure>
+          </section>
+          <section id="persistence">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">04 / 本地持久化与状态恢复</span></h2>
+            <h3>基于事件日志保存停车记录</h3>
+            <p>系统使用两个本地文件保留停车状态。</p>
+            <ul>
+            <li><strong><code>parking_log.csv</code></strong> 记录进场及离场事件，包括票号、车牌、车位编号、入场时间、离场时间及停车费用。</li>
+            <li><strong><code>maintenance.txt</code></strong> 保存处于维护状态的车位编号。</li>
+            </ul>
+            <h3>程序重启后的状态恢复</h3>
+            <p>程序启动时，首先恢复车位维护标记，再读取 CSV 中的 <code>ENTRY</code> 和 <code>EXIT</code> 事件。系统通过票号匹配进场与离场记录，找出尚未完成离场的停车票据，并恢复对应车位的占用状态。</p>
+            <p>已完成离场的票据只保留在历史日志中。尚未离场的车辆可以继续通过票号或车牌查询并办理离场。同一份事件日志也用于查询停车历史，并统计当日离场次数及停车收入。</p>
+            <figure class="parking-figure"><a href="../../../assets/illustrations/multilevel-parking-system/recovery-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/multilevel-parking-system/recovery-zh.svg" alt="从事件日志恢复停车状态" width="1100" height="650" loading="lazy" decoding="async"></a><figcaption>从事件日志恢复停车状态</figcaption></figure>
+            <h3 id="tests">功能测试</h3>
+            <p>12 项 JUnit 单元测试全部通过，覆盖车位分配、车型匹配、票据查询、车辆离场、占用统计及计价规则。</p>
+            <p>通过多次独立启动程序，验证车辆入场、维护标记、车辆离场及停车状态恢复之间的一致性。</p>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目资源</span></h2>
+            <ul><li><a href="https://github.com/Yayun-Zhou/ParkingLotSystem">GitHub — 项目源码</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/UML_ClassDiagram_Core.svg">Class Diagram — 系统类图</a></li><li><a href="#application-screenshots">Application Screenshots — 程序运行截图</a></li></ul>
+            <details class="parking-resources"><summary>设计文档与其他图示</summary><ul><li><a href="../../../assets/illustrations/multilevel-parking-system/UML_ClassDiagram_UI.svg">界面类图</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/course-use-cases.png">操作员与管理员用例图</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/SD1_VehicleEntry.svg">车辆进场</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/SD2_VehicleExit.svg">车辆离场</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/SD3_SetPricing.svg">切换计价策略</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/SD4_Maintenance.svg">车位维护</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/SD5_ViewFloorMap.svg">楼层图刷新</a></li><li><a href="../../../assets/illustrations/multilevel-parking-system/SD6_ViewEventLog.svg">查看事件日志</a></li></ul></details>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../futures-weekly-report-automation/index.html">上一个项目 · 期货研究周报自动化</a><a class="project-action" href="../researchhub/index.html">下一个项目 · ResearchHub</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Machine learning-based commodity futures price-movement forecasting and cross-sectional ranking.">
+  <link rel="icon" href="../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Commodity Futures Volatility Alerts | Yayun Zhou</title>
+  <meta property="og:title" content="Commodity Futures Volatility Alerts | Yayun Zhou">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Machine learning-based commodity futures price-movement forecasting and cross-sectional ranking.">
+  <meta property="og:image" content="../../assets/illustrations/futures-volatility-alerts.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../home-art-kit.css">
+  <link rel="stylesheet" href="../../projects.css?v=2e02e8e527">
+  <script src="../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/commodity-volatility-alerts/index.html">
+  <script src="../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../garden-design.css?v=1b4a88195">
+</head>
+<body class="home inner-page project-page case-study commodity-volatility-alerts-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="true">Projects</a>
+        <a href="../../about.html">About Me</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../skills.html">Skills</a>
+        <a href="../../contact.html">Contact</a>
+        <a class="language-switch" href="../../zh/projects/commodity-volatility-alerts/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">Projects Almanac</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Financial Machine Learning · Time-Series Analysis · Cross-sectional Ranking</p>
+            <h1 id="case-title">Commodity Futures Volatility Alerts</h1>
+            <p class="lede">Which commodity futures should researchers watch over the next 40 trading sessions?</p>
+            <p class="case-placement">CCB Futures | Research &amp; Development | Quantitative Programming Internship | Fall 2026</p>
+            <ul class="tags" aria-label="Technologies and methods"><li>Python</li><li>LightGBM</li><li>Financial Time Series</li><li>Cross-sectional Ranking</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../assets/illustrations/futures-volatility-alerts.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="3" class="case-metrics paper case-facts">
+          <div class="case-metric"><dt>Futures instruments</dt><dd>86</dd></div>
+          <div class="case-metric"><dt>Valid instrument-day observations</dt><dd>55,260</dd></div>
+          <div class="case-metric"><dt>Full-universe model features</dt><dd>79</dd></div>
+          <div class="case-metric"><dt>Prediction targets</dt><dd>2</dd></div>
+          <div class="case-metric"><dt>Forecast horizon</dt><dd>40 trading sessions</dd></div>
+          <div class="case-metric"><dt>Options-underlying · Cumulative absolute return Top-10 overlap</dt><dd>77.6%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="Case study sections">
+          <a href="#overview" aria-current="location"><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>Project overview</span></a>
+          <a href="#workflow"><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>Three research stages</span></a>
+          <a href="#data"><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>Data and features</span></a>
+          <a href="#decisions"><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>Model and baseline</span></a>
+          <a href="#validation"><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>Time-series validation</span></a>
+          <a href="#results"><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>Evaluation results</span></a>
+          <a href="#delivery"><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>Watchlists and delivery</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">Project overview</span></h2>
+            <p>A commodity that repeatedly moves up and down may finish close to its starting price, while another may experience modest daily changes yet develop a substantial directional trend.</p>
+            <p>These two price paths represent different types of market movement. For researchers monitoring dozens of commodity futures, defining what constitutes a noteworthy market move is as important as predicting it.</p>
+            <p>Building on an existing volatility alert system, this project refined data processing, prediction targets, financial features, model training, and evaluation. The resulting workflow ranks futures instruments using two distinct measures of future price movement.</p>
+            <p><strong>Technology Stack</strong></p>
+            <p>Python · pandas · NumPy · LightGBM · scikit-learn · LSTM · LambdaRank · Wind · Matplotlib</p>
+          </section>
+          <section id="workflow">
+            <h2><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">01 / From Volatility Forecasting to Two-Target Watchlists</span></h2>
+            <p>The project evolved through three research stages, with each stage refining the definition of what the forecasting system should identify.</p>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/model-evolution-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/model-evolution-en.svg" alt="Three stages: pipeline repair, directional-move ranking, and two-target alerts" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <h4>Stage 1 — Rebuilding the Volatility Alert Pipeline</h4>
+            <p>The inherited system used LightGBM and LSTM to generate 20- and 40-session volatility rankings for two futures universes.</p>
+            <p>Before improving the models, several data-processing problems needed to be addressed.</p>
+            <p>Training and prediction datasets were filtered independently, yet prediction sometimes reused row indexes from the training dataset. This could select outdated observations or features belonging to a different instrument.</p>
+            <p>Recent observations also lacked fully realized forward labels. Removing these rows before prediction prevented the system from using the latest available market data.</p>
+            <p>The revised workflow separates training observations from prediction inputs, selects the latest valid feature row for each instrument, and reports its observation date.</p>
+            <p>Data ingestion, feature generation, training, evaluation, and prediction were organized into separate modules.</p>
+            <p>In a synthetic test involving 16 instruments, corrections to the LSTM workflow reduced missing predictions from seven to zero.</p>
+            <h4>Stage 2 — Identifying Sustained Directional Moves</h4>
+            <p>Conventional volatility measures capture the magnitude of price fluctuations but do not necessarily distinguish sustained directional movement from repeated oscillation.</p>
+            <p>To investigate directional opportunities, the next stage examined price segments lasting at least ten trading sessions within a 40-session forward window.</p>
+            <p>Three characteristics describe each segment:</p>
+            <ul>
+            <li>Magnitude: absolute start-to-end log price change.</li>
+            <li>Duration: number of trading sessions.</li>
+            <li>Path Efficiency: net price movement relative to cumulative movement.</li>
+            </ul>
+            <p>Path efficiency is defined as:</p>
+            <p class="case-formula">Path Efficiency = |log(P_end / P_start)| / Σ|r_log|</p>
+            <p>Values close to one indicate a relatively consistent directional path, while lower values indicate greater reversals and oscillation.</p>
+            <p>LightGBM LambdaRank was explored for cross-sectional magnitude ranking, followed by candidate re-ranking based on directional characteristics.</p>
+            <p>Additional ablation experiments compared training universes, market-relative features, and options-related inputs across seven configurations and six time splits, using the same 63 evaluation instruments and dates.</p>
+            <p>The experiments found more usable ranking signal for movement magnitude than for direction or path efficiency.</p>
+            <p>Some re-ranking rules improved rolling-window results but performed worse on a fixed holdout. Consequently, directional-move identification remained a research branch rather than the primary delivery target.</p>
+            <h4>Stage 3 — Two Complementary Measures of Price Movement</h4>
+            <p>The final workflow forecasts two separate targets over the next 40 trading sessions.</p>
+            <p><strong>Target A — Cumulative Absolute Return</strong></p>
+            <p>Let the daily simple return be:</p>
+            <p class="case-formula">r(t) = C(t) / C(t−1) − 1</p>
+            <p>Cumulative absolute return is defined as:</p>
+            <p class="case-formula">CAR₄₀(t) = Σ |r(t+k)|, k = 1, ..., 40</p>
+            <p>This measures the total movement along the price path. Both positive and negative returns contribute to the target, even if the final price remains close to its starting point.</p>
+            <p><strong>Target B — High–Low Range</strong></p>
+            <p class="case-formula">Range₄₀(t) = [max(H) − min(L)] / C(t)</p>
+            <p>The maximum high and minimum low are taken over the next 40 trading sessions.</p>
+            <p>This measures the width of the future price interval relative to the current closing price.</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Target</th>
+            <th>What It Measures</th>
+            <th>Key Characteristic</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Cumulative Absolute Return</td>
+            <td>Total movement along the price path</td>
+            <td>Sensitive to repeated fluctuations</td>
+            </tr>
+            <tr>
+            <td>High–Low Range</td>
+            <td>Width of the future price interval</td>
+            <td>Sensitive to extremes and range expansion</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/price-paths-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/price-paths-en.svg" alt="Simulated oscillating and rising price paths compared by cumulative absolute return, high–low range, and path efficiency" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>Neither target predicts price direction, and neither should be interpreted as holding-period return or conventional statistical volatility.</p>
+            <p>For each futures universe, the system generates two Top-10 watchlists, accompanied by a ratio comparing predicted movement with the corresponding historical measure.</p>
+          </section>
+          <section id="data">
+            <h2><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">02 / Financial Data and Feature Engineering</span></h2>
+            <h4>Market Data</h4>
+            <p>The project uses daily futures data exported from Wind, covering January 2, 2024, to November 13, 2026.</p>
+            <p>Source fields include open, high, low, close, settlement, trading volume, turnover, and open interest.</p>
+            <p>The futures universe underlying listed options also incorporates implied volatility (IV), 30-day historical volatility (HV), and IV–HV spreads.</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Dataset</th>
+            <th style="text-align: right;">Full Futures Universe</th>
+            <th style="text-align: right;">Options-underlying Futures</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Instruments</td>
+            <td style="text-align: right;">86</td>
+            <td style="text-align: right;">63</td>
+            </tr>
+            <tr>
+            <td>Valid Instrument-day Observations</td>
+            <td style="text-align: right;">55,260</td>
+            <td style="text-align: right;">40,638</td>
+            </tr>
+            <tr>
+            <td>Features</td>
+            <td style="text-align: right;">79</td>
+            <td style="text-align: right;">54</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <p>The options-underlying universe is a subset of futures instruments with corresponding listed options. The two universes are modeled and evaluated separately.</p>
+            <p>The ingestion pipeline standardizes fields, identifies instruments, validates prices, checks duplicate observations, and monitors history length and data freshness.</p>
+            <h4>Financial Feature Design</h4>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/feature-engineering-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/feature-engineering-en.svg" alt="48 shared features, with 31 additional features for the full universe and six for futures underlying options" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>The feature pipeline uses 48 shared features, supplemented by universe-specific inputs.</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Feature Group</th>
+            <th>Representative Inputs</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Historical Volatility</td>
+            <td>Yang–Zhang-style estimates, Parkinson volatility, realized volatility, volatility ratios</td>
+            </tr>
+            <tr>
+            <td>Returns and Momentum</td>
+            <td>Rolling returns, absolute returns, intraday ranges, price gaps</td>
+            </tr>
+            <tr>
+            <td>Liquidity</td>
+            <td>Amihud-style illiquidity, volume z-scores, price–volume correlations</td>
+            </tr>
+            <tr>
+            <td>Open Interest</td>
+            <td>Changes in open interest and rolling z-scores</td>
+            </tr>
+            <tr>
+            <td>Market Regimes</td>
+            <td>Sector-relative volatility, cross-sectional ranks, market volatility conditions</td>
+            </tr>
+            <tr>
+            <td>Range Geometry</td>
+            <td>Historical ranges, upper and lower semi-ranges, price extremes</td>
+            </tr>
+            <tr>
+            <td>Price-path Structure</td>
+            <td>Path efficiency, variance ratios, autocorrelation, persistence, drawdowns</td>
+            </tr>
+            <tr>
+            <td>Return Distribution</td>
+            <td>Rolling skewness</td>
+            </tr>
+            <tr>
+            <td>Options-related Inputs</td>
+            <td>IV, 30-day HV, IV–HV spreads, and five-day changes</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <p>The full futures model includes 31 additional range, path-shape, and skewness features, bringing the total to 79.</p>
+            <p>The options-underlying model incorporates six additional IV/HV features, bringing its total to 54.</p>
+            <p>Representative features capture different aspects of market behavior. Amihud-style illiquidity relates price movement to trading activity, variance ratios describe dependence across return horizons, and path efficiency distinguishes directional movement from oscillating prices.</p>
+          </section>
+          <section id="decisions">
+            <h2><img src="../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">03 / LightGBM and Historical Baseline Blending</span></h2>
+            <h4>Regression and Cross-sectional Ranking</h4>
+            <p>LightGBM regression models are trained on pooled instrument-day observations.</p>
+            <p>The two targets use different transformations:</p>
+            <ul>
+            <li>Cumulative absolute return: squared-error loss on the original scale.</li>
+            <li>High–low range: squared-error loss on the logarithmic scale, followed by transformation back to the original scale.</li>
+            </ul>
+            <p>Predicted values are then ranked across instruments for each forecast date.</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Training Parameter</th>
+            <th style="text-align: right;">Setting</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>num_leaves</td>
+            <td style="text-align: right;">31</td>
+            </tr>
+            <tr>
+            <td>learning_rate</td>
+            <td style="text-align: right;">0.05</td>
+            </tr>
+            <tr>
+            <td>Maximum Boosting Rounds</td>
+            <td style="text-align: right;">1,200</td>
+            </tr>
+            <tr>
+            <td>Early Stopping Patience</td>
+            <td style="text-align: right;">80</td>
+            </tr>
+            <tr>
+            <td>Random Seed</td>
+            <td style="text-align: right;">42</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <h4>Historical Baseline</h4>
+            <p>Recent volatility can contain substantial information about subsequent price movements.</p>
+            <p>Rather than relying exclusively on machine learning, the workflow uses each instrument's corresponding realized measure over the preceding 40 trading sessions as a historical baseline.</p>
+            <p>This provides both a benchmark for evaluating the learned model and a component of the final forecast.</p>
+            <h4>Forecast Blending</h4>
+            <p>The model forecast and historical baseline are combined linearly:</p>
+            <p class="case-formula">Prediction = w × LightGBM + (1 − w) × Historical Baseline</p>
+            <p>Blend weights are selected on validation data using daily cross-sectional Spearman correlation and Top-5 and Top-10 overlap.</p>
+            <p>The selection objective is:</p>
+            <p class="case-formula">Score = 0.7 × Mean Spearman + 0.3 × Mean(Top 5, Top 10)</p>
+            <p>To retain the historical baseline's influence, eligible model weights for delivery are capped at 0.5.</p>
+            <p>All four primary forecast configurations ultimately use equal weights:</p>
+            <p><strong>50% LightGBM + 50% Historical Baseline</strong></p>
+          </section>
+          <section id="validation">
+            <h2><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">04 / Time-Series Validation and Leakage Prevention</span></h2>
+            <p>A chronological split alone is insufficient when prediction labels span multiple future trading sessions.</p>
+            <p>A training observation near the end of its partition may have a 40-session forward label that extends into the validation period, introducing information from a later partition.</p>
+            <h4>Purged Time-Series Splitting</h4>
+            <p>The evaluation workflow uses chronological partitions with purged boundaries.</p>
+            <p>All instruments from the same forecast date remain in the same partition. Additional gaps separate training, validation, and testing.</p>
+            <p>Each instrument's actual label endpoint is checked to ensure that training labels finish before validation begins and validation labels finish before testing begins.</p>
+            <p>Preprocessing thresholds for winsorization are also estimated using training data only during evaluation.</p>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/purged-split-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/purged-split-en.svg" alt="The purged split leaves gaps between partitions and removes forward labels that cross a boundary" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <h4>Fixed Holdout</h4>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Partition</th>
+            <th>Forecast Dates</th>
+            <th style="text-align: right;">Trading Dates</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Training</td>
+            <td>Mar 6, 2024 – Dec 1, 2025</td>
+            <td style="text-align: right;">423</td>
+            </tr>
+            <tr>
+            <td>Validation</td>
+            <td>Jan 29 – May 6, 2026</td>
+            <td style="text-align: right;">60</td>
+            </tr>
+            <tr>
+            <td>Testing</td>
+            <td>Jul 3 – Sep 10, 2026</td>
+            <td style="text-align: right;">50</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <p>Validation data determine model selection, early stopping, and blend weights. The final holdout is used for out-of-sample evaluation.</p>
+            <h4>Rolling Evaluation</h4>
+            <p>Five rolling 20-session test windows provide additional comparisons across market periods and forecast horizons.</p>
+            <p>Each window uses newly constructed training and validation partitions, model fitting, and weight selection.</p>
+            <p>After evaluation, the delivery models are retrained using all available observations with mature forward labels.</p>
+          </section>
+          <section id="results">
+            <h2><img src="../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">05 / Evaluation Results and Research Findings</span></h2>
+            <h4>Evaluation Metrics</h4>
+            <p>The objective is to identify instruments with relatively large future price movements, rather than predict every instrument's exact future value.</p>
+            <p>The evaluation therefore considers ranking metrics alongside point forecast errors such as MAE.</p>
+            <p><strong>Top-K Overlap</strong></p>
+            <p>The proportion of instruments appearing in both the predicted and realized Top-K rankings, averaged across evaluation dates.</p>
+            <p>For example, eight matching instruments in two Top-10 lists correspond to an overlap of 80%.</p>
+            <p><strong>Spearman Rank Correlation</strong></p>
+            <p>Measures agreement between the predicted and realized rankings across the full instrument universe.</p>
+            <h4>Finding 01 — Standalone Machine Learning Underperformed the Historical Baseline</h4>
+            <p>The historical baseline, standalone LightGBM, and blended forecasts were compared on a 50-trading-session holdout from July 3 to September 10, 2026.</p>
+            <p><strong>Top-10 Overlap</strong></p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Universe and Target</th>
+            <th style="text-align: right;">Historical Baseline</th>
+            <th style="text-align: right;">LightGBM</th>
+            <th style="text-align: right;">Blend</th>
+            <th style="text-align: right;">Improvement</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Full · Cumulative Absolute Return</td>
+            <td style="text-align: right;">68.6%</td>
+            <td style="text-align: right;">66.0%</td>
+            <td style="text-align: right;"><strong>72.6%</strong></td>
+            <td style="text-align: right;">+4.0 pp</td>
+            </tr>
+            <tr>
+            <td>Full · High–Low Range</td>
+            <td style="text-align: right;">57.8%</td>
+            <td style="text-align: right;">47.6%</td>
+            <td style="text-align: right;"><strong>62.2%</strong></td>
+            <td style="text-align: right;">+4.4 pp</td>
+            </tr>
+            <tr>
+            <td>Options-underlying · Cumulative Absolute Return</td>
+            <td style="text-align: right;">71.8%</td>
+            <td style="text-align: right;">60.8%</td>
+            <td style="text-align: right;"><strong>77.6%</strong></td>
+            <td style="text-align: right;">+5.8 pp</td>
+            </tr>
+            <tr>
+            <td>Options-underlying · High–Low Range</td>
+            <td style="text-align: right;">62.2%</td>
+            <td style="text-align: right;">47.4%</td>
+            <td style="text-align: right;"><strong>64.4%</strong></td>
+            <td style="text-align: right;">+2.2 pp</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/benchmark-comparison-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/benchmark-comparison-en.svg" alt="The equal-weight blend improves Top-10 overlap over the historical baseline in all four comparisons" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>Standalone LightGBM underperformed the historical baseline in all four comparisons.</p>
+            <p>However, combining the two forecasts improved Top-10 overlap across every target and universe.</p>
+            <p>Within the evaluated period, recent historical movement provided a strong predictive reference, while the learned model supplied complementary ranking information.</p>
+            <h4>Finding 02 — Better Rankings Do Not Necessarily Mean More Accurate Values</h4>
+            <p>For cumulative absolute return in the options-underlying futures universe:</p>
+            <ul>
+            <li>Top-10 overlap: 71.8% → 77.6%</li>
+            <li>Mean daily cross-sectional Spearman: 0.904 → 0.922</li>
+            <li>MAE: 0.08625 → 0.08788</li>
+            </ul>
+            <p>The blend improved ranking performance while slightly increasing point forecast error.</p>
+            <p>Similarly, the full-universe high–low range forecast improved Top-10 overlap from 57.8% to 62.2%, but its Top-5 overlap declined from 58.0% to 56.0%.</p>
+            <p>A model that produces a better ten-instrument watchlist is therefore not necessarily better at forecasting exact values or selecting a smaller group of instruments.</p>
+            <p>Evaluation must reflect how the forecasts will actually be used.</p>
+            <h4>Finding 03 — Quantile Regression Improvements Were Not Consistent Across Windows</h4>
+            <p>A separate model used quantile regression with Pinball Loss to estimate the conditional 90th percentile of future price ranges.</p>
+            <p>Its ranking performance was compared with the squared-error approach.</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="Horizontally scrollable table"><table>
+            <thead>
+            <tr>
+            <th>Evaluation</th>
+            <th style="text-align: right;">L2 Approach</th>
+            <th style="text-align: right;">q90 Approach</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Five Rolling 20-session Windows</td>
+            <td style="text-align: right;">60.3%</td>
+            <td style="text-align: right;"><strong>62.0%</strong></td>
+            </tr>
+            <tr>
+            <td>Fixed 50-session Holdout</td>
+            <td style="text-align: right;"><strong>62.2%</strong></td>
+            <td style="text-align: right;">61.4%</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/quantile-comparison-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/quantile-comparison-en.svg" alt="q90 leads in rolling tests, while L2 leads on the fixed holdout for the full-universe high–low range" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>The q90 approach performed better in rolling evaluation, but its advantage did not persist on the fixed holdout.</p>
+            <p>The squared-error approach was therefore retained for the primary range ranking, while the quantile forecast remained available as a supplementary monitoring output.</p>
+            <p>Model selection was guided by performance across evaluation windows rather than the strongest result from a single experiment.</p>
+          </section>
+          <section id="delivery">
+            <h2><img src="../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">06 / Forecasting Workflow and Research Applications</span></h2>
+            <p>The final workflow separates data ingestion, validation, feature construction, label generation, chronological splitting, training, prediction, and evaluation into independent modules.</p>
+            <p><strong>Processing Pipeline</strong></p>
+            <p>Wind Market Data → Data Validation → Financial Feature Engineering → Two-target LightGBM Regression → Historical Baseline Blending → Cross-sectional Ranking → Commodity Watchlists</p>
+            <figure class="case-chart">
+              <a href="../../assets/illustrations/commodity-volatility-alerts/forecast-pipeline-en.svg" target="_blank" rel="noopener">
+                <img src="../../assets/illustrations/commodity-volatility-alerts/forecast-pipeline-en.svg" alt="Wind daily data flow through validation, feature engineering, LightGBM and baseline blending to four Top-10 watchlists" width="1200" height="700" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>After market data are updated, the pipeline retrieves the latest valid features for each instrument and generates cumulative absolute return and high–low range rankings for both futures universes.</p>
+            <p>Historical baselines, blended forecasts, and supplementary indicators provide additional context for researchers.</p>
+            <p>The system separates experimental evaluation from the delivery forecasting workflow, supporting model retraining, watchlist updates, and ongoing maintenance.</p>
+            <p>The objective is not to generate buy or sell signals directly, but to identify commodities that warrant further research based on their predicted price-movement characteristics.</p>
+          </section>
+          <nav class="case-sequence" aria-label="Project navigation"><a class="project-action" href="../gemma-developer-agent/index.html">Previous project · Gemma 4 Autonomous Coding Agent</a><a class="project-action" href="../futures-research-automation/index.html">Next project · Futures Research Poster Automation</a></nav>
+          <a class="project-action" data-directory href="../index.html">Back to projects</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a class="style-choice" href="../../../../index.html?lang=en">Switch style</a><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

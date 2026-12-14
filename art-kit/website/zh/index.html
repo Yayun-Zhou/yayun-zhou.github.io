@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="周雅芸的软件工程、人工智能与数据工程项目精选。">
+  <link rel="icon" href="../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>周雅芸｜个人作品集</title>
+  <meta property="og:title" content="周雅芸｜个人作品集">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="周雅芸的软件工程、人工智能与数据工程项目精选。">
+  <meta property="og:image" content="../assets/art-kit/daytime-backyard-v03.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../home-art-kit.css">
+  <script src="../garden.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <script src="../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../portfolio-palette.css">
+  <link rel="stylesheet" href="../home-showcase.css">
+  <script src="../home-showcase.js" defer></script>
+  <link rel="stylesheet" href="../garden-design.css">
+  <link rel="preload" as="image" href="../assets/art-kit/daytime-backyard-v03.webp" fetchpriority="high">
+</head>
+<body class="home">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-current="page"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="projects/index.html">项目</a>
+        <a href="about.html">关于我</a>
+        <a href="experience.html">经历</a>
+        <a href="skills.html">技能</a>
+        <a href="contact.html">联系</a>
+        <a class="language-switch" href="../index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <img class="hero-art" src="../assets/art-kit/daytime-backyard-v03.webp" width="1671" height="941" alt="" fetchpriority="high">
+      <button class="garden-sun" type="button" aria-label="点一点太阳" aria-controls="garden-story"><img src="../assets/garden-sun.webp" alt="" width="160" height="160"></button>
+      <div class="garden-cast" aria-label="互动花园">
+        <button class="plant sunflower" type="button" aria-controls="garden-story" aria-label="点击向日葵收集阳光"><img src="../assets/art-kit/sunflower-hero.webp" alt="微笑的向日葵" width="618" height="665"></button>
+        <a class="plant peashooter" href="projects/index.html" aria-label="前往项目目录"><img src="../assets/art-kit/peashooter-hero.webp" alt="绿色豌豆射手" width="603" height="578"></a>
+        <button class="plant walnut" type="button" aria-label="点击坚果，看看后院门卫的反应"><img src="../assets/art-kit/walnut-hero.webp" alt="" width="526" height="576"></button>
+        <output class="sun-counter" role="status"></output>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">欢迎来到我的后院！</p>
+          <h1 id="intro">你好，我是雅芸。<br><span>把想法<em>种进代码里。</em></span></h1>
+          <p class="lede">上海纽约大学 · 计算机科学 · 数学 · 软件工程与 AI 智能体</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">探索项目</a>
+            <a class="button secondary" href="../assets/resume-zh.pdf" target="_blank" rel="noopener">简历</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="garden-story" id="garden-story" aria-labelledby="garden-story-title">
+      <p class="garden-story-kicker">后院彩蛋</p>
+      <h2 id="garden-story-title">2009—2026，依然守着这片后院。</h2>
+      <p>幼儿园的时候，我就开始玩植物大战僵尸了。没想到十几年后，学了计算机的我，居然把自己的个人网站也做成了一个后院。</p>
+      <form method="dialog">
+        <button class="button" autofocus>回到后院</button>
+      </form>
+    </dialog>
+
+    <div class="garden-plaza">
+      <section class="projects" id="projects" aria-labelledby="featured">
+        <div class="wrap">
+          <div class="section-heading">
+            <img class="featured-mark" src="../assets/art-kit/sprout.webp" alt="" width="144" height="127">
+            <div><h2 id="featured">精选项目</h2></div>
+            <a class="case-entry all-projects" href="projects/index.html">查看全部项目</a>
+          </div>
+          <div class="featured-shelf" data-featured-shelf>
+            <div class="featured-choices" role="group" aria-label="选择精选项目" hidden>
+              <button type="button" aria-controls="featured-work1"><img src="../assets/illustrations/gemma-agent-lab.webp" alt=""><span>开发智能体</span></button>
+              <button type="button" aria-controls="featured-work2"><img src="../assets/illustrations/futures-print-workshop.webp" alt=""><span>研报自动化</span></button>
+              <button type="button" aria-controls="featured-work0"><img src="../assets/illustrations/nyc-collision-taxi.webp" alt=""><span>纽约交通</span></button>
+            </div>
+            <div class="featured-details" aria-label="精选项目内容">
+              <article class="featured-folio" id="featured-work1"><img src="../assets/illustrations/gemma-agent-lab.webp" alt="发明家和机器人在工坊里诊断、修复并测试代码。"><div><h3>Gemma 4 自主代码修复智能体</h3><p>自主代码修复智能体，围绕模型训练、程序分析与推理优化开展百余项实验与诊断。</p><ul class="tags" aria-label="主题"><li>Python</li><li>Gemma 4</li><li>ADK</li><li>vLLM</li><li>AI Agent</li></ul><a href="projects/gemma-developer-agent/index.html">看实验设计 →</a></div></article>
+              <article class="featured-folio" id="featured-work2"><img src="../assets/illustrations/futures-print-workshop.webp" alt="印刷工坊将研报变成带图表的海报。"><div><h3>期货研报海报自动化</h3><p>实现期货研报的自动解析、观点提炼与海报批量生成。</p><ul class="tags" aria-label="主题"><li>Python</li><li>DeepSeek API</li><li>Document Processing</li><li>SVG</li></ul><a href="projects/futures-research-automation/index.html">看海报生成流程 →</a></div></article>
+              <article class="featured-folio" id="featured-work0"><img src="../assets/illustrations/nyc-collision-taxi.webp" alt="黄色出租车经过纽约路口，旁边是交通碰撞热力图。"><div><h3>事故少了，纽约的道路更安全了吗？</h3><p>2013 年到 2025 年，纽约记录的事故少了 <b>58%</b>，每千起事故的死亡人数却增加了 <b>82%</b>。我从 225 万条记录里，找出了事故最多和死亡人数最多的时段。</p><ul class="tags" aria-label="主题"><li>Scala</li><li>Spark</li><li>Hive</li></ul><a href="projects/nyc-collisions/index.html#results">查看调查发现 →</a></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="garden-links">
+        <nav class="wrap stones" aria-label="花园快捷入口">
+          <a href="about.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="../assets/illustrations/tombstone-about-v4.webp" width="236" height="199" alt="">
+              <span>关于我</span>
+            </div>
+          </a>
+          <a href="projects/index.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="../assets/illustrations/tombstone-projects-v4.webp" width="223" height="198" alt="">
+              <span>项目</span>
+            </div>
+          </a>
+          <a href="experience.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="../assets/illustrations/tombstone-experience-v4.webp" width="235" height="201" alt="">
+              <span>经历</span>
+            </div>
+          </a>
+          <a href="skills.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="../assets/illustrations/tombstone-skills-v4.webp" width="229" height="197" alt="">
+              <span>技能</span>
+            </div>
+          </a>
+          <a href="contact.html">
+            <div class="tombstone-motion">
+              <img class="tombstone-art" src="../assets/illustrations/tombstone-contact-v4.webp" width="243" height="196" alt="">
+              <span>联系</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

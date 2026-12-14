@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="期货研报自动解析、观点提炼与海报批量生成。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>期货研报海报自动化 | 周雅芸</title>
+  <meta property="og:title" content="期货研报海报自动化 | 周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="期货研报自动解析、观点提炼与海报批量生成。">
+  <meta property="og:image" content="../../../assets/illustrations/futures-print-workshop.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/futures-research-automation/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study futures-research-automation-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/futures-research-automation/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">文档处理 · 流程自动化</p>
+            <h1 id="case-title">期货研报海报自动化</h1>
+            <p class="lede">从研究报告到可编辑海报</p>
+            <p class="poster-org">建信期货研究发展部 · Fall 2026</p>
+            <ul class="tags" aria-label="技术栈"><li>Python</li><li>python-docx</li><li>pdfplumber</li><li>PyPDF2</li><li>DeepSeek API</li><li>JSON</li><li>Jinja2</li><li>SVG</li><li>CairoSVG</li><li>Inkscape</li><li>Pillow</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/futures-print-workshop.webp" width="1200" height="675" alt="带研报、可编辑草稿和海报印刷机的工坊插画">
+          </figure>
+        </div>
+        <dl data-columns="5" class="case-metrics paper poster-metrics"><div class="case-metric"><dt>研报类型</dt><dd>4</dd></div><div class="case-metric"><dt>周报板块</dt><dd>5</dd></div><div class="case-metric"><dt>周报品种及栏目</dt><dd>29</dd></div><div class="case-metric"><dt>每期月报项目</dt><dd>33</dd></div><div class="case-metric"><dt>月报版式</dt><dd>2</dd></div></dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目概览</span></a>
+          <a href="#weekly"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>研报解析与内容提取</span></a>
+          <a href="#workflow"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>文案提炼与人工修改</span></a>
+          <a href="#decisions"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>SVG 动态排版</span></a>
+          <a href="#reports"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>不同类型研报的版式适配</span></a>
+          <a href="#results"><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/><span>测试与交付</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目概览</span></h2>
+            <p>期货研究报告通常包含大量行情回顾、供需分析和市场观点。为了方便读者快速了解各品种的研究内容，研究发展部需要定期将这些报告制作成摘要海报。</p>
+            <p>不同研究员提交的报告在文件格式、品种命名、栏目设置和文字长度上存在差异，难以直接使用统一的处理方式和固定模板。</p>
+            <p>项目通过 Python 实现研报解析、观点提炼、文案管理、SVG 动态排版及图片导出，支持不同类型研报的批量海报生成。研究员可以直接修改提炼后的文案，无需再次调用模型即可重新出图。</p>
+          </section>
+          <section id="weekly">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">01 / 研报解析与内容提取</span></h2>
+            <h3>多格式文档处理</h3>
+            <p>周报覆盖农产品、化工、有色金属、黑色系和宏观金融五个板块，共涉及 29 个品种及栏目。</p>
+            <ul>
+            <li><strong>Word</strong> 从正文段落及表格中提取研究观点。</li>
+            <li><strong>PDF</strong> 定位观点摘要所在页面，处理页眉页脚、窄栏断行及特殊字符。</li>
+            <li><strong>TXT / Markdown</strong> 读取单独提供的品种观点或补充摘要。</li>
+            </ul>
+            <p>不同格式分别进行文本提取，再统一进入品种识别流程。各板块的品种名称、简称、字数要求和模板参数通过配置文件管理。</p>
+            <p>批量程序支持指定报告日期，也可以自动查找最新一期材料，并提示尚未收到完整报告的板块。</p>
+            <h3>同一期报告的多来源匹配</h3>
+            <p>宏观金融周报需要同时处理两份报告。金融期货报告包含股指、国债和航运观点，贵金属观点由另一份文件单独提供。</p>
+            <p>程序分别为两类文件建立日期索引，匹配共同的报告日期，再将四个栏目的内容合并为一期宏观金融周报。</p>
+            <p>其他板块采用主报告优先的处理方式。当主报告缺少某个品种的观点时，再从同一期补充摘要中提取对应内容。</p>
+            <figure class="poster-technical-figure"><a href="../../../assets/illustrations/futures-research-automation/multi-source-zh.svg"><img src="../../../assets/illustrations/futures-research-automation/multi-source-zh.svg" width="840" height="530" alt="同一期研报的多来源匹配" loading="lazy" decoding="async"></a></figure>
+            <h3>分品种提取研究观点</h3>
+            <p>商品研报通常包含多个品种，同一品种可能使用全称、简称或不同形式的标题，部分报告还会将多个品种的观点集中写在同一个表格单元格中。</p>
+            <p>程序根据配置中的品种名称及别名识别标题，通过相邻标题或免责声明确定正文范围，并进一步拆分表格中的多品种内容。</p>
+            <p>完成品种识别后，再调用 DeepSeek API 提炼各品种对应的研究观点，减少栏目间的内容错配。</p>
+            <p>如果原始材料缺少某个品种的观点，对应栏目保留空白。完全无法识别品种标题时，则使用全文提炼作为备用方案，并由研究员核对结果。</p>
+          </section>
+          <section id="workflow">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">02 / 文案提炼与人工修改</span></h2>
+            <p>DeepSeek 用于将研究员已有的市场观点整理为适合海报展示的短文，根据不同栏目及版式控制文案长度。</p>
+            <p>生成结果按报告期号、品种和栏目保存为可编辑的 JSON。</p>
+            <p>例如，商品月报的文案通常包含三个部分。</p>
+            <ul>
+            <li>观点与策略</li>
+            <li>供应端分析</li>
+            <li>需求端分析</li>
+            </ul>
+            <p>研究员可以核对原始报告，直接修改 JSON 中对应栏目的文字，再通过离线渲染程序生成海报。</p>
+            <p>文案提炼和图像生成分别执行，因此修改措辞、补充内容或更换模板时，无需重新解析报告或调用模型 API。</p>
+            <h3>处理流程</h3>
+            <figure class="poster-technical-figure"><a href="../../../assets/illustrations/futures-research-automation/pipeline-zh.svg"><img src="../../../assets/illustrations/futures-research-automation/pipeline-zh.svg" width="1230" height="420" alt="研报海报处理流程" loading="lazy" decoding="async"></a></figure>
+          </section>
+          <section id="decisions">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">03 / SVG 动态排版</span></h2>
+            <h3>根据文字长度调整版面</h3>
+            <p>固定尺寸的海报模板通常需要提前限制字数。研究员修改文案后，如果文字超过文本框容量，就需要重新调整卡片高度、字号及下方内容的位置。</p>
+            <p>新版 SVG 渲染器根据字体的实际显示宽度计算换行位置，并结合行高、边距及段落数量确定卡片高度。</p>
+            <p>当文字内容增加时，程序自动增高对应卡片及整体画布，同时将下方区块移动至新的位置，保持字号并完整显示文案。</p>
+            <p>在 PTA 月报的排版测试中，加长观点文案后，海报高度由 1,448 像素自动增加至 2,204 像素，原有字体、配色及栏目结构保持一致。</p>
+            <p>下图展示使用同一模板的两期玉米月报。随着观点文案变长，画布从 1,448 像素增至 1,864 像素，供应端和需求端卡片随之下移。</p>
+            <figure class="poster-layout-compare">
+  <figcaption><strong>玉米月报排版对比</strong></figcaption>
+  <div class="poster-layout-grid">
+    <div class="poster-layout-variant">
+      <p><strong>2026 年 10 月</strong> <span>1,448 px</span></p>
+      <a href="../../../assets/illustrations/futures-research-automation/actual-corn-2026-10.svg" target="_blank" rel="noopener">
+        <img src="../../../assets/illustrations/futures-research-automation/actual-corn-2026-10.svg" width="1086" height="1448" alt="2026 年 10 月玉米月报原图" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="poster-layout-variant">
+      <p><strong>2026 年 11 月</strong> <span>1,864 px</span></p>
+      <a href="../../../assets/illustrations/futures-research-automation/actual-corn-2026-11.svg" target="_blank" rel="noopener">
+        <img src="../../../assets/illustrations/futures-research-automation/actual-corn-2026-11.svg" width="1086" height="1864" alt="2026 年 11 月玉米月报原图" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </div>
+            </figure>
+            <h3>内容与视觉模板分离</h3>
+            <p>海报生成过程将文字内容、布局参数和视觉元素分别管理。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>组件</th>
+            <th>用途</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>JSON</td>
+            <td>保存品种名称、栏目及研究观点</td>
+            </tr>
+            <tr>
+            <td>Layout Configuration</td>
+            <td>管理字号、行高、边距和元素位置</td>
+            </tr>
+            <tr>
+            <td>SVG Template</td>
+            <td>定义背景、图标及视觉样式</td>
+            </tr>
+            <tr>
+            <td>Renderer</td>
+            <td>计算文字布局并生成海报</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>SVG 保留可编辑的文字和矢量元素，方便后续使用设计软件进行调整。PNG 用于日常传阅。</p>
+            <p>修改 JSON 后重新渲染，程序会重新计算文字换行、卡片高度及版面布局。</p>
+          </section>
+          <section id="reports">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">04 / 不同类型研报的版式适配</span></h2>
+            <h3>周报</h3>
+            <p><strong>按板块汇总多个品种</strong></p>
+            <p>覆盖农产品、化工、有色金属、黑色系和宏观金融五个板块，提供简约版与详细版。</p>
+            <p>根据报告日期批量读取各板块材料，将不同品种的研究观点整理到对应海报中。</p>
+            <h3>月报</h3>
+            <p><strong>同一期报告，两套海报版式</strong></p>
+            <p>月报通常按单个品种制作，分别展示观点与策略、供应端分析和需求端分析。</p>
+            <p>通过工程重构与模板调整，支持两套输出。</p>
+            <ul>
+            <li><strong>可编辑新版</strong> 采用动态排版，自动适应不同长度的文案。</li>
+            <li><strong>原版大字版</strong> 保留原有视觉设计，增大阅读字号。</li>
+            </ul>
+            <p>每期月报覆盖 33 个品种及栏目。2026 年 10 月和 11 月两期共生成 66 份 JSON 文案和 132 张 SVG 海报。</p>
+            <h3>半年报</h3>
+            <p><strong>复用月报流程，适配新的报告周期</strong></p>
+            <p>沿用月报的文档处理及海报生成方式，调整报告期号、栏目设置、字号与文字长度，并采用统一的深蓝色模板。</p>
+            <p>从 26 份 PDF 报告中提取内容，生成 28 份结构化文案及对应海报。</p>
+            <h3>年报</h3>
+            <p><strong>根据内容结构选择版式</strong></p>
+            <p>年报支持两段式和三段式布局，根据报告内容分别展示观点与策略、基本面逻辑及其他分析栏目。</p>
+            <p>商品报告可以按品种拆分，部分金融类报告则可合并展示。</p>
+            <p>通过统一入口完成观点提炼、字数检查、模板渲染和批量导出。</p>
+            <div class="poster-deliverables">
+            <h3>实际海报</h3>
+            <div class="poster-deliverables-grid">
+              <figure>
+                <a href="../../../assets/illustrations/futures-research-automation/actual-weekly-agriculture.webp" target="_blank" rel="noopener" aria-label="查看原图 · 周报 · 农产品">
+                  <img src="../../../assets/illustrations/futures-research-automation/actual-weekly-agriculture-preview.webp" width="640" height="853" alt="周报 · 农产品" loading="lazy" decoding="async">
+                </a>
+                <figcaption>周报 · 农产品</figcaption>
+              </figure>
+              <figure>
+                <a href="../../../assets/illustrations/futures-research-automation/actual-annual-glass.webp" target="_blank" rel="noopener" aria-label="查看原图 · 年报 · 玻璃">
+                  <img src="../../../assets/illustrations/futures-research-automation/actual-annual-glass-preview.webp" width="617" height="1000" alt="年报 · 玻璃" loading="lazy" decoding="async">
+                </a>
+                <figcaption>年报 · 玻璃</figcaption>
+              </figure>
+              <figure>
+                <a href="../../../assets/illustrations/futures-research-automation/actual-monthly-pta-editable.webp" target="_blank" rel="noopener" aria-label="查看原图 · 月报 · PTA 可编辑新版">
+                  <img src="../../../assets/illustrations/futures-research-automation/actual-monthly-pta-editable-preview.webp" width="640" height="853" alt="月报 · PTA 可编辑新版" loading="lazy" decoding="async">
+                </a>
+                <figcaption>月报 · PTA 可编辑新版</figcaption>
+              </figure>
+              <figure>
+                <a href="../../../assets/illustrations/futures-research-automation/actual-monthly-pta-large.webp" target="_blank" rel="noopener" aria-label="查看原图 · 月报 · PTA 原版大字版">
+                  <img src="../../../assets/illustrations/futures-research-automation/actual-monthly-pta-large-preview.webp" width="640" height="778" alt="月报 · PTA 原版大字版" loading="lazy" decoding="async">
+                </a>
+                <figcaption>月报 · PTA 原版大字版</figcaption>
+              </figure>
+            </div>
+          </div>
+          </section>
+          <section id="results">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/results-validation.webp" width="26"/><span class="heading-copy">05 / 测试与交付</span></h2>
+            <p>针对研报海报生成过程中出现的品种识别失败、PDF 特殊字符、原文缺失及文字溢出等问题，持续调整文档解析规则及渲染逻辑。</p>
+            <ul>
+            <li><strong>周报</strong> 五个板块的 29 个配置项均通过品种及栏目识别检查。</li>
+            <li><strong>月报</strong> 11 月的 33 张可编辑新版 SVG 均通过重新渲染及文件解析检查。</li>
+            <li><strong>动态排版</strong> 加长文案后，卡片及画布高度能够自动调整。</li>
+            <li><strong>半年报</strong> 28 份结构化文案均可生成对应的模板参数。</li>
+            </ul>
+            <p>批量生成后，分别检查 SVG 和 PNG 文件是否完整输出，并核对文字、字号及版式。</p>
+            <p>完成周报海报的批量生成与交付，并编写工具使用文档，涵盖文件组织、运行命令、文案修改及重新出图流程。</p>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../commodity-volatility-alerts/index.html">上一个项目 · 商品期货波动预警</a><a class="project-action" href="../nyc-collisions/index.html">下一个项目 · 纽约市交通事故大数据分析</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

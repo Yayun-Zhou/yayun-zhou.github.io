@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A TCP-based multiplayer chat application with integrated online games.">
+  <link rel="icon" href="../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>Multiplayer Chat and Games | Yayun Zhou</title>
+  <meta property="og:title" content="Multiplayer Chat and Games | Yayun Zhou">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="A TCP-based multiplayer chat application with integrated online games.">
+  <meta property="og:image" content="../../assets/illustrations/multiplayer-chat-arcade.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../home-art-kit.css">
+  <link rel="stylesheet" href="../../projects.css?v=2e02e8e527">
+  <script src="../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/multiplayer-chat-and-games/index.html">
+  <script src="../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study multiplayer-chat-and-games-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="true">Projects</a>
+        <a href="../../about.html">About Me</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../skills.html">Skills</a>
+        <a href="../../contact.html">Contact</a>
+        <a class="language-switch" href="../../zh/projects/multiplayer-chat-and-games/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">Projects Almanac</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Network Programming · Python Desktop Application</p>
+            <h1 id="case-title">Multiplayer Chat and Games</h1>
+            <p class="lede">A TCP-based multiplayer chat application with integrated online games.</p>
+            <p class="multiplayer-affiliation">NYU Shanghai · Spring 2024 · Two-person Course Project</p>
+            <ul aria-label="Tools and methods" class="tags"><li>Python</li><li>TCP Socket</li><li>select</li><li>Tkinter</li><li>JSON</li><li>Pickle</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../assets/illustrations/multiplayer-chat-arcade.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="3" class="case-metrics paper case-facts">
+          <div class="case-metric"><dt>Network transport</dt><dd>TCP</dd></div>
+          <div class="case-metric"><dt>Tic-Tac-Toe modes</dt><dd>3</dd></div>
+          <div class="case-metric"><dt>Mini-games</dt><dd>2</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="Case study sections">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Overview</span></a>
+          <a href="#communication"><img alt="" height="26" src="../../assets/case-nav/pipeline.webp" width="26"/><span>Group Messaging and Network Communication</span></a>
+          <a href="#online-game"><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/><span>Online Multiplayer Tic-Tac-Toe</span></a>
+          <a href="#local-games"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Local Games and Searchable Chat History</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Project Resources</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">Overview</span></h2>
+            <p>A desktop chat and gaming application built by extending a Python networking framework provided in the Introduction to Computer and Data Science course.</p>
+            <p>The application integrates group messaging, persistent and searchable chat history, and mini-games within a single Tkinter client.</p>
+            <p>My work focused on online game development, client state management, and integrating Tic-Tac-Toe and Snake into the chat interface.</p>
+
+          </section>
+          <section id="communication">
+            <h2><img alt="" height="26" src="../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">01 / Group Messaging and Network Communication</span></h2>
+            <h3>Client–Server Architecture</h3>
+            <p>A Tkinter graphical interface replaces frequently used command-line operations with shortcut buttons for viewing online users, establishing chat connections, searching messages, and launching games.</p>
+            <p>Clients communicate with the server through TCP sockets. The server uses <code>select()</code> to monitor multiple connections and maintains mappings between usernames, sockets, and chat groups.</p>
+            <p>Users can establish new conversations or join existing groups. The server forwards group messages to other members of the current conversation.</p>
+            <figure class="multiplayer-project-figure">
+  <a href="../../assets/illustrations/multiplayer-chat-and-games/architecture-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/architecture-en.svg" alt="Client–server architecture" width="1200" height="700" loading="lazy" decoding="async"></a>
+  <figcaption>Client–server architecture</figcaption>
+            </figure>
+            <h3>Message Protocol</h3>
+            <p>TCP provides a continuous byte stream, so the receiver needs a way to identify message boundaries.</p>
+            <p>The application uses a length-prefixed protocol, placing a five-character ASCII length header before each JSON message. The receiver reads the header before retrieving the corresponding message body.</p>
+            <p>An <code>action</code> field distinguishes chat messages, history queries, and game events, allowing different operations to share the same network connection.</p>
+            <div class="multiplayer-screens" id="application-screenshots">
+            <figure class="multiplayer-screenshot"><a href="../../assets/illustrations/multiplayer-chat-and-games/course-toolbar.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/course-toolbar.webp" alt="Chat shortcuts" width="618" height="129" loading="lazy" decoding="async"></a><figcaption>Chat shortcuts</figcaption></figure>
+            <figure class="multiplayer-screenshot"><a href="../../assets/illustrations/multiplayer-chat-and-games/course-login.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/course-login.webp" alt="Login and registration" width="585" height="481" loading="lazy" decoding="async"></a><figcaption>Login and registration</figcaption></figure>
+            <figure class="multiplayer-screenshot"><a href="../../assets/illustrations/multiplayer-chat-and-games/course-game-modes.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/course-game-modes.webp" alt="Tic-Tac-Toe mode menu" width="489" height="523" loading="lazy" decoding="async"></a><figcaption>Tic-Tac-Toe mode menu</figcaption></figure>
+            </div>
+          </section>
+          <section id="online-game">
+            <h2><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">02 / Online Multiplayer Tic-Tac-Toe</span></h2>
+            <h3>Entering a Game from Chat</h3>
+            <p>Online Tic-Tac-Toe reuses an existing chat connection without requiring a separate game server.</p>
+            <p>When online mode is selected, the client sends a game request. The server identifies the connected player pair and assigns player seats, while both clients create their own game boards.</p>
+            <h3 id="move-transmission">Move Transmission</h3>
+            <p>When a player selects a square, the client packages its row and column coordinates into a <code>play_ttt</code> message and sends it through the TCP connection. The server forwards the coordinates to the paired client, which updates its local board.</p>
+            <p><strong>Player A makes a move → Server relays coordinates → Player B updates the board</strong></p>
+            <p>Each client maintains its own board state and handles occupied squares, turn order, and win or draw detection. The server manages player pairing and message forwarding.</p>
+            <figure class="multiplayer-project-figure">
+  <a href="../../assets/illustrations/multiplayer-chat-and-games/game-flow-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/game-flow-en.svg" alt="Online Tic-Tac-Toe move relay" width="1200" height="700" loading="lazy" decoding="async"></a>
+  <figcaption>Online Tic-Tac-Toe move relay</figcaption>
+            </figure>
+            <figure class="multiplayer-project-figure">
+  <a href="../../assets/illustrations/multiplayer-chat-and-games/online-boards-reconstruction.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/online-boards-reconstruction.webp" alt="Online Tic-Tac-Toe boards · Interface reconstruction" width="1988" height="950" loading="lazy" decoding="async"></a>
+  <figcaption>Online Tic-Tac-Toe boards · Interface reconstruction</figcaption>
+            </figure>
+            <h3 id="client-state-management">Client State Management</h3>
+            <p>A state machine manages transitions between idle, chatting, and gameplay.</p>
+            <p>During an online game, the client handles seat assignments and move events. Exiting the game returns the client to the chat state while preserving the existing network connection.</p>
+            <figure class="multiplayer-project-figure">
+  <a href="../../assets/illustrations/multiplayer-chat-and-games/state-machine-en.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/state-machine-en.svg" alt="Client state transitions" width="1200" height="700" loading="lazy" decoding="async"></a>
+  <figcaption>Client state transitions</figcaption>
+            </figure>
+          </section>
+          <section id="local-games">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">03 / Local Games and Searchable Chat History</span></h2>
+            <h3>Tic-Tac-Toe</h3>
+            <ul>
+            <li><strong>Single Player</strong> A rule-based opponent prioritizes winning moves, blocks immediate threats, and otherwise selects an available square.</li>
+            <li><strong>Local Multiplayer</strong> Two players alternate turns on the same board.</li>
+            <li><strong>Online Multiplayer</strong> Two connected clients exchange moves through the server.</li>
+            </ul>
+            <h3>Snake</h3>
+            <p>A separate game window supports keyboard controls, food generation, snake growth, score tracking, and collision detection.</p>
+            <figure class="multiplayer-project-figure multiplayer-snake-figure">
+  <a href="../../assets/illustrations/multiplayer-chat-and-games/snake-reconstruction.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/multiplayer-chat-and-games/snake-reconstruction.webp" alt="Snake · Interface reconstruction" width="1132" height="1228" loading="lazy" decoding="async"></a>
+  <figcaption>Snake · Interface reconstruction</figcaption>
+            </figure>
+            <h3 id="history">Chat History Search</h3>
+            <p>An inverted index maps keywords to the positions of messages containing those words, allowing users to retrieve matching messages without scanning the entire conversation history.</p>
+            <p>On a normal disconnection, the server serializes the user's history index into a local file using Python Pickle. Saved indexes are loaded when the user reconnects.</p>
+            <p>The application also supports retrieving Shakespeare's sonnets by number.</p>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">Project Resources</span></h2>
+            <ul>
+            <li><a href="https://github.com/Yayun-Zhou/chat-system">GitHub — Source Code</a></li>
+            <li><a href="#communication">Network Architecture — Client–Server Communication</a></li>
+            <li><a href="#move-transmission">Online Game Workflow — Multiplayer Message Flow</a></li>
+            <li><a href="#application-screenshots">Application Screenshots — User Interface</a></li>
+            </ul>
+          </section>
+          <nav class="case-sequence" aria-label="Project navigation"><a class="project-action" href="../sunflower-oil-research-handbook/index.html">Previous project · Sunflower Oil Research Handbook</a></nav>
+          <a class="project-action" data-directory href="../index.html">Back to projects</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a class="style-choice" href="../../../../index.html?lang=en">Switch style</a><a href="#main">Back to top</a></div></footer>
+</body>
+</html>

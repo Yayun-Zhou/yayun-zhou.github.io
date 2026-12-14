@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于数学建模的网球球员表现评价与比赛动量分析。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>网球比赛动量建模｜周雅芸</title>
+  <meta property="og:title" content="网球比赛动量建模｜周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="基于数学建模的网球球员表现评价与比赛动量分析。">
+  <meta property="og:image" content="../../../assets/illustrations/tennis-momentum.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/tennis-momentum-modeling/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study tennis-momentum-modeling-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/tennis-momentum-modeling/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">数学建模 · 统计分析 · 机器学习</p>
+            <h1 id="case-title">网球比赛动量建模</h1>
+            <p class="lede">Quantifying the Invisible：量化网球比赛中的动量变化</p>
+            <p class="tennis-affiliation">2024 Mathematical Contest in Modeling · Problem C · 三人团队项目</p>
+            <ul aria-label="技术与方法" class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>imbalanced-learn</li><li>NetworkX</li><li>Matplotlib</li><li>Seaborn</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/tennis-momentum.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="6" class="case-metrics paper tennis-metrics">
+          <div class="case-metric"><dt>比赛</dt><dd>37</dd></div>
+          <div class="case-metric"><dt>逐分记录</dt><dd>8,488</dd></div>
+          <div class="case-metric"><dt>原始字段</dt><dd>46</dd></div>
+          <div class="case-metric"><dt>表现指标</dt><dd>7</dd></div>
+          <div class="case-metric"><dt>转折特征</dt><dd>16</dd></div>
+          <div class="case-metric"><dt>论文页数</dt><dd>25</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目概览</span></a>
+          <a href="#data"><img alt="" height="26" src="../../../assets/case-nav/problem.webp" width="26"/><span>得分、表现与动量</span></a>
+          <a href="#performance"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>表现评分</span></a>
+          <a href="#transitions"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>比分状态转移</span></a>
+          <a href="#momentum"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>比赛动量</span></a>
+          <a href="#factors"><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span>动量转折与技术指标</span></a>
+          <a href="#applications"><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span>比赛复盘</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span>项目资源</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目概览</span></h2>
+            <p>2023 年温网男单决赛中，德约科维奇轻松赢下首盘，阿尔卡拉斯却在第二盘抢七获胜后逐渐扭转比赛走势，最终夺得冠军。</p>
+            <p>这种比赛优势的转移通常被称为 Momentum（动量）。尽管这一概念在体育比赛中被广泛使用，却没有统一的数学定义，也很难直接通过比分衡量。</p>
+            <p>本项目基于温网及美网的逐分比赛数据，从球员技术表现出发，建立动量评价指标，分析比赛中的优势延续与反转，并探索动量转折与技术表现之间的关系。</p>
+
+          </section>
+          <section id="data">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/problem.webp" width="26"/><span class="heading-copy">01 / 得分、表现与动量</span></h2>
+            <p>通过 Ace 直接赢得一分，与依靠对手双误赢得一分，在比分上的结果相同，但反映的球员技术表现并不相同。</p>
+            <p>同样，一名球员虽然暂时处于比分领先的位置，却可能已经在最近几分中逐渐失去优势。</p>
+            <p><strong>Success — 得分结果</strong></p>
+            <p>球员是否赢得当前一分。</p>
+            <p><strong>Performance — 球员表现</strong></p>
+            <p>结合发球、接发球、制胜球、破发和失误等技术事件，评价球员在当前一分中的表现。</p>
+            <p><strong>Momentum — 比赛动量</strong></p>
+            <p>根据连续多分的表现，衡量双方相对优势的积累与变化。</p>
+            <figure class="tennis-figure">
+  <a href="../../../assets/illustrations/tennis-momentum-modeling/concepts-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/tennis-momentum-modeling/concepts-zh.svg" alt="得分、表现与动量的关系" width="1200" height="700" loading="lazy" decoding="async"></a>
+  <figcaption>得分、表现与动量的关系</figcaption>
+            </figure>
+            <p>研究使用以下三组比赛数据。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>数据集</th>
+            <th style="text-align: right;">比赛数量</th>
+            <th style="text-align: right;">原始逐分记录</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>2023 男子温网</td>
+            <td style="text-align: right;">31</td>
+            <td style="text-align: right;">7,284</td>
+            </tr>
+            <tr>
+            <td>2023 女子温网</td>
+            <td style="text-align: right;">3</td>
+            <td style="text-align: right;">461</td>
+            </tr>
+            <tr>
+            <td>美网硬地比赛</td>
+            <td style="text-align: right;">3</td>
+            <td style="text-align: right;">743</td>
+            </tr>
+            <tr>
+            <td>合计</td>
+            <td style="text-align: right;">37</td>
+            <td style="text-align: right;">8,488</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>男子温网数据用于主要建模实验，女子温网和美网硬地比赛用于进一步研究模型在不同比赛条件下的表现。</p>
+            <figure class="tennis-figure">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/pipeline-zh.svg" rel="noopener" target="_blank"><img alt="网球动量建模流程" decoding="async" height="700" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/pipeline-zh.svg" width="1200"/></a>
+            <figcaption>网球动量建模流程</figcaption>
+            </figure>
+          </section>
+          <section id="performance">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">02 / 球员表现评价：EWM-TOPSIS</span></h2>
+            <h3>评价指标设计</h3>
+            <p>为了区分不同技术行为，将每一分比赛记录展开为双方各自的表现记录，并选取七项评价指标。收益型指标包括发球赢分、接发赢分、Ace、制胜球及破发成功。成本型指标包括双误及非受迫性失误。</p>
+            <p>发球赢分与接发赢分分别作为独立指标，以考虑网球比赛中的发球优势。</p>
+            <h3>熵权法与 TOPSIS</h3>
+            <p>不同比赛中的技术事件分布存在差异，因此采用 Entropy Weight Method（熵权法），根据每场比赛的数据分布计算指标权重。</p>
+            <p>随后使用 TOPSIS（逼近理想解排序法），对指标进行归一化及加权，计算每条球员表现记录与正、负理想解之间的距离。</p>
+            <p><strong>S = D⁻ / (D⁺ + D⁻)</strong></p>
+            <p>其中 D⁺ 表示与正理想解的距离，D⁻ 表示与负理想解的距离。综合评分将各项技术事件转换为双方逐分表现曲线。</p>
+            <figure class="tennis-figure">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/ewm-topsis-zh.svg" rel="noopener" target="_blank"><img alt="熵权法与 TOPSIS 表现评分" decoding="async" height="700" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/ewm-topsis-zh.svg" width="1200"/></a>
+            <figcaption>熵权法与 TOPSIS 表现评分</figcaption>
+            </figure>
+            <h3>接发赢分与发球赢分的评价差异</h3>
+            <p>以 2023 年温网 Alcaraz 对 Jarry 的比赛为例，七项指标的熵权计算结果如下。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>评价指标</th>
+            <th style="text-align: right;">权重</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Ace</td>
+            <td style="text-align: right;">18.20%</td>
+            </tr>
+            <tr>
+            <td>双误</td>
+            <td style="text-align: right;">16.59%</td>
+            </tr>
+            <tr>
+            <td>破发成功</td>
+            <td style="text-align: right;">14.88%</td>
+            </tr>
+            <tr>
+            <td>非受迫性失误</td>
+            <td style="text-align: right;">14.76%</td>
+            </tr>
+            <tr>
+            <td>制胜球</td>
+            <td style="text-align: right;">13.89%</td>
+            </tr>
+            <tr>
+            <td>接发赢分</td>
+            <td style="text-align: right;">12.92%</td>
+            </tr>
+            <tr>
+            <td>发球赢分</td>
+            <td style="text-align: right;">8.76%</td>
+            </tr>
+            </tbody>
+            </table>
+            <figure class="tennis-figure">
+  <a href="../../../assets/illustrations/tennis-momentum-modeling/entropy-weights-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/tennis-momentum-modeling/entropy-weights-zh.svg" alt="Alcaraz 对 Jarry · 七项指标的熵权" width="1200" height="700" loading="lazy" decoding="async"></a>
+  <figcaption>Alcaraz 对 Jarry · 七项指标的熵权</figcaption>
+            </figure>
+            <p>在这场比赛中，接发赢分的权重约为发球赢分的 1.47 倍。Ace 获得最高权重，双误则是权重最高的负向指标。</p>
+            <p>逐分表现曲线显示，破发、Ace 和制胜球对应明显的表现分数上升，而双误和非受迫性失误则对应分数下降。表现评分由此区分了不同技术事件对同一分的贡献。</p>
+            <figure class="tennis-figure" id="point-performance">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/paper-fig02.webp" rel="noopener" target="_blank"><img alt="逐分表现 · Alcaraz 对 Jarry" decoding="async" height="390" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/paper-fig02.webp" width="1189"/></a>
+            <figcaption>逐分表现 · Alcaraz 对 Jarry</figcaption>
+            </figure>
+            <figure class="tennis-figure">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/paper-fig03.webp" rel="noopener" target="_blank"><img alt="关键技术事件的局部表现" decoding="async" height="495" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/paper-fig03.webp" width="1489"/></a>
+            <figcaption>关键技术事件的局部表现</figcaption>
+            </figure>
+          </section>
+          <section id="transitions">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">03 / 比分状态转移：Markov Chain</span></h2>
+            <h3>比分走势建模</h3>
+            <p>将比分状态表示为有向图中的节点，将比分变化表示为节点之间的有向边。</p>
+            <p>通过 Markov Chain（马尔可夫链）分析局与局、盘与盘之间的状态转移，根据观测次数计算经验转移概率。</p>
+            <p><strong>P(i → j) = N(i → j) / Σ N(i → k)</strong></p>
+            <p>将路径上各次转移的概率相乘，可以估计一条完整比分路径在模型下的概率。</p>
+            <figure class="tennis-figure" id="score-transition-graph">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/paper-fig04.webp" rel="noopener" target="_blank"><img alt="盘内局比分状态转移" decoding="async" height="843" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/paper-fig04.webp" width="2020"/></a>
+            <figcaption>盘内局比分状态转移</figcaption>
+            </figure>
+            <h3>优势的延续与反转</h3>
+            <table>
+            <thead>
+            <tr>
+            <th>当前比分</th>
+            <th>后续比分</th>
+            <th style="text-align: right;">经验转移概率</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>局比分 6–5</td>
+            <td>6–6</td>
+            <td style="text-align: right;">77.3%</td>
+            </tr>
+            <tr>
+            <td>局比分 6–5</td>
+            <td>7–5</td>
+            <td style="text-align: right;">22.7%</td>
+            </tr>
+            <tr>
+            <td>局比分 5–1</td>
+            <td>6–1</td>
+            <td style="text-align: right;">71.4%</td>
+            </tr>
+            <tr>
+            <td>局比分 5–1</td>
+            <td>5–2</td>
+            <td style="text-align: right;">28.6%</td>
+            </tr>
+            <tr>
+            <td>盘比分 0–2</td>
+            <td>0–3</td>
+            <td style="text-align: right;">87.5%</td>
+            </tr>
+            <tr>
+            <td>盘比分 0–2</td>
+            <td>1–2</td>
+            <td style="text-align: right;">12.5%</td>
+            </tr>
+            </tbody>
+            </table>
+            <figure class="tennis-figure">
+  <a href="../../../assets/illustrations/tennis-momentum-modeling/score-transitions-zh.svg" target="_blank" rel="noopener"><img src="../../../assets/illustrations/tennis-momentum-modeling/score-transitions-zh.svg" alt="三组比分转移的经验概率" width="1200" height="700" loading="lazy" decoding="async"></a>
+  <figcaption>三组比分转移的经验概率</figcaption>
+            </figure>
+            <p>在比赛样本中，局比分达到 6–5 时更常出现比分追平。局比分达到 5–1 或盘比分达到 0–2 时，领先方更常直接结束该盘或整场比赛。</p>
+            <p>优势也可能反转。相邻两盘的比分显示，一名球员大比分赢下一盘后，下一盘仍可能以较大分差落败。</p>
+            <p>球员实力、发球顺序及计分规则也会影响转移概率。这些概率描述样本中的比分走势，无法单独验证心理动量的作用。</p>
+          </section>
+          <section id="momentum">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">04 / 比赛动量的数学定义</span></h2>
+            <h3>六分滚动窗口</h3>
+            <p>单分表现描述某一次得分、击球或失误，比赛动量则关注连续多分中双方表现的变化。</p>
+            <p>首先计算每一分双方球员的表现分差。</p>
+            <p><strong>ΔP(t) = P₁(t) − P₂(t)</strong></p>
+            <p>随后对最近六分的表现分差求和。</p>
+            <p><strong>M(t) = Σ ΔP(t − i)，i = 0, ..., 5</strong></p>
+            <p>比赛开始不足六分时，使用已经发生的各分进行累计。六分大致相当于样本中一局比赛的平均长度，因此被选为滚动窗口的大小。</p>
+            <ul>
+            <li><strong>M(t) &gt; 0</strong> 表示近期表现偏向球员 1。</li>
+            <li><strong>M(t) &lt; 0</strong> 表示近期表现偏向球员 2。</li>
+            <li><strong>M(t) = 0</strong> 表示窗口内双方表现分差相抵。</li>
+            </ul>
+            <p>从几何角度看，动量可以理解为滑动窗口内两条表现曲线之间的有符号面积在逐分数据上的离散计算。</p>
+            <figure class="tennis-figure">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/momentum-zh.svg" rel="noopener" target="_blank"><img alt="六分滚动动量 · 计算示例" decoding="async" height="700" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/momentum-zh.svg" width="1200"/></a>
+            <figcaption>六分滚动动量 · 计算示例</figcaption>
+            </figure>
+            <h3>动量曲线与比赛得分</h3>
+            <p>以 Frances Tiafoe 对 Grigor Dimitrov 的温网比赛为例，将逐分表现、滚动动量及累计得分差放在同一时间轴上进行比较。</p>
+            <p>三项指标的整体走势具有一定一致性，但局部变化并不完全相同。在分析区间中，Player 2 虽然偶尔出现失误和丢分，但整体表现及得分占优，动量曲线也更多地偏向 Player 2。</p>
+            <p>滚动动量可以呈现连续多分中相对优势的积累与变化，减少单次技术事件对比赛走势分析的影响。当动量曲线的符号变化时，将其标记为动量转折，用于后续相关性分析和分类实验。</p>
+            <figure class="tennis-figure" id="match-trajectories">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/paper-fig07.webp" rel="noopener" target="_blank"><img alt="逐分表现、滚动动量与得分 · Tiafoe 对 Dimitrov" decoding="async" height="1578" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/paper-fig07.webp" width="1978"/></a>
+            <figcaption>逐分表现、滚动动量与得分 · Tiafoe 对 Dimitrov</figcaption>
+            </figure>
+          </section>
+          <section id="factors">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">05 / 动量转折与技术指标</span></h2>
+            <h3>哪些因素与动量转折有关？</h3>
+            <p>通过 Pearson、Spearman 和 Kendall 相关性分析研究各项比赛特征与动量转折之间的关系，并根据 Pearson 显著性检验筛选出 16 项指标。其中 10 项呈正相关，6 项呈负相关。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>正相关指标</th>
+            <th>负相关指标</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>球员及对手的 Ace</td>
+            <td>跑动距离</td>
+            </tr>
+            <tr>
+            <td>局内累计 Ace</td>
+            <td>回合击球次数</td>
+            </tr>
+            <tr>
+            <td>球员及对手的制胜球</td>
+            <td>错失破发机会</td>
+            </tr>
+            <tr>
+            <td>局内累计制胜球</td>
+            <td>局内累计双误</td>
+            </tr>
+            <tr>
+            <td>球员及对手的双误</td>
+            <td>上网</td>
+            </tr>
+            <tr>
+            <td>非受迫性失误</td>
+            <td>上网得分</td>
+            </tr>
+            <tr>
+            <td>盘内累计非受迫性失误</td>
+            <td></td>
+            </tr>
+            </tbody>
+            </table>
+            <p>Ace、制胜球与双误代表不同的技术表现，却都与动量转折呈正相关。球员自身与对手的技术表现均与转折事件有关。</p>
+            <p>这些相关性描述动量是否发生转折，转折方向需要单独分析。部分指标本身也参与了动量计算，因此不足以作为独立的预测依据。</p>
+            <figure class="tennis-figure">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/paper-fig08.webp" rel="noopener" target="_blank"><img alt="候选特征的 Pearson 相关系数与 p 值" decoding="async" height="1042" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/paper-fig08.webp" width="2250"/></a>
+            <figcaption>候选特征的 Pearson 相关系数与 p 值</figcaption>
+            </figure>
+            <h3 id="classification">Random Forest 分类实验</h3>
+            <p>将动量转折识别转化为二分类问题。男子温网数据经过筛选后，共包含 6,940 条建模记录，其中转折样本为 1,100 条，占约 15.9%。</p>
+            <p>针对类别不平衡问题，采用 StandardScaler、SMOTE 和 Random Forest 进行分类实验。</p>
+            <ul>
+            <li>16 项输入特征</li>
+            <li>5,552 条训练记录</li>
+            <li>1,388 条测试记录</li>
+            <li>500 棵决策树</li>
+            </ul>
+            <p>论文给出的 SMOTE 目标是让转折类与非转折类达到 1:4。下方逐分评估使用 Notebook 中的采样设置。</p>
+            <p>除男子温网外，模型还应用于女子温网及美网硬地比赛，并开展了基于 Alcaraz 个人比赛数据的建模实验。</p>
+            <h3 id="evaluation">模型评估</h3>
+            <p>动量转折样本相对少见。逐分评估将模型准确率与多数类基线比较，同时报告平衡准确率，即两类召回率的平均值。</p>
+            <table>
+            <thead>
+            <tr>
+            <th>数据集</th>
+            <th style="text-align: right;">随机森林准确率</th>
+            <th style="text-align: right;">多数类基线</th>
+            <th style="text-align: right;">平衡准确率</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>男子温网</td>
+            <td style="text-align: right;">81.05%</td>
+            <td style="text-align: right;">84.44%</td>
+            <td style="text-align: right;">52.72%</td>
+            </tr>
+            <tr>
+            <td>女子温网</td>
+            <td style="text-align: right;">80.67%</td>
+            <td style="text-align: right;">84.44%</td>
+            <td style="text-align: right;">51.26%</td>
+            </tr>
+            <tr>
+            <td>美网硬地</td>
+            <td style="text-align: right;">81.01%</td>
+            <td style="text-align: right;">84.15%</td>
+            <td style="text-align: right;">54.08%</td>
+            </tr>
+            </tbody>
+            </table>
+            <figure class="tennis-figure">
+            <a href="../../../assets/illustrations/tennis-momentum-modeling/evaluation-zh.svg" rel="noopener" target="_blank"><img alt="随机森林与多数类基线的逐分准确率" decoding="async" height="700" loading="lazy" src="../../../assets/illustrations/tennis-momentum-modeling/evaluation-zh.svg" width="1200"/></a>
+            <figcaption>随机森林与多数类基线的逐分准确率</figcaption>
+            </figure>
+            <p>模型识别出部分转折事件，但在三组数据上的整体准确率均低于多数类基线。</p>
+            <p>当前动量指标使用整场比赛的数据计算权重及评价参照点，主要适用于赛后分析。进一步研究实时预测，需要采用预测时点之前的数据，并按完整比赛划分训练集与测试集。</p>
+          </section>
+          <section id="applications">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">06 / 从建模结果到比赛复盘</span></h2>
+            <p>将球员表现、动量曲线和技术事件结合，可以从比分之外的角度分析比赛过程。</p>
+            <h3>体能管理</h3>
+            <p>结合跑动距离和回合长度分析不同比赛阶段的体能消耗，关注长时间比赛中的体力分配。</p>
+            <h3>技术分析</h3>
+            <p>重点复盘 Ace、制胜球、双误及破发机会等技术事件，观察这些事件与双方相对表现变化之间的关系。</p>
+            <h3>心理调整</h3>
+            <p>关注比赛优势发生明显变化的阶段，在领先时保持专注，在连续失误或落后时及时调整比赛状态。</p>
+            <p>研究成果汇总为一篇 25 页数学建模论文，并附有一封面向网球教练的建议信，为比赛复盘与训练策略提供量化分析的参考。</p>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">项目资源</span></h2>
+            <ul>
+            
+            
+            <li><a href="#point-performance">Performance Analysis — 球员逐分表现</a></li>
+            <li><a href="#score-transition-graph">Score Transition Graph — 比分状态转移图</a></li>
+            <li><a href="#match-trajectories">Momentum Analysis — 比赛动量曲线</a></li>
+            
+            </ul>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../gmail-llm-business-case/index.html">上一个项目 · GooDay · Gmail 智能邮件助手方案</a><a class="project-action" href="../futures-fund-flow-reports/index.html">下一个项目 · 期货资金流量及存量分析</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

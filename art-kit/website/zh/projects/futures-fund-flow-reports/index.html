@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="整合国内期货行情与海外持仓数据，处理历史数据拼接及不同来源的观测时点差异，支持资金流量及持仓研究周报的定期更新。">
+  <link rel="icon" href="../../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>期货资金流量及存量分析｜周雅芸</title>
+  <meta property="og:title" content="期货资金流量及存量分析｜周雅芸">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="整合国内期货行情与海外持仓数据，处理历史数据拼接及不同来源的观测时点差异，支持资金流量及持仓研究周报的定期更新。">
+  <meta property="og:image" content="../../../assets/illustrations/futures-fund-flows-v2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../../home-art-kit.css">
+  <link rel="stylesheet" href="../../../projects.css?v=2e02e8e527">
+  <script src="../../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="en" href="../../../projects/futures-fund-flow-reports/index.html">
+  <script src="../../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../../garden-design.css?v=98f498268">
+</head>
+<body class="home inner-page project-page case-study futures-fund-flow-reports-case">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">我的作品集</span></a>
+      <nav aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../index.html" aria-current="true">项目</a>
+        <a href="../../about.html">关于我</a>
+        <a href="../../experience.html">经历</a>
+        <a href="../../skills.html">技能</a>
+        <a href="../../contact.html">联系</a>
+        <a class="language-switch" href="../../../projects/futures-fund-flow-reports/index.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">项目图鉴</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">金融数据处理 · 商品市场研究</p>
+            <h1 id="case-title">期货资金流量及存量分析</h1>
+            <p class="lede">从市场行情与持仓数据到资金分析周报</p>
+            <p class="case-placement">建信期货研究发展部 | 量化编程实习 | Fall 2026</p>
+            <ul class="tags" aria-label="技术与方法"><li>Financial Data</li><li>Wind</li><li>CFTC</li><li>Data Validation</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../../assets/illustrations/futures-fund-flows-v2.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="4" class="case-metrics paper case-facts">
+          <div class="case-metric"><dt>套周度处理流程</dt><dd>2</dd></div>
+          <div class="case-metric"><dt>个国内期货历史数据日期</dt><dd>714</dd></div>
+          <div class="case-metric"><dt>组海外持仓及行情数据</dt><dd>12</dd></div>
+          <div class="case-metric"><dt>两类报告输出</dt><dd>Excel 与 Word</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="案例章节">
+          <a href="#overview" aria-current="location"><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span>项目概览</span></a>
+          <a href="#workflow"><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span>国内与海外数据</span></a>
+          <a href="#problem"><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span>更新与历史拼接</span></a>
+          <a href="#decisions"><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span>指标校验</span></a>
+          <a href="#results"><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span>批处理与交付</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img src="../../../assets/case-nav/overview.webp" alt="" width="26" height="26"><span class="heading-copy">项目概览</span></h2>
+            <p>期货市场的资金变化与持仓结构是研究员观察市场活跃程度、资金配置及参与者行为的重要参考。</p>
+            <p>项目涉及国内期货资金流量及存量周报、CFTC 持仓分析周报两套业务流程。通过定期更新行情及持仓数据、拼接历史序列、核对指标口径并执行批处理，为研究员提供持续更新的市场研究资料。</p>
+            <p>实习期间主要负责两套既有流程的数据更新、运行维护、历史数据处理及报告复核。</p>
+            <p><strong>技术与数据来源</strong></p>
+            <p>Wind · CFTC · Excel · Word · Batch Processing · Data Validation</p>
+          </section>
+          <section id="workflow">
+            <h2><img src="../../../assets/case-nav/pipeline.webp" alt="" width="26" height="26"><span class="heading-copy">01 / 国内期货与海外持仓分析</span></h2>
+            <h4>国内期货资金流量及存量</h4>
+            <p>基于 Wind 日频期货行情及历史工作簿，定期更新国内商品期货相关数据，整理各期资金流量及存量指标。</p>
+            <p>历史数据覆盖 2023 年 12 月 1 日至 2026 年 11 月 13 日，共包含 714 个数据日期。</p>
+            <p>通过连续的历史序列与最新一期数据，支持研究员观察不同时间段的资金变化及市场结构。</p>
+            <h4>CFTC 持仓分析</h4>
+            <p>海外市场分析流程使用美国商品期货交易委员会（Commodity Futures Trading Commission，CFTC）公布的持仓数据及对应市场行情。</p>
+            <p>通过处理 12 组海外持仓与行情数据，整理市场参与者的持仓变化，为研究员观察海外期货市场提供参考。</p>
+            <p>两套周报分别采用各自的数据来源、统计口径及历史序列，而不是直接将国内资金数据与海外持仓数据合并为同一指标。</p>
+          </section>
+          <section id="problem">
+            <h2><img src="../../../assets/case-nav/problem.webp" alt="" width="26" height="26"><span class="heading-copy">02 / 金融数据更新与历史拼接</span></h2>
+            <h4>保持历史数据连续性</h4>
+            <p>每次更新不仅需要读取最新一期数据，还需要将其与已有历史工作簿进行拼接。</p>
+            <p>数据处理过程中重点检查：</p>
+            <ul>
+            <li>新旧数据的时间边界是否正确。</li>
+            <li>相同观测日期是否出现重复记录。</li>
+            <li>最新一期数据是否完整。</li>
+            <li>新增数据的字段及统计口径是否与历史数据一致。</li>
+            </ul>
+            <p>通过核对历史数据与当期输入，避免重复更新、日期遗漏或错误覆盖影响后续统计结果。</p>
+            <h4>处理不同数据源的时间差异</h4>
+            <p>期货行情与持仓数据并不一定同步更新。</p>
+            <p>例如，在 2026 年 11 月 16 日的一次报告更新中，海外行情数据已更新至 11 月 16 日，而相关 CFTC 持仓数据仅更新至 11 月 3 日。</p>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/futures-fund-flow-reports/observation-dates-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/futures-fund-flow-reports/observation-dates-zh.svg" width="1200" height="700" alt="2026 年 11 月观测时间轴，行情数据截至 11 月 16 日，CFTC 持仓截至 11 月 3 日，相差 13 天" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>如果直接将两类数据统一标记为报告日期，就可能使读者误认为持仓与行情来自同一个观测时点。</p>
+            <p>因此，两类数据分别保留各自的实际观测日期，在报告生成及审核过程中独立核对。</p>
+            <p>当必要数据尚未更新时，跳过相应出稿任务，避免将旧期数据作为最新一期结果交付。</p>
+          </section>
+          <section id="decisions">
+            <h2><img src="../../../assets/case-nav/technical-choices.webp" alt="" width="26" height="26"><span class="heading-copy">03 / 资金流量与持仓存量校验</span></h2>
+            <p>资金流量与存量指标反映市场的不同特征。</p>
+            <div class="copy-table-scroll" tabindex="0" role="region" aria-label="可横向滚动表格"><table>
+            <thead>
+            <tr>
+            <th>指标</th>
+            <th>分析含义</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>资金流量</td>
+            <td>观察一定期间内资金规模的变化</td>
+            </tr>
+            <tr>
+            <td>资金存量</td>
+            <td>观察特定时点的资金规模</td>
+            </tr>
+            <tr>
+            <td>持仓存量</td>
+            <td>观察特定时点尚未平仓的合约或持仓规模</td>
+            </tr>
+            <tr>
+            <td>持仓变化</td>
+            <td>观察不同统计时点之间的持仓增减</td>
+            </tr>
+            </tbody>
+            </table></div>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/futures-fund-flow-reports/flow-vs-stock-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/futures-fund-flow-reports/flow-vs-stock-zh.svg" width="1200" height="700" alt="模拟数据示意，三个观测时点的存量为 100、130 和 115，两段期间的变化量分别为增加 30 和减少 15" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>由于这些指标的统计单位、计算口径及时间含义不同，报告审核时需要分别核对对应的数据字段。</p>
+            <p>从原始输入到 Excel 计算结果，再到最终 Word 报告，逐步检查观测日期、指标名称、数值及变化方向，确保报告内容与对应的数据来源一致。</p>
+            <p>这种校验方式尤其适用于包含多个工作表、历史数据序列及不同报告模板的金融数据处理任务。</p>
+          </section>
+          <section id="results">
+            <h2><img src="../../../assets/case-nav/results-validation.webp" alt="" width="26" height="26"><span class="heading-copy">04 / 周度批处理与报告交付</span></h2>
+            <p>两套周报采用独立的批处理流程，分别更新国内期货及海外持仓研究资料。</p>
+            <p><strong>处理流程</strong></p>
+            <p>行情与持仓数据更新 → 数据时效检查 → 历史序列拼接 → 指标计算与核对 → 批处理 → Excel / Word 报告 → 人工审核</p>
+            <figure class="case-chart">
+              <a href="../../../assets/illustrations/futures-fund-flow-reports/fund-flow-pipeline-zh.svg" target="_blank" rel="noopener">
+                <img src="../../../assets/illustrations/futures-fund-flow-reports/fund-flow-pipeline-zh.svg" width="1200" height="700" alt="国内 Wind 行情和海外 CFTC 持仓分别更新、校验与批处理，各自生成 Excel 和 Word 周报" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <p>Excel 用于组织历史数据、计算结果及相关图表，Word 用于汇总当期研究内容。</p>
+            <p>国内期货周报的输出包括 17 个 Excel 工作表及包含六个表格的 Word 报告。</p>
+            <p>实习期间持续维护两套周度流程，根据当期数据更新情况完成报告生成与复核，并在数据尚未满足更新条件时调整出稿安排。</p>
+            <p>项目服务于期货研究中的日常市场跟踪，为资金变化、持仓结构及商品市场分析提供定期更新的数据支持。</p>
+          </section>
+          <nav class="case-sequence" aria-label="项目导航"><a class="project-action" href="../tennis-momentum-modeling/index.html">上一个项目 · 网球比赛动量建模</a><a class="project-action" href="../sunflower-oil-research-handbook/index.html">下一个项目 · 葵花籽油投研手册</a></nav>
+          <a class="project-action" data-directory href="../index.html">返回项目目录</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>周雅芸</span><a class="style-choice" href="../../../../../index.html?lang=zh">换风格</a><a href="#main">返回顶部</a></div></footer>
+</body>
+</html>

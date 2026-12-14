@@ -1,130 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected software, AI, and data engineering projects by Yayun Zhou.">
-  <link rel="icon" href="assets/art-kit/sunflower.webp" type="image/webp">
-  <title>Yayun Zhou | Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home-art-kit.css">
-  <script src="garden.js" defer></script>
-  <link rel="alternate" hreflang="zh-CN" href="zh/index.html">
-  <script src="language-switch.js" defer></script>
-  <link rel="stylesheet" href="portfolio-palette.css">
-  <link rel="stylesheet" href="home-showcase.css">
-  <script src="home-showcase.js" defer></script>
-  <link rel="stylesheet" href="garden-design.css">
-  <link rel="preload" as="image" href="assets/art-kit/daytime-backyard-v03.webp" fetchpriority="high">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="周雅芸的个人作品集。挑一个喜欢的画风，看看我的项目和经历。">
+  <title>周雅芸的个人网站 · Yayun Zhou</title>
+  <meta property="og:title" content="周雅芸的个人网站 · Yayun Zhou">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="周雅芸的个人作品集。挑一个喜欢的画风，看看我的项目和经历。">
+  <meta property="og:image" content="art-kit/website/assets/art-kit/daytime-backyard-v03.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="art-kit/website/assets/art-kit/sunflower.webp">
+  <link rel="stylesheet" href="portfolio/entry.css?v=6682bb8946">
+  <script src="portfolio/entry.js?v=80b30f5482" defer></script>
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-current="page"><span class="brand-label">My Portfolio</span></a>
-      <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="projects/index.html">Projects</a>
-        <a href="about.html">About Me</a>
-        <a href="experience.html">Experience</a>
-        <a href="skills.html">Skills</a>
-        <a href="contact.html">Contact</a>
-        <a class="language-switch" href="zh/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
-      </nav>
-    </div>
+<body>
+  <header>
+    <svg class="signature" role="img" aria-label="Yayun Zhou" viewBox="0 0 172 54" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-5 86 27)">
+        <path d="M2 14Q10 -1 10 12C10 31 17 22 25 6C19 28 7 51 3 43C-1 35 21 26 26 21M36 20C31 15 21 29 26 29Q29 29 36 19Q31 32 39 27L46 20Q40 38 55 19C51 34 41 52 37 44C35 38 50 32 60 20Q54 37 69 19C64 34 73 26 78 19L75 28Q88 11 85 23T97 21"/>
+        <path d="M100 12Q113 6 129 8L97 33Q114 24 131 31M103 20L122 18M127 28C130 16 145 -2 144 6C143 11 135 19 130 23Q144 12 137 24Q135 32 145 21M151 19C148 15 140 28 146 28C150 28 154 20 151 19Q155 23 160 19C153 32 159 29 166 19Q161 30 170 24"/>
+        <path d="M60 37Q104 30 159 37" stroke-width="1.2"/>
+      </g>
+    </svg>
+    <nav aria-label="偏好设置">
+      <button id="sound" type="button" aria-pressed="false" aria-label="开启打字音效并重播" title="开启打字音效并重播">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="off" d="M16.5 10l5 5m0-5-5 5"/>
+          <path class="on" d="M16 8.7q3 3.3 0 6.6M19 5.5q6 6.5 0 13"/>
+        </svg>
+      </button>
+      <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+    </nav>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="intro">
-      <img class="hero-art" src="assets/art-kit/daytime-backyard-v03.webp" width="1671" height="941" alt="" fetchpriority="high">
-      <button class="garden-sun" type="button" aria-label="Tap the sun" aria-controls="garden-story"><img src="assets/garden-sun.webp" alt="" width="160" height="160"></button>
-      <div class="garden-cast" aria-label="Interactive garden">
-        <button class="plant sunflower" type="button" aria-controls="garden-story" aria-label="Collect sunshine from the sunflower"><img src="assets/art-kit/sunflower-hero.webp" alt="Smiling sunflower" width="618" height="665"></button>
-        <a class="plant peashooter" href="projects/index.html" aria-label="Browse the project collection"><img src="assets/art-kit/peashooter-hero.webp" alt="Green pea shooter" width="603" height="578"></a>
-        <button class="plant walnut" type="button" aria-label="Tap the walnut to check on the garden guard"><img src="assets/art-kit/walnut-hero.webp" alt="" width="526" height="576"></button>
-        <output class="sun-counter" role="status"></output>
-      </div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">NYU Shanghai · Computer Science · Mathematics</p>
-          <h1 id="intro">Hi, I’m Yayun.<br><span>Welcome to my <em>backyard.</em></span></h1>
-          <p class="lede">I build software and evaluate AI agents.</p>
-          <div class="actions">
-            <a class="button primary" href="#projects">Explore Projects</a>
-            <a class="button secondary" href="contact.html#resume">Resume</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <dialog class="garden-story" id="garden-story" aria-labelledby="garden-story-title">
-      <p class="garden-story-kicker">Backyard surprise</p>
-      <h2 id="garden-story-title">2009–2026, still defending this backyard.</h2>
-      <p>I started playing Plants vs. Zombies in kindergarten. I never imagined that more than a decade later, I’d study computer science and turn my own website into a backyard.</p>
-      <form method="dialog">
-        <button class="button" autofocus>Back to the garden</button>
-      </form>
-    </dialog>
-
-    <div class="garden-plaza">
-      <section class="projects" id="projects" aria-labelledby="featured">
-        <div class="wrap">
-          <div class="section-heading">
-            <img class="featured-mark" src="assets/art-kit/sprout.webp" alt="" width="144" height="127">
-            <div><h2 id="featured">Featured Projects</h2></div>
-            <a class="case-entry all-projects" href="projects/index.html">View all projects</a>
-          </div>
-          <div class="featured-shelf" data-featured-shelf>
-            <div class="featured-choices" role="group" aria-label="Select a featured project" hidden>
-              <button type="button" aria-controls="featured-work0"><img src="assets/illustrations/nyc-collision-taxi.webp" alt=""><span>NYC Crashes</span></button>
-              <button type="button" aria-controls="featured-work1"><img src="assets/illustrations/gemma-agent-lab.webp" alt=""><span>Gemma Agent</span></button>
-              <button type="button" aria-controls="featured-work2"><img src="assets/illustrations/futures-print-workshop.webp" alt=""><span>Poster Automation</span></button>
-            </div>
-            <div class="featured-details" aria-label="Featured project details">
-              <article class="featured-folio" id="featured-work0"><img src="assets/illustrations/nyc-collision-taxi.webp" alt="A yellow taxi passes a New York intersection beside a collision heat map."><div><h3>Fewer crashes. Safer streets?</h3><p>From 2013 to 2025, recorded crashes fell <b>58%</b>, yet deaths per 1,000 crashes rose <b>82%</b>. I used 2.25 million records to compare the hours with the most crashes and the most deaths.</p><ul class="tags" aria-label="Topics"><li>Scala</li><li>Spark</li><li>Hive</li></ul><a href="projects/nyc-collisions/index.html#results">Explore the findings →</a></div></article>
-              <article class="featured-folio" id="featured-work1"><img src="assets/illustrations/gemma-agent-lab.webp" alt="An inventor and robots diagnose, repair, and test code in a workshop."><div><h3>Gemma 4 Autonomous Coding Agent</h3><p>Built a coding agent and ran 100+ experiments and diagnostics.</p><ul class="tags" aria-label="Topics"><li>Python</li><li>Gemma 4</li><li>ADK</li><li>vLLM</li><li>AI Agents</li></ul><a href="projects/gemma-developer-agent/index.html">See the experiment →</a></div></article>
-              <article class="featured-folio" id="featured-work2"><img src="assets/illustrations/futures-print-workshop.webp" alt="A print shop turns research reports into illustrated charts and posters."><div><h3>Futures Research Poster Automation</h3><p>Automated document processing and poster generation for futures research reports.</p><ul class="tags" aria-label="Topics"><li>Python</li><li>DeepSeek API</li><li>Document Processing</li><li>SVG</li></ul><a href="projects/futures-research-automation/index.html">See the workflow →</a></div></article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="garden-links">
-        <nav class="wrap stones" aria-label="Garden shortcuts">
-          <a href="about.html">
-            <div class="tombstone-motion">
-              <img class="tombstone-art" src="assets/illustrations/tombstone-about-v4.webp" width="236" height="199" alt="">
-              <span>About Me</span>
-            </div>
-          </a>
-          <a href="projects/index.html">
-            <div class="tombstone-motion">
-              <img class="tombstone-art" src="assets/illustrations/tombstone-projects-v4.webp" width="223" height="198" alt="">
-              <span>Projects</span>
-            </div>
-          </a>
-          <a href="experience.html">
-            <div class="tombstone-motion">
-              <img class="tombstone-art" src="assets/illustrations/tombstone-experience-v4.webp" width="235" height="201" alt="">
-              <span>Experience</span>
-            </div>
-          </a>
-          <a href="skills.html">
-            <div class="tombstone-motion">
-              <img class="tombstone-art" src="assets/illustrations/tombstone-skills-v4.webp" width="229" height="197" alt="">
-              <span>Skills</span>
-            </div>
-          </a>
-          <a href="contact.html">
-            <div class="tombstone-motion">
-              <img class="tombstone-art" src="assets/illustrations/tombstone-contact-v4.webp" width="243" height="196" alt="">
-              <span>Contact</span>
-            </div>
-          </a>
-        </nav>
-      </div>
+  <main>
+    <div class="intro">
+      <h1><span data-line>您好呀！我是</span><span class="name" data-line>周雅芸</span><span data-line>。</span><svg class="rays" viewBox="0 0 48 52" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M5 25Q6 12 12 4M18 32Q27 19 37 16M23 43Q36 39 43 42" stroke-width="4.5"/></svg></h1>
+      <p><span data-line>我的个人网站写完了，但还有一道选择题没做出来。</span><br><span class="question" data-line>下面这三版，我实在选不出最喜欢的。</span><span class="ask" data-line>您来挑吧！</span><span class="face" data-line>(｡•ᴗ•｡)</span></p>
     </div>
-
+    <div class="editions">
+      <a class="print garden" id="garden" href="art-kit/website/zh/index.html">
+        <div class="scene" aria-hidden="true">
+          <img class="wide" src="art-kit/website/assets/art-kit/daytime-backyard-v03.webp" alt="">
+          <img class="sunflower" src="art-kit/website/assets/art-kit/sunflower-hero.webp" alt="">
+          <img class="pea" src="art-kit/website/assets/art-kit/peashooter-hero.webp" alt="">
+          <img class="sun" src="art-kit/website/assets/garden-sun.webp" alt="">
+        </div>
+        <div class="caption">
+          <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M16 28C16 20 14 15 8 12M15 20Q18 14 23 11"/><path d="M15 18C6 20 4 14 3 8Q15 8 15 18ZM17 16Q17 5 29 4Q28 17 17 16Z" fill="#a8ca83"/><path d="M8 28Q15 26 23 28"/></svg>
+          <span>植物大战僵尸</span>
+          <svg class="arrow" aria-hidden="true"><use href="#forward"/></svg>
+        </div>
+      </a>
+      <a class="print book" id="book" href="最新版/Between-Two-Cities/index.html?lang=zh">
+        <div class="scene" aria-hidden="true">
+          <img class="wide" src="最新版/Between-Two-Cities/images/study/shanghai.webp" alt="">
+          <svg class="plane" viewBox="0 0 64 64"><path fill="#fff6d6" d="M7 25L56 13L36 52L28 32Z"/><path fill="#e9a86e" d="M20 41L22 29L56 13L29 33L36 52L26 36Z"/></svg>
+        </div>
+        <div class="caption">
+          <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true" fill="#d9e3ee" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M16 9Q11 5 3 6L3 24Q11 23 16 27Q21 23 29 24V6Q21 5 16 9V27"/><path d="M7 12L12 13M7 17L12 18M20 13L25 12M20 18L25 17" stroke-width="1.55"/></svg>
+          <span>绘本风</span>
+          <svg class="arrow" aria-hidden="true"><use href="#forward"/></svg>
+        </div>
+      </a>
+      <a class="print pixel" id="pixel" href="最新版/Afterglow/index.html?lang=zh">
+        <div class="scene" aria-hidden="true">
+          <img class="wide" src="最新版/Afterglow/images/game-shop/shanghai-dusk.png" alt="">
+          <img class="heart" src="最新版/Afterglow/images/game-shop/heart.svg" alt="">
+        </div>
+        <div class="caption">
+          <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M10 9H22Q27 9 28 14L30 23Q29 28 25 25L21 21H11L7 25Q3 28 2 23L4 14Q5 9 10 9Z" fill="#efd2ca"/><path d="M10 12v6M7 15h6M21 16h.2M24 13h.2" stroke-width="2.4"/>
+          </svg>
+          <span>像素风</span>
+          <svg class="arrow" aria-hidden="true"><use href="#forward"/></svg>
+        </div>
+      </a>
+    </div>
   </main>
-  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a href="#main">Back to top</a></div></footer>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="forward" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M2 13Q12 12 26 12M17 4Q20 8 27 12L18 20"/></symbol></svg>
 </body>
 </html>

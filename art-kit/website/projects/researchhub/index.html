@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A relational database application for academic literature discovery, citation browsing, and research organization.">
+  <link rel="icon" href="../../assets/art-kit/sunflower.webp" type="image/webp">
+  <title>ResearchHub | Yayun Zhou</title>
+  <meta property="og:title" content="ResearchHub | Yayun Zhou">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="A relational database application for academic literature discovery, citation browsing, and research organization.">
+  <meta property="og:image" content="../../assets/illustrations/researchhub-library.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../styles.css?v=35470fd3de">
+  <link rel="stylesheet" href="../../home-art-kit.css">
+  <link rel="stylesheet" href="../../projects.css?v=2e02e8e527">
+  <script src="../../case-study.js" defer></script>
+  <link rel="alternate" hreflang="zh-CN" href="../../zh/projects/researchhub/index.html">
+  <script src="../../language-switch.js?v=77a71a2511" defer></script>
+  <link rel="stylesheet" href="../../portfolio-palette.css">
+  <link rel="stylesheet" href="../../garden-design.css">
+</head>
+<body class="home inner-page project-page case-study researchhub-case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html"><span class="brand-label">My Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html" aria-current="true">Projects</a>
+        <a href="../../about.html">About Me</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../skills.html">Skills</a>
+        <a href="../../contact.html">Contact</a>
+        <a class="language-switch" href="../../zh/projects/researchhub/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="wrap">
+        <a class="case-back" data-directory href="../index.html">Projects Almanac</a>
+        <div class="case-intro">
+          <div>
+            <p class="eyebrow">Relational Database Design · Web Application Development</p>
+            <h1 id="case-title">ResearchHub</h1>
+            <p class="lede">Connecting Academic Literature, Citations, and Personal Research</p>
+            <p class="rh-org">NYU · Fall 2025 · Three-person Course Project</p>
+            <ul class="tags" aria-label="Technology stack"><li>PHP</li><li>PDO</li><li>MySQL</li><li>SQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>XAMPP</li></ul>
+          </div>
+          <figure class="case-cover paper">
+            <img src="../../assets/illustrations/researchhub-library.webp" width="1199" height="675" alt="">
+          </figure>
+        </div>
+        <dl data-columns="6" class="case-metrics paper rh-metrics">
+          <div class="case-metric"><dt>Application tables</dt><dd>13</dd></div>
+          <div class="case-metric"><dt>Audit log table</dt><dd>1</dd></div>
+          <div class="case-metric"><dt>Citation queries</dt><dd>Two-way</dd></div>
+          <div class="case-metric"><dt>SQL search</dt><dd>Multi-criteria</dd></div>
+          <div class="case-metric"><dt>Document ingestion</dt><dd>Atomic</dd></div>
+          <div class="case-metric"><dt>Access control</dt><dd>Two layers</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="case-content">
+      <div class="wrap case-grid">
+        <nav class="case-menu" aria-label="Case study sections">
+          <a href="#overview" aria-current="location"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Overview</span></a>
+          <a href="#schema"><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/><span>Relational Database Design</span></a>
+          <a href="#workflow"><img alt="" height="26" src="../../assets/case-nav/pipeline.webp" width="26"/><span>Transactional Document Ingestion and Review</span></a>
+          <a href="#search"><img alt="" height="26" src="../../assets/case-nav/results-validation.webp" width="26"/><span>Multi-table SQL Search</span></a>
+          <a href="#research"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Personal Research Organization</span></a>
+          <a href="#access"><img alt="" height="26" src="../../assets/case-nav/problem.webp" width="26"/><span>Access Control and Database Auditing</span></a>
+          <a href="#resources"><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span>Project Resources</span></a>
+        </nav>
+        <article class="case-sections paper">
+          <section id="overview">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">Overview</span></h2>
+            <p>ResearchHub is a web application that combines academic literature discovery, citation browsing, personal collections, and research notes.</p>
+            <p>Its relational database connects publications, authors, affiliations, sources, tags, and citations, allowing users to explore related research and organize their reading materials within a single platform.</p>
+            <p>Developed for NYU's Introduction to Databases course, my work focused on relational schema design and administrative workflows, alongside contributions to document ingestion, citation relationships, and search functionality.</p>
+          </section>
+          <section id="schema">
+            <h2><img alt="" height="26" src="../../assets/case-nav/technical-choices.webp" width="26"/><span class="heading-copy">01 / Relational Database Design</span></h2>
+            <p>The schema is organized around the <code>Document</code> entity, with third normal form (3NF) as a design objective to reduce redundant storage and update inconsistencies.</p>
+            <table>
+            <thead>
+            <tr>
+            <th>Data Domain</th>
+            <th>Tables</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Publications and Sources</td>
+            <td>Document, Source</td>
+            </tr>
+            <tr>
+            <td>Users, Authors, and Affiliations</td>
+            <td>User, Author, Affiliation</td>
+            </tr>
+            <tr>
+            <td>Author and Tag Associations</td>
+            <td>DocumentAuthor, DocumentTag, Tag</td>
+            </tr>
+            <tr>
+            <td>Citations</td>
+            <td>Citation</td>
+            </tr>
+            <tr>
+            <td>Personal Research Materials</td>
+            <td>Collection, CollectionDocument, Notes, Comment</td>
+            </tr>
+            <tr>
+            <td>Auditing</td>
+            <td>action_log</td>
+            </tr>
+            </tbody>
+            </table>
+            <figure class="rh-figure"><a href="../../assets/illustrations/researchhub/schema-en-chat.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/schema-en-chat.svg" alt="Core database relationships" width="1000" height="650" loading="lazy" decoding="async"></a><figcaption>Core database relationships</figcaption></figure>
+            <figure class="rh-figure" id="course-erd"><a href="../../assets/illustrations/researchhub/course-erd.png" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/course-erd.png" alt="Full ER diagram from the course materials" width="2048" height="1069" loading="lazy" decoding="async"></a><figcaption>Full ER diagram from the course materials</figcaption></figure>
+            <h3>Many-to-many Relationships</h3>
+            <p>Publications may have multiple authors and tags, and each author or tag may be associated with multiple publications. The <code>DocumentAuthor</code> and <code>DocumentTag</code> junction tables represent these relationships. Composite primary keys prevent duplicate associations.</p>
+            <p>Authors and platform users are modeled separately, so publications can reference authors who do not have ResearchHub accounts. Affiliations and publication sources are also stored independently for reuse across related records.</p>
+            <h3>Citation Relationships</h3>
+            <p>The <code>Citation</code> table contains two foreign keys to <code>Document</code>, one for the citing publication and one for the cited publication. A citation has a direction and can include a page number or context.</p>
+            <p>If Document A cites Document B on page 32, the database stores a single A → B relationship. A's <strong>References</strong> section shows B, and B's <strong>Cited By</strong> section shows A. Both views query the same record.</p>
+            <figure class="rh-figure"><a href="../../assets/illustrations/researchhub/citation-en-chat.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/citation-en-chat.svg" alt="Two query directions for one citation record" width="1000" height="470" loading="lazy" decoding="async"></a><figcaption>Two query directions for one citation record</figcaption></figure>
+            <div class="rh-screens">
+            <figure class="rh-figure">
+  <a href="../../assets/illustrations/researchhub/02-document-detail.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/02-document-detail.webp" alt="Document details" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>Document details</figcaption>
+            </figure>
+            <figure class="rh-figure">
+  <a href="../../assets/illustrations/researchhub/03-cited-by.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/03-cited-by.webp" alt="Cited by" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>Cited by</figcaption>
+            </figure>
+            </div>
+          </section>
+          <section id="workflow">
+            <h2><img alt="" height="26" src="../../assets/case-nav/pipeline.webp" width="26"/><span class="heading-copy">02 / Transactional Document Ingestion and Review</span></h2>
+            <h3>Administrative Document Entry</h3>
+            <p>Administrators enter metadata such as titles, abstracts, publication years, ISBNs, links, and research fields. They associate the publication with authors, sources, tags, and references. Existing authors and tags can be reused or new ones created through management forms.</p>
+            <p>The operation spans several related tables. PDO handles the writes in a single transaction.</p>
+            <ol>
+            <li>Validate administrator access and required fields.</li>
+            <li>Begin a database transaction.</li>
+            <li>Insert the <code>Document</code> record and retrieve its generated ID.</li>
+            <li>Insert author, tag, and citation relationships.</li>
+            <li>Commit after all operations succeed.</li>
+            </ol>
+            <p>If an exception occurs, the transaction rolls back to prevent partial records. Key constraints and <code>INSERT IGNORE</code> handle duplicate association rows.</p>
+            <figure class="rh-figure">
+  <a href="../../assets/illustrations/researchhub/04-document-ingestion.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/04-document-ingestion.webp" alt="Administrator document entry" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>Administrator document entry</figcaption>
+            </figure>
+            <h3>Document Review and Duplicate Checks</h3>
+            <p>New publications receive a <strong>Pending</strong> status. They become searchable by regular users after an administrator approves them.</p>
+            <ul>
+            <li><strong>Candidate search</strong> Finds already indexed publications with similar titles for manual comparison.</li>
+            <li><strong>Approval validation</strong> The <code>sp_review_document</code> stored procedure locks the target record within a transaction and checks for an already approved publication with the same title.</li>
+            </ul>
+            <p>The stored procedure centralizes approval checks and status updates.</p>
+            <div class="rh-screens">
+            <figure class="rh-figure">
+  <a href="../../assets/illustrations/researchhub/05-review-queue.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/05-review-queue.webp" alt="Pending review queue" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>Pending review queue</figcaption>
+            </figure>
+            <figure class="rh-figure">
+  <a href="../../assets/illustrations/researchhub/06-duplicate-check.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/06-duplicate-check.webp" alt="Duplicate title check" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>Duplicate title check</figcaption>
+            </figure>
+            </div>
+            <figure class="rh-figure"><a href="../../assets/illustrations/researchhub/review-en-chat.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/review-en-chat.svg" alt="Approval and rejection paths in document review" width="1000" height="530" loading="lazy" decoding="async"></a><figcaption>Approval and rejection paths in document review</figcaption></figure>
+          </section>
+          <section id="search">
+            <h2><img alt="" height="26" src="../../assets/case-nav/results-validation.webp" width="26"/><span class="heading-copy">03 / Multi-table SQL Search</span></h2>
+            <h3>Cross-table Keyword Search</h3>
+            <p>Keyword searches match titles, abstracts, research fields, author names, tags, and publication sources. The query starts with <code>Document</code>, uses six <code>LEFT JOIN</code> operations to retrieve associated information, and matches keywords using <code>LIKE</code>.</p>
+            <figure class="rh-figure" id="application-screenshots">
+  <a href="../../assets/illustrations/researchhub/01-advanced-search.webp" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/01-advanced-search.webp" alt="Advanced search and results" width="1920" height="1067" loading="lazy" decoding="async"></a>
+  <figcaption>Advanced search and results</figcaption>
+            </figure>
+            <h3>Handling Duplicate Join Results</h3>
+            <p>A document with two authors and two tags produces four intermediate rows. Counting these rows directly can repeat author names or tags and inflate citation counts.</p>
+            <p>The query groups results by document ID, uses <code>GROUP_CONCAT(DISTINCT ...)</code> to combine unique author names and tags in the matched rows, and uses <code>COUNT(DISTINCT ...)</code> to count citation records. Each publication appears once in the results.</p>
+            <figure class="rh-figure"><a href="../../assets/illustrations/researchhub/join-en-chat.svg" target="_blank" rel="noopener"><img src="../../assets/illustrations/researchhub/join-en-chat.svg" alt="Multi-table JOIN and distinct aggregation example" width="1000" height="660" loading="lazy" decoding="async"></a><figcaption>Two authors and two tags yield four intermediate rows, then one grouped document.</figcaption></figure>
+            <h3>Advanced Search and Relevance Ranking</h3>
+            <p>Advanced search supports combinations of title or abstract keywords, authors, tags, and publication year ranges. Users can sort by year, title, or a relevance score based on field-specific weights.</p>
+            <table>
+            <thead>
+            <tr>
+            <th>Matching Field</th>
+            <th style="text-align: right;">Weight</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Title</td>
+            <td style="text-align: right;">3</td>
+            </tr>
+            <tr>
+            <td>Abstract</td>
+            <td style="text-align: right;">2</td>
+            </tr>
+            <tr>
+            <td>Author</td>
+            <td style="text-align: right;">2</td>
+            </tr>
+            <tr>
+            <td>Tag</td>
+            <td style="text-align: right;">1</td>
+            </tr>
+            </tbody>
+            </table>
+          </section>
+          <section id="research">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">04 / Personal Research Organization</span></h2>
+            <h3>Research Collections</h3>
+            <p>The <code>CollectionDocument</code> junction table lets a publication appear in multiple collections and prevents duplicate membership within the same collection. Users can add documents to an existing collection or create a collection and add a document in a single transaction.</p>
+            <h3>Notes and Comments</h3>
+            <p>Reading notes are associated with both users and publications and can reference specific pages. Users can make notes and collections public or private. Publication detail pages bring together bibliographic metadata, authors, tags, citations, notes, and comments.</p>
+            <h3>Research Dashboard</h3>
+            <p>The dashboard summarizes the user's notes, comments, and collections. SQL <code>UNION</code> counts each interacted-with publication once. <code>UNION ALL</code> merges note, comment, and collection events into a feed showing the five most recent entries.</p>
+          </section>
+          <section id="access">
+            <h2><img alt="" height="26" src="../../assets/case-nav/problem.webp" width="26"/><span class="heading-copy">05 / Access Control and Database Auditing</span></h2>
+            <h3>Role-based Access</h3>
+            <table>
+            <thead>
+            <tr>
+            <th>Function</th>
+            <th>Regular User</th>
+            <th>Administrator</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Search approved publications</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Manage personal collections and notes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Insert publications and citations</td>
+            <td>—</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Manage authors, tags, and sources</td>
+            <td>—</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Review publications</td>
+            <td>—</td>
+            <td>Yes</td>
+            </tr>
+            </tbody>
+            </table>
+            <p>The PHP application checks session roles before granting access to pages and operations and selects the corresponding PDO connection. SQL <code>GRANT</code> statements define which tables each database account can read or modify.</p>
+            <h3>Database Triggers and Audit Logs</h3>
+            <p>Selected write operations use database triggers to check roles or record ownership. The <code>action_log</code> table records covered changes, including the acting user, role, affected table, operation, target record, and timestamp. Application checks, database privileges, transactions, and triggers work together to protect data integrity.</p>
+          </section>
+          <section id="resources">
+            <h2><img alt="" height="26" src="../../assets/case-nav/overview.webp" width="26"/><span class="heading-copy">Project Resources</span></h2>
+            <ul>
+            <li><a href="https://github.com/Yayun-Zhou/ResearchHub">GitHub — Source Code</a></li>
+            <li><a href="#course-erd">Entity Relationship Diagram — Relational Database Model</a></li>
+            <li><a href="https://github.com/Yayun-Zhou/ResearchHub/tree/HEAD/Database">SQL Implementation — Schema, Stored Procedures, and Access Control</a></li>
+            <li><a href="#application-screenshots">Application Screenshots — User and Administrator Interfaces</a></li>
+            
+            </ul>
+          </section>
+          <nav class="case-sequence" aria-label="Project navigation"><a class="project-action" href="../multilevel-parking-system/index.html">Previous project · Parking Lot Management System</a><a class="project-action" href="../pokemon-image-autoencoder/index.html">Next project · Pokémon Image Autoencoder</a></nav>
+          <a class="project-action" data-directory href="../index.html">Back to projects</a>
+        </article>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Yayun Zhou</span><a class="style-choice" href="../../../../index.html?lang=en">Switch style</a><a href="#main">Back to top</a></div></footer>
+</body>
+</html>
