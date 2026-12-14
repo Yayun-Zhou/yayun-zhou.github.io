@@ -360,6 +360,7 @@ window.afDesk=function(mount,host){
   return ['github','linkedin'].includes(k)?external(k,'d-icon',title):act(k,'d-icon',title)
  }).join('')
  const targets=['',tr('Enter the computer','进入电脑'),tr('Headphones · switch music','耳机 · 开关音乐'),tr('Envelope · new email','信封 · 写邮件'),'LinkedIn','GitHub',tr('Pet the corgi','摸摸柯基'),tr('Backpack · résumé','背包 · 简历'),tr('Desk lamp','开关台灯'),tr('Switch cities','切换城市'),tr('Books · about me','书 · 关于我')]
+ const phone=(country,display)=>`<a class="d-phone" href="tel:${display.replace(/[^+0-9]/g,'')}" aria-label="${tr('Call','拨打手机')} ${country} ${display}">${country?'<small>'+country+'</small>':art('phone')}<span dir="ltr">${display}</span></a>`
  const copy=tr('Copy email','复制邮箱')
  root.innerHTML=`<div class="d-stage">
  <div class="d-world">
@@ -388,7 +389,7 @@ window.afDesk=function(mount,host){
       <a href="mailto:${mail}" aria-label="${label('mail')} · ${mail}">${art('mail')}<span>${mail}</span></a>
       ${act('copy','d-copy',art('copy')+'<span>'+tr('Copy','复制')+'</span>',copy)}
     </span>
-    <a class="d-phone" href="tel:+8613167153386" aria-label="${tr('Call','拨打手机')} +86 131 6715 3386">${art('phone')}<span dir="ltr">+86 131 6715 3386</span></a>
+    <span class="d-numbers">${tr(phone('U.S.','+1 646-418-9750'),'')}${phone(tr('China',''),'+86 131 6715 3386')}</span>
    </div>
    <div class="d-direct">${external('github','',art('github')+'GitHub')}${external('linkedin','',art('linkedin')+'LinkedIn')}<button class='quick-cv' data-atlas='resume'>${art('resume')}${label('resume')}</button></div>
    <div class="d-toggles">${act('city','d-city','',targets[9])}${act('computer','d-mode','',targets[1])}</div>

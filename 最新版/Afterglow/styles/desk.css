@@ -173,3 +173,27 @@
   #chapters .d-strip .d-address {font-size:13px}
   #chapters .d-strip .d-address a .d-glyph {display:none}
 }
+
+#chapters .d-strip .d-numbers {display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 1.25em}
+#chapters .d-strip .d-phone small {color:#efbf86;font-family:var(--ui);font-size:.9em}
+#chapters .d-strip .d-numbers:has(a+a) {font:600 clamp(14px,1.04vw,19px)/1.3 var(--ui)}
+@media(min-width:1081px) and (max-width:1660px) {
+  #chapters .d-strip:has(.d-numbers a+a) {column-gap:1.6vw;font-size:clamp(14px,1.08vw,18px)}
+  #chapters .d-strip:has(.d-numbers a+a) > div {gap:1.25vw}
+  #chapters .d-strip .d-numbers:has(a+a) {column-gap:1em}
+  #chapters .d-strip:has(.d-numbers a+a) .d-address {column-gap:1em}
+}
+@media(max-width:710px){
+  #chapters .d-strip .d-address:has(.d-phone+.d-phone) {justify-content:center}
+  #chapters .d-strip .d-numbers:has(a+a) {width:100%;justify-content:center;column-gap:1.5em}
+  #chapters .d-strip .d-address:has(.d-phone+.d-phone) .d-copy span {display:inline}
+}
+@media(max-width:430px){
+  #chapters .d-strip .d-numbers:has(a+a) {font-size:13px;justify-content:space-between;column-gap:.4em}
+  #chapters .d-strip .d-numbers .d-phone {gap:.3em}
+}
+
+@media(max-width:380px) {
+  #chapters .d-strip .d-numbers:has(a+a) {justify-content:space-around;column-gap:8px}
+  #chapters .d-strip .d-numbers:has(a+a) .d-phone {flex-direction:column;gap:3px;padding-block:4px}
+}

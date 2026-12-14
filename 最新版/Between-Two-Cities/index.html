@@ -270,7 +270,7 @@ html.atlas-on{overflow:hidden;scroll-snap-type:none}
   #article .refs.chapter-extra{margin:-.55rem 0 1.5rem;font-size:.99rem}
   @media print{#article .chapter-extra{display:none!important}}
   </style>
-<link rel="stylesheet" href="voyage.css?v=20261215-call">
+<link rel="stylesheet" href="voyage.css?v=0291fc57ab">
 <script src="about-interests.js?copy=4"></script>
 <link rel="stylesheet" href="../../portfolio/scenes.css?v=9a03a7093">
 </head>
@@ -383,7 +383,11 @@ const heading=(a,b,c,d)=>'<h2 id="sheetTitle">'+t(a,b)+'</h2><div class="byline"
 const cross=(name,en,cn)=>'<button data-open="'+name+'">'+t(en,cn)+'</button>';
 const onward=(n,en,cn)=>'<div class="after"><button data-to="'+n+'">'+t(en,cn)+'</button></div>';
 const email=()=>'<a href="mailto:'+address+'">'+address+'</a>';
-const connections=()=>'<div class="refs">'+email()+'<a href="tel:+8613167153386" dir="ltr" style="white-space:nowrap">+86 131 6715 3386</a>'+ext(repo,'GitHub')+ext('https://www.linkedin.com/in/yayun-zhou-04a3362a4','LinkedIn')+'</div>';
+const phoneLinks=()=>{
+  const line=(region,number)=>'<a class="call" dir="ltr" href="tel:'+number.replace(/[^+0-9]/g,'')+'">'+(region?'<small>'+region+'</small> ':'')+number+'</a>';
+  return (zh?'':line('U.S.','+1 646-418-9750'))+line(zh?'':'China','+86 131 6715 3386');
+};
+const connections=()=>'<div class="refs">'+email()+phoneLinks()+ext(repo,'GitHub')+ext('https://www.linkedin.com/in/yayun-zhou-04a3362a4','LinkedIn')+'</div>';
 const storyCopy = () => edition.pages[+zh];
 const featureCopy = i => storyCopy().featured[i];
 const featureHeading = i => heading(featureCopy(i).title,featureCopy(i).title,works[i].v[+zh].by,works[i].v[+zh].by);
@@ -665,6 +669,6 @@ $('sound').onclick=async()=>{
 
 <script src="../../portfolio/reader.js?v=5926c623a5"></script>
 <script src="garden.js"></script>
-<script src="voyage.js?v=20261215-call"></script>
+<script src="voyage.js?v=f3c0628273"></script>
 </body>
 </html>

@@ -182,10 +182,47 @@
 #resume.contact-resume{display:flex;gap:6px 20px;align-items:center;justify-content:center;flex-wrap:wrap}
 #resume a{display:inline-flex;align-items:center;min-height:40px}
 
-.home.contact-page .contact-channels li.contact-phone:has(a[href^="tel:"]) {order:0}
+
+.home.contact-page .contact-channels .contact-phone:has(a[href^="tel:"]) {order:0}
 .contact-page .contact-phone .contact-link-value {font-variant-numeric:tabular-nums}
-.contact-page .contact-channels .contact-github {grid-column:1/-1}
-.contact-page .contact-github a > span:last-child {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.55rem}
+@media (min-width:961px) {
+  .home.contact-page .letter-copy {padding:14% 16% 8% 17.5%}
+  .home.contact-page .letter-copy > p {font-size:1.03rem;line-height:1.46;margin-right:0}
+  .home.contact-page .contact-channels {max-width:22.8rem;margin-top:.74rem;row-gap:.36rem}
+  .home.contact-page:lang(en) .contact-channels {
+    grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);
+    grid-template-areas:"email github" "us handshake" "cn linkedin";
+  }
+  .home.contact-page:lang(zh-CN) .contact-channels {
+    grid-template-areas:"email cn" "github handshake" "linkedin .";
+  }
+  .contact-channels li:first-child {grid-area:email}
+  .contact-channels .contact-us {grid-area:us}
+  .contact-channels .contact-cn {grid-area:cn}
+  .contact-channels .contact-github {grid-area:github}
+  .contact-channels .contact-handshake {grid-area:handshake}
+  .contact-channels .contact-linkedin {grid-area:linkedin}
+}
 @media (max-width:960px) {
   .home.contact-page .contact-channels li.contact-phone {grid-column:1/-1}
+  .contact-page .contact-github a > span:last-child {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.55rem}
+}
+
+.home.contact-page .contact-channels li.contact-email {
+  display:grid;grid-template-columns:1.7rem max-content 1fr;
+  grid-template-areas:"icon label copy" "icon address address";
+  column-gap:.42rem;align-items:center;justify-items:start;
+}
+.home.contact-page .contact-email {color:var(--portfolio-accent)}
+.contact-page .contact-email .contact-icon {grid-area:icon;width:1.7rem;height:1.7rem}
+.contact-page .contact-email .contact-link-label {grid-area:label}
+.contact-page .contact-email a {grid-area:address;min-height:0}
+.home.contact-page .contact-email .copy-email {grid-area:copy;position:static;min-height:0;margin-left:.25rem}
+@media(max-width:960px) {
+  .home.contact-page .contact-channels li.contact-email {
+    grid-template-columns:1.7rem minmax(0,1fr) auto;row-gap:0;
+    grid-template-areas:"icon label copy" "icon address copy";
+  }
+  .home.contact-page .contact-email .copy-email {min-height:44px;margin-left:0}
+  .contact-page .contact-email a {min-height:24px}
 }

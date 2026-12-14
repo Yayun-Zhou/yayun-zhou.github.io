@@ -290,10 +290,19 @@
   #page-projects{top:35%;width:84%}
 }
 
+
 #world #page-contact .contact-links {gap:0 1.35em}
-#page-contact .contact-links span {display:flex;align-items:center;gap:1.35em}
+#page-contact .contact-links span {display:flex;align-items:center;flex-wrap:wrap;gap:0 1.35em}
 #page-contact .contact-links a {display:inline-flex;align-items:center;min-height:42px;white-space:nowrap}
-#page-contact .contact-links .call {font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.02em}
-@media (max-width:450px) and (orientation:portrait) {
+.call {white-space:nowrap;font-variant-numeric:lining-nums}
+#page-contact .call {font:normal 1.08rem var(--book);color:var(--saffron);text-underline-offset:.26em;letter-spacing:.01em}
+#page-contact .call small {color:var(--paper);font:normal .85rem var(--text);margin-right:.55em}
+#page-contact .numbers:has(a+a) {flex-basis:100%}
+@media(max-aspect-ratio:1/1) {
+  #page-contact .contact-links span {justify-content:center}
+}
+@media(max-width:470px) and (orientation:portrait) {
   #page-contact .contact-links {flex-direction:column}
+  #page-contact .numbers:has(a+a) {display:grid;justify-items:start;gap:0}
+  #page-contact .call small {width:3em;text-align:left}
 }

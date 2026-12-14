@@ -236,7 +236,7 @@ function sendOff(){
  const {contact}=edition.pages[+zh];
  chapters('contact').innerHTML=`<h2>${contact.title}</h2><p>${contact.intro}</p>
  <div class="address"><a href="mailto:${address}">${address}</a><button data-act="copy" id="copyAddress" aria-live="polite">${t('Copy','复制')}</button></div>
- <div class="more contact-links"><a class="story call" href="tel:+8613167153386" dir="ltr" aria-label="${t('Call','拨打手机')} +86 131 6715 3386">+86 131 6715 3386</a><span><a class="story" target="_blank" rel="noopener" href="${repo}">GitHub</a><a class="story" target="_blank" rel="noopener" href="https://www.linkedin.com/in/yayun-zhou-04a3362a4">LinkedIn</a></span></div>`;
+ <div class="more contact-links"><span class="numbers">${phoneLinks()}</span><span><a class="story" target="_blank" rel="noopener" href="${repo}">GitHub</a><a class="story" target="_blank" rel="noopener" href="https://www.linkedin.com/in/yayun-zhou-04a3362a4">LinkedIn</a></span></div>`;
  painting('contact').innerHTML=`<a class="object" aria-label="${t('Plane · email Yayun','飞机 · 给雅芸写信')}" href="mailto:${address}" style="${area(1167,353,213,84)}"></a>`+obj(1365,808,147,78,'data-go="home"',t('Paper plane · back to Shanghai','纸飞机 · 飞回封面'))
 }
 function renderChapters(){library();portrait();journey();studio();sendOff()}
