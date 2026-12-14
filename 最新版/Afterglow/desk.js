@@ -326,6 +326,7 @@ return {resize,render,pick,target,dimensions:()=>[U,V,W,H]}
 
 // Pixel icons shared by the taskbar, contact strip and desktop.
 const sprites={
+ phone:["..####..........",".gwwwg#.........","#gwggg#.........","#ggggg#.........","#ggggg#.........","#gggg#..........",".#ggg#..........",".#gggg#.........","..#gggg#........","...#gggg#..###..","....#gggg##gwg#.",".....#gggggggg#.","......##gggggg#.","........##gggg#.","..........####..","................"],
  mail:['................','................','.##############.','#eeeeeeeeeeeeee#','#b#eeeeeeeeee#b#','#eb#eerrrree#be#','#eeb#rrrrrr#bee#','#eeebrprrrrbeee#','#eee#rrrrrr#eee#','#ee#beerr eeb#ee#'.replace(' ',''),'#e#beeeeeeeeb#e#','##beeeeeeeeeeb##','#bbbbbbbbbbbbbb#','.##############.'],
  github:['.....######.....','...##wwwwww##...','..#wwwwwwwwww#..','.#w##wwwwww##w#.','.#w##########w#.','#ww##########ww#','#w############w#','#w############w#','#ww##########ww#','#www########www#','.#w#ww####wwww#.','.#ww#w####wwww#.','..#ww#####www#..','...##w####w##...','.....######.....'],
  linkedin:['.##############.','#cccccccccccccc#','#cccccccccccccc#','#ccwwcccccccccc#','#ccwwcccccccccc#','#cccccccccccccc#','#ccwwcwwcwwwccc#','#ccwwcwwwwwwwcc#','#ccwwcwwwccwwcc#','#ccwwcwwcccwwcc#','#ccwwcwwcccwwcc#','#ccwwcwwcccwwcc#','#ccwwcwwcccwwcc#','#cccccccccccccc#','.##############.'],
@@ -383,8 +384,11 @@ window.afDesk=function(mount,host){
  </div>
  <div class="d-strip">
    <div class="d-address">
-    <a href="mailto:${mail}" aria-label="${label('mail')} · ${mail}">${art('mail')}<span>${mail}</span></a>
-    ${act('copy','d-copy',art('copy')+'<span>'+tr('Copy','复制')+'</span>',copy)}
+    <span class="d-mail-pair">
+      <a href="mailto:${mail}" aria-label="${label('mail')} · ${mail}">${art('mail')}<span>${mail}</span></a>
+      ${act('copy','d-copy',art('copy')+'<span>'+tr('Copy','复制')+'</span>',copy)}
+    </span>
+    <a class="d-phone" href="tel:+8613167153386" aria-label="${tr('Call','拨打手机')} +86 131 6715 3386">${art('phone')}<span dir="ltr">+86 131 6715 3386</span></a>
    </div>
    <div class="d-direct">${external('github','',art('github')+'GitHub')}${external('linkedin','',art('linkedin')+'LinkedIn')}<button class='quick-cv' data-atlas='resume'>${art('resume')}${label('resume')}</button></div>
    <div class="d-toggles">${act('city','d-city','',targets[9])}${act('computer','d-mode','',targets[1])}</div>

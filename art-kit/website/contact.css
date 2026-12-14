@@ -181,3 +181,11 @@
 
 #resume.contact-resume{display:flex;gap:6px 20px;align-items:center;justify-content:center;flex-wrap:wrap}
 #resume a{display:inline-flex;align-items:center;min-height:40px}
+
+.home.contact-page .contact-channels li.contact-phone:has(a[href^="tel:"]) {order:0}
+.contact-page .contact-phone .contact-link-value {font-variant-numeric:tabular-nums}
+.contact-page .contact-channels .contact-github {grid-column:1/-1}
+.contact-page .contact-github a > span:last-child {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.55rem}
+@media (max-width:960px) {
+  .home.contact-page .contact-channels li.contact-phone {grid-column:1/-1}
+}

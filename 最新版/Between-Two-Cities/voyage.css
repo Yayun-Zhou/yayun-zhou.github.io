@@ -289,3 +289,11 @@
   #page-skills .credentials{margin-block:.25em;line-height:1.4}
   #page-projects{top:35%;width:84%}
 }
+
+#world #page-contact .contact-links {gap:0 1.35em}
+#page-contact .contact-links span {display:flex;align-items:center;gap:1.35em}
+#page-contact .contact-links a {display:inline-flex;align-items:center;min-height:42px;white-space:nowrap}
+#page-contact .contact-links .call {font-style:normal;font-variant-numeric:lining-nums;letter-spacing:.02em}
+@media (max-width:450px) and (orientation:portrait) {
+  #page-contact .contact-links {flex-direction:column}
+}
